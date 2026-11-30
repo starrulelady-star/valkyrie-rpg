@@ -3530,7 +3530,8 @@ const CMDS=()=>{
   const riftCost=AB()?0:K.riftCost;
   return [
     ['nsd','Scarlet Duet',`2 sword hits ×${K.duet}${AB()?` (×${K.abDmg} in Burst)`:''} · plants 1 🦋 Trace · +${K.basicG} Veinlight · no CD`],
-    ['nrs','Rift Step',`portal teleport, pierce ×${K.rift} or backstab pierce ×${K.riftBack} if a Trace is spent · grants Afterimage (next attack evaded completely — even unblockable, multi-hit, or true damage) · +${K.riftG} Veinlight · ${riftCost?riftCost+' Veinlight':'FREE in Burst'} · CD ${rCD}`],
+    ['nrs','Rift Step',`portal teleport, pierce ×${K.rift} or backstab pierce ×${K.riftBack} if a Trace is spent · +${K.riftG} Veinlight · ${riftCost?riftCost+' Veinlight':'FREE in Burst'} · CD ${rCD}`],
+    ['naf','Afterimage',`free action, doesn't use her turn · no cost · no CD · the next enemy attack is evaded completely (even unblockable, multi-hit, or true damage) · her next Crimson Cross or Kingdom's Wake finale is a backstab · only one at a time`],
     ['nxx','Crimson Cross',`pierce ×${K.cross}${AB()?` (×${K.abDmg} in Burst)`:''} · if Afterimage is up, also a backstab (+×${K.crossBack}) and the dodge is spent · plants 1 🦋 Trace · +${K.crossG} Veinlight · CD ${xCD}`],
     ['nxb','Crimson Chrysalis',`FREE Burst: spend ${K.abCost} Veinlight, leftover kept, once per fight. 3 actions +1 per extra 100%. Dmg ×${K.abDmg}, taken ×${K.abTaken}, +${Math.round(K.abCrit*100)}% crit, +${K.abSpd} SPD, CDs −${K.abCD}, Veinlight ×${K.abG}, plants ${K.abFet} Traces. Rift Step is free.`],
     ['ult',"Kingdom's Wake",`4× ×${K.ult} + piercing finale ×${K.ultFin} (+×${K.ultFinTr}/Trace spent)${AB()?' · Burst amp':''} · Charge Break at 3 Traces or in Burst · Afterimage makes the finale a backstab (×${K.ultBack}) · ${K.ultCost} Veinlight`]
@@ -3569,6 +3570,7 @@ function retarget(){if(E&&E.hp>0)return E;const n=alive()[0];if(n)E=n;return E}
 function syncCrit(){const T=HS&&HS.nyx;if(!T)return;HEROS.nyx.crit=K.crit+(T.ab?K.abCrit:0)+(trOf(E)*K.trCrit)}
 window.nyxOk=k=>{const T=HS&&HS.nyx;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
  if(k=='nrs')return T.cd.rs<=0&&(T.ab||HS.g>=K.riftCost);
+ if(k=='naf')return !T.veil;
  if(k=='nxx')return T.cd.xx<=0;
  if(k=='nxb')return !T.abU&&!T.ab&&HS.g>=K.abCost;
  if(k=='ult')return HS.g>=K.ultCost;return true};
@@ -3607,11 +3609,16 @@ async function nyxAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!nyxOk(k))return;HS
   const r0=E&&E.hp||0;
   nHit(E,(back?K.riftBack:K.rift)*mul,{name:back?'Rift Step Backstab':'Rift Step',pierce:1});
   if(back&&K.backHeal){const dealt=Math.max(0,r0-(E.hp||0));const h=Math.max(0,Math.round(dealt*K.backHeal));if(h){HS.hp=Math.min(s0().mhp,HS.hp+h);hsLog('🦋 Backstab drinks '+h+' HP','h')}}
-  T.veil=1;T.back=1;
   gain(K.riftG);syncCrit();
   T.cd.rs=cdVals().rs+1;
-  hsLog(`🦋 Rift Step — ${back?'a Trace buys a backstab. ':'the portal opens. '}Afterimage shimmers.`,'h');
-  try{speak('Nyxara',pose('face'),"You reached for me. I'm already behind you.")}catch(e){}
+  hsLog(`🦋 Rift Step — ${back?'a Trace buys a backstab. ':'the portal opens.'}`,'h');
+  try{speak('Nyxara',pose('face'),'A portal, then the cut.')}catch(e){}
+ }
+ if(k=='naf'){
+  T.veil=1;T.back=1;free=1;
+  sp(pose('leap'),'Afterimage');
+  hsLog('🦋 Afterimage — she steps through a rift and leaves only a shimmer. Her turn continues.','h');
+  try{speak('Nyxara',pose('face'),"You reached for me. I'm already gone.")}catch(e){}
  }
  if(k=='nxx'){
   const back=!!(T.back||T.veil); if(back){T.back=0;T.veil=0}
@@ -3660,6 +3667,20 @@ window.nyxAct=nyxAct;
 
 const _act=hsAct;hsAct=function(k){if(HS&&HS.id=='nyx')return nyxAct(k);return _act.apply(this,arguments)};
 
+const _hit=hsHit;hsHit=function(m,o){if(E&&E.nyxVeil&&E.hp>0&&!(HS&&HS.id=='nyx')){const first=E.nyxVeil!=='used';E.nyxVeil='used';if(first)hsLog('🦋 Afterimage — Nyxara is already gone.','e');return 0}return _hit.apply(this,arguments)};
+
+const _coreF=hsEnemyCore;hsEnemyCore=async function(){if(!(E&&(E.k=='vnyx'||E.rv=='nyx')))return _coreF.apply(this,arguments);
+ const lists=[E.moves,E.moves2].filter(Boolean);const saved=lists.map(L=>L.map(m=>({m,w:m.w})));
+ lists.forEach(L=>L.forEach(m=>{if(m.n=='Afterimage')m.w=0}));
+ if(E.nyxVeil==='used')E.nyxVeil=0;
+ // Free pre-cast: before a charged release, or when she is at half HP, and only if no veil is up.
+ if(!E.nyxVeil&&!E.stun&&!E.brkd&&(E.charging||(E.mhp&&E.hp<=E.mhp*.5))){
+  E.nyxVeil=1;
+  hsLog('🦋 Afterimage — Nyxara steps through a rift and leaves only a shimmer.','e');
+ }
+ try{return await _coreF.apply(this,arguments)}
+ finally{saved.forEach(S=>S.forEach(s=>{s.m.w=s.w}))}};
+
 const _he=hsEnemy;hsEnemy=async function(){if(!HS||HS.id!='nyx'||!HS.nyx||!HS.nyx.veil)return _he.apply(this,arguments);
  const saved=(HS.foes||[]).map(f=>({f,venD:f.venD}));
  (HS.foes||[]).forEach(f=>{if(f&&f.ven>0)f.venD=0});
@@ -3703,9 +3724,9 @@ const _u=hsUpd;hsUpd=function(){const r=_u.apply(this,arguments);if(HS&&HS.id=='
 const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='nyx'){HS.g=0;HS.nyx={ab:0,abU:0,abT:0,won:0,veil:0,back:0,cd:{rs:0,xx:0},st:{}};HS.nyxA=0;(HS.foes||[E]).forEach(f=>{f.ntr=0});syncCrit();rebuildCmds();hsUpd()}return r};
 const _w=hsWin;hsWin=function(){if(HS&&HS.id=='nyx'&&HS.nyx)HS.nyx.won=1;return _w.apply(this,arguments)};
 
-PASS.nyx={play:"Scarlet Duet is her no-CD basic and plants 🦋 Traces. Rift Step spends a Trace (if she has one) to backstab and leaves an Afterimage that evades the next hit. Crimson Cross is a heavy crossed cut — and a backstab if she rifts first. Bank 100 Veinlight for Kingdom's Wake or spend it on a free Crimson Chrysalis (once per fight, leftover kept).",
+PASS.nyx={play:"Scarlet Duet is her no-CD basic and plants 🦋 Traces. Afterimage is a free action (no cost, no CD, does not use her turn) that evades the next attack completely and primes a backstab. Rift Step is a portal cut that spends a Trace (if she has one) to backstab. Crimson Cross is a heavy crossed cut — and a backstab if Afterimage is up. Bank 100 Veinlight for Kingdom's Wake or spend it on a free Crimson Chrysalis (once per fight, leftover kept).",
  p:[{i:"🦋",n:"Vein Traces",k:"on",t:`Sword hits plant 🦋 Traces on the current foe (max ${K.maxTr}, +${Math.round(K.trCrit*100)}% crit each). Traces fall when the foe does. Rift Step spends 1 Trace to upgrade the cut into a backstab. When she is hit: +${K.hitG} Veinlight.`},
-    {i:"🦋",n:"Afterimage",k:"cond",t:`After Rift Step, the next enemy attack is evaded completely (0 damage): unblockable and sure hits, true/piercing damage, every hit of a multi-hit, AoE, boss specials, and any DoT that attack would apply. Existing venom ticks on that enemy turn also deal 0. If she uses Crimson Cross or Kingdom's Wake first, the Afterimage is spent as a backstab instead.`,off:()=>!(HS&&HS.nyx&&HS.nyx.veil)},
+    {i:"🦋",n:"Afterimage",k:"cond",t:`The Afterimage skill is a free action (no cost, no CD, does not use her turn). It evades the next enemy attack completely (0 damage): unblockable and sure hits, true/piercing damage, every hit of a multi-hit, AoE, boss specials, and any DoT that attack would apply. Existing venom ticks on that enemy turn also deal 0. Only one veil at a time. If she uses Crimson Cross or Kingdom's Wake first, the Afterimage is spent as a backstab instead.`,off:()=>!(HS&&HS.nyx&&HS.nyx.veil)},
     {i:"🦋",n:"Crimson Chrysalis",k:"once",t:`Spend ${K.abCost} Veinlight to enter Crimson Chrysalis once per fight (leftover gauge is kept): damage ×${K.abDmg}, taken ×${K.abTaken}, Veinlight gain ×${K.abG}, +${Math.round(K.abCrit*100)}% crit, +${K.abSpd} SPD, CDs −${K.abCD}, plants ${K.abFet} Traces, and Rift Step costs 0 Veinlight. Lasts 3 actions +1 per extra 100% banked. Free action — the enemy does not get a turn. No auto-revive.`,used:()=>HS&&HS.nyx&&HS.nyx.abU}],
  off:[]};
 CLEARS.nyx=()=>[['Nyxara',()=>pose('win'),"One world survived this time. I will not apologize for making sure of it."],['Narrator',()=>pose('win'),"🏆 Nyxara of the Butterfly Kingdom Clan stands in the afterimage of a fight she refused to lose twice."]];
@@ -3743,17 +3764,19 @@ const b=$('hpNyx');if(b)b.onclick=()=>hsModeOpen('nyx');
     img2:()=>NYXBURST,
     hp:940,atk:60,def:9,boss:1,asc:.5,
     ascN:'CRIMSON CHRYSALIS',ascE:'🦋',
-    ascS:'🦋 CRIMSON CHRYSALIS (×1.2, rift afterimage)',
-    tip:'The last sword of the Butterfly Kingdom Clan. Rift Step leaves an Afterimage that evades the next attack completely (even unblockable or multi-hit); Kingdom\'s Wake is a charged rift-ring — break it (15% of her HP). At ≤50% HP: CRIMSON CHRYSALIS.',
+    ascS:'🦋 CRIMSON CHRYSALIS (×1.2, Afterimage)',
+    tip:'The last sword of the Butterfly Kingdom Clan. Afterimage is a free action that evades the next attack completely (even unblockable or multi-hit) and primes a backstab; Rift Step is a portal cut. Kingdom\'s Wake is a charged rift-ring — break it (15% of her HP). At ≤50% HP: CRIMSON CHRYSALIS.',
     moves:[
       {n:'Scarlet Duet',p:.90,hits:2,w:5,im:()=>NYXSLASH,msg:'cuts a Scarlet Duet'},
       {n:'Rift Step',p:1.70,w:3,im:()=>NYXRIFT,msg:'tears a Rift Step and cuts from behind'},
+      {n:'Afterimage',w:0,buff:1,nyxAf:1,im:()=>NYXLEAP,msg:'steps through an Afterimage'},
       {n:'Crimson Cross',p:2.20,w:3,im:()=>NYXCROSS,msg:'crosses both blades in a Crimson Cross'},
       {n:"Kingdom's Wake",charge:1,p:2.6,brk:.15,w:2,im:()=>NYXULT,cmsg:'rifts bloom in a ring — Kingdom\'s Wake is coming!',msg:'unleashes KINGDOM\'S WAKE'}
     ],
     moves2:[
       {n:'Scarlet Duet',p:1.05,hits:2,w:5,im:()=>NYXBSLASH,msg:'cuts a Scarlet Duet under the Chrysalis'},
       {n:'Rift Step',p:2.00,w:3,im:()=>NYXBRIFT,msg:'tears a Rift Step under the Chrysalis'},
+      {n:'Afterimage',w:0,buff:1,nyxAf:1,im:()=>NYXLEAP,msg:'steps through an Afterimage under the Chrysalis'},
       {n:'Crimson Cross',p:2.45,w:3,im:()=>NYXBSLASH,msg:'crosses both blades under the Chrysalis'},
       {n:"Kingdom's Wake",charge:1,p:2.8,brk:.15,w:2,im:()=>NYXBULT,cmsg:'the Chrysalis flares — Kingdom\'s Wake is coming!',msg:'unleashes KINGDOM\'S WAKE'}
     ]
