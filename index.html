@@ -110,7 +110,7 @@ button:hover:not(:disabled){background:linear-gradient(#3b56a0,#1d2a55);transfor
 <div class="screen" id="gallery"><div class="ghead"><button id="galBack">◀ Back</button><h1>🖼 Gallery</h1><span></span></div><small>Main Game ⇄ Summer Event · tap a card to enlarge</small><div id="galBody" style="width:100%;display:flex;flex-direction:column;align-items:center"></div></div><div id="galZoom"></div><div class="screen" id="camp"><h1 style="font-size:30px">⛺ Camp</h1><div class="panel"><b>💞 Bond with Ethan: <span id="bondT"></span></b><div id="bondM"><div id="bondB"></div></div><small id="bondP"></small></div><div class="campB"><button class="big" id="cTalk">💬 Talk to Ethan</button><button class="big" id="cStat">📊 Status</button><button class="big" id="cGal">🖼 Gallery</button><button class="big" id="cGo">▶ Continue</button></div><div class="panel" id="campP" style="display:none"></div></div><div class="screen" id="inter"><h1 id="iTitle">Victory!</h1><img class="art" id="iArt" src="img/alt.jpg" style="max-height:38vh"><div class="panel" id="iText"></div><button class="big" id="nextBtn">⛺ To Camp ▶</button></div>
 <div class="screen" id="win"><h1 id="winH">The Dawn is Saved!</h1><img class="art" src="img/bow.jpg"><div class="panel"><span id="winP">Her dark mirror shatters into starlight. Sigrún's frost-light spreads across the land.</span><div id="winStats"></div></div><button class="big" id="again1">↻ Play Again</button></div>
 <div class="screen" id="over"><h1 style="color:#f66">Defeated...</h1><div class="panel">Sigrún's light flickers out... but Valkyries always rise again.</div><button class="big" id="again2">↻ Try Again</button></div>
-<div id="stScr"><div class="sth"><b>📊 Status</b><button class="stTab" data-st="sig">🛡 Sigrún</button><button class="stTab" data-st="eth">🎯 Ethan</button><button class="stTab" data-st="her">⚔ Heroines</button><button id="stClose">✕</button></div><div id="stBody"></div></div><div class="screen" id="hpick"><h1 style="font-size:28px;margin-top:30px">⚔ Heroines</h1><small id="hpIntro">Pick a heroine first. <b style="color:#7fe0ff">🏖 Summer Event</b> is the main path — or take the short Ember Dragon road.</small><div id="hsMode" style="display:none;width:100%;max-width:420px;margin:6px 0;padding:10px;border-radius:14px;border:2px solid #4ac0e0;background:#0a1f33;box-sizing:border-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img id="hsModeImg" style="width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 20%;border:2px solid #c9a24a"><div><b id="hsModeName" style="color:#ffe08a;font-size:17px"></b><br><small id="hsModeSub" style="color:#bcd">Choose a path</small></div></div><div id="hsModeInfo"></div><div id="hsModePick" style="display:flex;flex-direction:column;gap:8px"><button id="hsModeSum" style="padding:12px;border-radius:12px;border:2px solid #4ac0e0;background:#0e2a3a;color:#dff;font-size:16px;text-align:left">🏖 Summer Event<small style="display:block;color:#9de;font-size:12px;margin-top:2px">Main path · beach festival → Dark Valkyrie · continues from your progress</small></button><button id="hsModeShort" style="padding:12px;border-radius:12px;border:1px solid #2d3a66;background:#121a33;color:#bcd;font-size:15px;text-align:left">🐉 Short road<small style="display:block;color:#89a;font-size:12px;margin-top:2px">Frost Wolf → … → Ember Dragon (4 fights)</small></button><button id="hsModeVs" style="padding:12px;border-radius:12px;border:2px solid #c98a4a;background:#2a1a0e;color:#ffe0b0;font-size:16px;text-align:left">⚔ VS Heroine<small style="display:block;color:#dcb;font-size:12px;margin-top:2px">1v1 exhibition · full kit · no festival progress</small></button><button id="hsModeBack" class="big">◀ Back to heroines</button></div><div id="hsModeVsPanel" style="display:none"><b style="color:#ffc070">⚔ VS — pick opponent</b><div id="vsRow" style="display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px"></div><div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><small style="color:#bcd">Lv</small><button data-vslv="7" class="vsLv">7</button><button data-vslv="8" class="vsLv">8</button><button data-vslv="9" class="vsLv">9</button><button data-vslv="10" class="vsLv kon">10</button></div><small id="vsHint" style="color:#9ab"></small><button id="hsModeVsGo" class="big" style="margin-top:8px" disabled>▶ Fight</button><button id="hsModeVsBack" class="big">◀ Back</button></div><div id="hsModeSumStages" style="display:none"><b style="color:#7fe0ff">🏖 Summer — pick chapter</b><div id="sumRow"></div><small id="sumHint"></small><button id="hsModeGo" class="big" style="margin-top:8px" disabled>▶ Start Summer</button><button id="hsModeSumReset" style="margin-top:6px;padding:8px;border-radius:12px;border:1px solid #a44;background:#2a1218;color:#fca;font-size:13px;width:100%">↺ Reset this girl's Summer progress</button><button id="hsModeBack2" class="big">◀ Back</button></div></div><div id="hpList" class="hpc"><button id="hpDak"><img src="img/dakota.jpg"><b>🤠 Dakota Silverspur</b><small>Twin-Blade Gunslinger · Ammo, crits, Outlaw Star burst form</small></button><button id="hpNoi"><img src="img/noire.jpg"><b>🗡 Noire Ashblade</b><small>Twin-Katana Berserker · stronger as HP falls, lifesteal ultimate</small></button><button id="hpSky"><img src="img/skye.jpg"><b>⚡ Skye Vantor</b><small>Summer Speedster · Boost gauge, double actions, Sonic Valkyrie burst form</small></button><button id="hpSer"><img src="img/ser.jpg"><b>✨ Seraphine Vale</b><small>Holy Brawler · gold gauntlets, Faith gauge, Saint of the Tides burst form</small></button><button id="hpSig"><img src="img/sum_sigrun_select.jpg"><b>🪽 Sigrún</b><small>Valkyrie of Sword &amp; Shield · Aegis Guard &amp; ⚜ Retribution, Valor gauge, Ice Form burst</small></button><button id="hpHan"><img src="img/hana.jpg"><b>🌸 Hana Shirasagi</b><small>Sakura Swordswoman · iaido crits, Petals gauge, White Heron Bloom burst form</small></button><button id="hpMor"><img src="img/sum_morgana.jpg"><b>🌊 Morgana Tide</b><small>Tide Caller / Leviathan Binder · Depth gauge, Riptide, Leviathan Ascendant burst</small></button><button id="hpAur"><img src="img/sum_aurelia_select.jpg"><b>👑 Aurelia Crownsteel</b><small>Summer King of Knights · Mana / Pledge / Avalon · EXCALIBUR · King of Knights burst</small></button><button id="hpElo"><img src="img/sum_elowen_select.jpg"><b>🕊 Elowen Brightveil</b><small>Bridal-knight · Vow / Lace Barrier / Veil Waltz · Bridal Oath · White Procession burst</small></button><button id="hpCae"><img src="img/cae_idle.jpg"><b>☀ Caelia Solenne</b><small>Festival-stranded goddess · holy spells, Grace / Bloom, Jasmine Sanctuary · Heaven Unbound burst</small></button><button id="hpRos"><img src="img/ros_sum.jpg"><b>💗 Roselia Amorette</b><small>Matchmaking heart angel · holy spells, Heartmarks, swimsuit ⇄ armor · Celestial Heart burst</small></button><button id="hpFeth"><img src="img/feth_idle.jpg"><b>⏳ Future Ethan</b><small>Guest fighter · Temporal Operative · Time Fracture / Sync · Mission Override · Timeline Collapse</small></button><button id="hpKvex"><img src="img/kvex_idle.jpg"><b>🔥 Kaelyn Vex</b><small>Ash-Timeline Duelist · fire blade, Solar Burn / Ember · Suit ⇄ Swimsuit · Timeline Burn</small></button><button id="hpMna"><img src="img/mana_idle.jpg"><b>✨ Mana the Arcane</b><small>Magical Artillery / Hybrid Support · Emerald Resonance · Arcane Burst · Cataclysm Spell · Armor ⇄ Swimsuit</small></button><button id="hpNoc"><img src="img/noc_idle.jpg"><b>🩸 Noctira</b><small>Crimson Lance · High-ATK Physical Spear DPS / Hybrid Breaker · Cape of the Fallen · Crimson Awakening · Armor ⇄ Swimsuit</small></button><button id="hpIso"><img src="img/iso_idle.jpg"><b>🔷 Isolde Clairenne</b><small>Knight of the Sapphire Crown · Royal Greatsword / Stance Knight · Three Oaths · Coronation of the Dawn · Armor ⇄ Swimsuit</small></button><button id="hpStl"><img src="img/stl_idle.jpg"><b>⭐ Stellara</b><small>Starforged Blade · Star-Seal Sword DPS · Onyx ⇄ Dawnlight · Starforged Eclipse · Armor ⇄ Swimsuit</small></button><button id="hpEbn"><img src="img/ebn_idle.jpg?v=9381946f"><b>⛓ Ebonwing</b><small>The Self-Crowned · Chain-Whip Anti-Hero · Rage ⇄ Sovereign · Crimson Mandate · Armor ⇄ Swimsuit</small></button><button id="hpNyx"><img src="img/nyx_idle.jpg?v=7d761b83"><b>🦋 Nyxara</b><small>The Last Butterfly · Dual-Sword Rift Duelist · Vein Traces · Crimson Chrysalis · Armor ⇄ Swimsuit ⇄ Alt</small></button><button id="hpEth"><img src="img/eth_portrait.jpg"><b>🎯 Ethan Vance</b><small>Guest fighter · White Horizon rifle knight · Resolve / barrier / counters · Survival Mode burst</small></button></div><button id="hpDakAlt" onclick="setDakAlt(!DALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a2030;color:#ffe08a;font-size:15px">🎨 Dakota outfit ⇄</button><button id="hpEloAlt" onclick="eloNextAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8c0ff;background:#22182e;color:#ffe8f0;font-size:15px">🎨 Elowen outfit ⇄</button><button id="hpAurAlt" onclick="setAurAlt(!AALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a1830;color:#ffe08a;font-size:15px">🎨 Aurelia outfit ⇄</button><button id="hpNoiAlt" onclick="setNoAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">🎨 Noire outfit ⇄</button><button id="hpNoiSer" onclick="setNoSer(!NSER)" style="margin:0 0 6px;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">💢 Serious Mode ⇄</button><button id="hpMnaAlt" onclick="setMnaAlt(!MALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #5eecc0;background:#102820;color:#c8ffe8;font-size:15px">🎨 Mana outfit: Armor ⇄</button><button id="hpNocAlt" onclick="setNocAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e23b4a;background:#2a1018;color:#ffd0d6;font-size:15px">🎨 Noctira outfit: Armor ⇄</button><button id="hpIsoAlt" onclick="setIsoAlt(!IALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #3c7ee0;background:#102038;color:#d4e6ff;font-size:15px">🎨 Isolde outfit: Armor ⇄</button><button id="hpStlKit" onclick="setStlKit(!SDAWN)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">⚔ Stellara kit: Onyx ⇄</button><button id="hpStlAlt" onclick="setStlAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">🎨 Stellara outfit: Armor ⇄</button><button id="hpEbnEdict" onclick="setEbnEdict(({'base':'rage','rage':'sov','sov':'base'})[EDICT]||'rage')" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">⛓ Ebonwing edict: Base Edict ⇄</button><button id="hpEbnAlt" onclick="setEbnAlt(!EALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Ebonwing outfit: Armor ⇄</button><button id="hpNyxAlt" onclick="cycleNyxOut()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Nyxara outfit: Armor ⇄</button><button class="big" id="hpBack">◀ Back</button></div><div class="screen" id="hsolo"><div class="esTop" style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:4px;flex-wrap:wrap"><button id="hsQuit" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">◀ Title</button><div style="display:flex;gap:4px;align-items:center"><button id="btlSpdBtn" title="Battle speed" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#7fe0ff;font-size:13px">▶1x</button><button id="btlSkipBtn" title="Skip cut-in FX" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:12px;opacity:.75">Skip FX</button></div><button id="hsStatB" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">📊 Status</button></div><div id="hsFoes"></div><div id="hsPicWrap"><div id="hsPic"></div><div id="hsBqBadge" title="Bouquet Drain">💐</div></div><div class="name" id="hsName"></div><div style="width:100%"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HP</span><span id="hsEhpT"></span></div><div class="esb"><i id="hsEhpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div id="hsEst"></div></div><div id="hsHero"><img id="hsImg"><div class="esI"><b></b> <span id="hsLv"></span><div class="lbl"><span>HP</span><span id="hsHpT"></span></div><div class="esb"><i id="hsHpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div class="lbl"><span>Ammo</span><span id="hsAmL" style="color:#ffb347"></span></div><div class="lbl"><span id="hsGN"></span><span id="hsGT"></span></div><div class="esb gseg"><i id="hsGB" style="background:#ffd27a"></i></div><div id="hsSt"></div></div></div><div id="hsPasW"><div id="hsPas" class="pasBar"></div><div id="hsPasTip"></div></div><button id="hsOSF" style="display:none"></button><div id="hsCmds"></div><div id="hsLog"></div></div><script>
+<div id="stScr"><div class="sth"><b>📊 Status</b><button class="stTab" data-st="sig">🛡 Sigrún</button><button class="stTab" data-st="eth">🎯 Ethan</button><button class="stTab" data-st="her">⚔ Heroines</button><button id="stClose">✕</button></div><div id="stBody"></div></div><div class="screen" id="hpick"><h1 style="font-size:28px;margin-top:30px">⚔ Heroines</h1><small id="hpIntro">Pick a heroine first. <b style="color:#7fe0ff">🏖 Summer Event</b> is the main path — or take the short Ember Dragon road.</small><div id="hsMode" style="display:none;width:100%;max-width:420px;margin:6px 0;padding:10px;border-radius:14px;border:2px solid #4ac0e0;background:#0a1f33;box-sizing:border-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img id="hsModeImg" style="width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 20%;border:2px solid #c9a24a"><div><b id="hsModeName" style="color:#ffe08a;font-size:17px"></b><br><small id="hsModeSub" style="color:#bcd">Choose a path</small></div></div><div id="hsModeInfo"></div><div id="hsModePick" style="display:flex;flex-direction:column;gap:8px"><button id="hsModeSum" style="padding:12px;border-radius:12px;border:2px solid #4ac0e0;background:#0e2a3a;color:#dff;font-size:16px;text-align:left">🏖 Summer Event<small style="display:block;color:#9de;font-size:12px;margin-top:2px">Main path · beach festival → Dark Valkyrie · continues from your progress</small></button><button id="hsModeShort" style="padding:12px;border-radius:12px;border:1px solid #2d3a66;background:#121a33;color:#bcd;font-size:15px;text-align:left">🐉 Short road<small style="display:block;color:#89a;font-size:12px;margin-top:2px">Frost Wolf → … → Ember Dragon (4 fights)</small></button><button id="hsModeVs" style="padding:12px;border-radius:12px;border:2px solid #c98a4a;background:#2a1a0e;color:#ffe0b0;font-size:16px;text-align:left">⚔ VS Heroine<small style="display:block;color:#dcb;font-size:12px;margin-top:2px">1v1 exhibition · full kit · no festival progress</small></button><button id="hsModeBack" class="big">◀ Back to heroines</button></div><div id="hsModeVsPanel" style="display:none"><b style="color:#ffc070">⚔ VS — pick opponent</b><div id="vsRow" style="display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px"></div><div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><small style="color:#bcd">Lv</small><button data-vslv="7" class="vsLv">7</button><button data-vslv="8" class="vsLv">8</button><button data-vslv="9" class="vsLv">9</button><button data-vslv="10" class="vsLv kon">10</button></div><small id="vsHint" style="color:#9ab"></small><button id="hsModeVsGo" class="big" style="margin-top:8px" disabled>▶ Fight</button><button id="hsModeVsBack" class="big">◀ Back</button></div><div id="hsModeSumStages" style="display:none"><b style="color:#7fe0ff">🏖 Summer — pick chapter</b><div id="sumRow"></div><small id="sumHint"></small><button id="hsModeGo" class="big" style="margin-top:8px" disabled>▶ Start Summer</button><button id="hsModeSumReset" style="margin-top:6px;padding:8px;border-radius:12px;border:1px solid #a44;background:#2a1218;color:#fca;font-size:13px;width:100%">↺ Reset this girl's Summer progress</button><button id="hsModeBack2" class="big">◀ Back</button></div></div><div id="hpList" class="hpc"><button id="hpDak"><img src="img/dakota.jpg"><b>🤠 Dakota Silverspur</b><small>Twin-Blade Gunslinger · Ammo, crits, Outlaw Star burst form</small></button><button id="hpNoi"><img src="img/noire.jpg"><b>🗡 Noire Ashblade</b><small>Twin-Katana Berserker · stronger as HP falls, lifesteal ultimate</small></button><button id="hpSky"><img src="img/skye.jpg"><b>⚡ Skye Vantor</b><small>Summer Speedster · Boost gauge, double actions, Sonic Valkyrie burst form</small></button><button id="hpSer"><img src="img/ser.jpg"><b>✨ Seraphine Vale</b><small>Holy Brawler · gold gauntlets, Faith gauge, Saint of the Tides burst form</small></button><button id="hpSig"><img src="img/sum_sigrun_select.jpg"><b>🪽 Sigrún</b><small>Valkyrie of Sword &amp; Shield · Aegis Guard &amp; ⚜ Retribution, Valor gauge, Ice Form burst</small></button><button id="hpHan"><img src="img/hana.jpg"><b>🌸 Hana Shirasagi</b><small>Sakura Swordswoman · iaido crits, Petals gauge, White Heron Bloom burst form</small></button><button id="hpMor"><img src="img/sum_morgana.jpg"><b>🌊 Morgana Tide</b><small>Tide Caller / Leviathan Binder · Depth gauge, Riptide, Leviathan Ascendant burst</small></button><button id="hpAur"><img src="img/sum_aurelia_select.jpg"><b>👑 Aurelia Crownsteel</b><small>Summer King of Knights · Mana / Pledge / Avalon · EXCALIBUR · King of Knights burst</small></button><button id="hpElo"><img src="img/sum_elowen_select.jpg"><b>🕊 Elowen Brightveil</b><small>Bridal-knight · Vow / Lace Barrier / Veil Waltz · Bridal Oath · White Procession burst</small></button><button id="hpCae"><img src="img/cae_idle.jpg"><b>☀ Caelia Solenne</b><small>Festival-stranded goddess · holy spells, Grace / Bloom, Jasmine Sanctuary · Heaven Unbound burst</small></button><button id="hpRos"><img src="img/ros_sum.jpg"><b>💗 Roselia Amorette</b><small>Matchmaking heart angel · holy spells, Heartmarks, swimsuit ⇄ armor · Celestial Heart burst</small></button><button id="hpFeth"><img src="img/feth_idle.jpg"><b>⏳ Future Ethan</b><small>Guest fighter · Temporal Operative · Time Fracture / Sync · Mission Override · Timeline Collapse</small></button><button id="hpKvex"><img src="img/kvex_idle.jpg"><b>🔥 Kaelyn Vex</b><small>Ash-Timeline Duelist · fire blade, Solar Burn / Ember · Suit ⇄ Swimsuit · Timeline Burn</small></button><button id="hpMna"><img src="img/mana_idle.jpg"><b>✨ Mana the Arcane</b><small>Magical Artillery / Hybrid Support · Emerald Resonance · Arcane Burst · Cataclysm Spell · Armor ⇄ Swimsuit</small></button><button id="hpNoc"><img src="img/noc_idle.jpg"><b>🩸 Noctira</b><small>Crimson Lance · High-ATK Physical Spear DPS / Hybrid Breaker · Cape of the Fallen · Crimson Awakening · Armor ⇄ Swimsuit</small></button><button id="hpIso"><img src="img/iso_idle.jpg"><b>🔷 Isolde Clairenne</b><small>Knight of the Sapphire Crown · Royal Greatsword / Stance Knight · Three Oaths · Coronation of the Dawn · Armor ⇄ Swimsuit</small></button><button id="hpStl"><img src="img/stl_idle.jpg"><b>⭐ Stellara</b><small>Starforged Blade · Star-Seal Sword DPS · Onyx ⇄ Dawnlight · Starforged Eclipse · Armor ⇄ Swimsuit</small></button><button id="hpEbn"><img src="img/ebn_idle.jpg?v=9381946f"><b>⛓ Ebonwing</b><small>The Self-Crowned · Chain-Whip Anti-Hero · Rage ⇄ Sovereign · Crimson Mandate · Armor ⇄ Swimsuit</small></button><button id="hpNyx"><img src="img/nyx_idle.jpg?v=7d761b83"><b>🦋 Nyxara</b><small>The Last Butterfly · Dual-Sword Rift Duelist · Vein Traces · Crimson Chrysalis · Armor ⇄ Swimsuit ⇄ Alt</small></button><button id="hpKav"><img src="img/kav_idle.jpg?v=0f22077f"><b>❄ Kael Voss</b><small>The Frozen Circuit · Cyber-Frost Knight · Overclock · Absolute Zero</small></button><button id="hpCir"><img src="img/cir_idle.jpg?v=d7cff95a"><b>💠 Kael-7</b><small>Circuit · Pure Cyber Apostate · Full Integration</small></button><button id="hpEth"><img src="img/eth_portrait.jpg"><b>🎯 Ethan Vance</b><small>Guest fighter · White Horizon rifle knight · Resolve / barrier / counters · Survival Mode burst</small></button></div><button id="hpDakAlt" onclick="setDakAlt(!DALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a2030;color:#ffe08a;font-size:15px">🎨 Dakota outfit ⇄</button><button id="hpEloAlt" onclick="eloNextAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8c0ff;background:#22182e;color:#ffe8f0;font-size:15px">🎨 Elowen outfit ⇄</button><button id="hpAurAlt" onclick="setAurAlt(!AALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a1830;color:#ffe08a;font-size:15px">🎨 Aurelia outfit ⇄</button><button id="hpNoiAlt" onclick="setNoAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">🎨 Noire outfit ⇄</button><button id="hpNoiSer" onclick="setNoSer(!NSER)" style="margin:0 0 6px;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">💢 Serious Mode ⇄</button><button id="hpMnaAlt" onclick="setMnaAlt(!MALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #5eecc0;background:#102820;color:#c8ffe8;font-size:15px">🎨 Mana outfit: Armor ⇄</button><button id="hpNocAlt" onclick="setNocAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e23b4a;background:#2a1018;color:#ffd0d6;font-size:15px">🎨 Noctira outfit: Armor ⇄</button><button id="hpIsoAlt" onclick="setIsoAlt(!IALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #3c7ee0;background:#102038;color:#d4e6ff;font-size:15px">🎨 Isolde outfit: Armor ⇄</button><button id="hpStlKit" onclick="setStlKit(!SDAWN)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">⚔ Stellara kit: Onyx ⇄</button><button id="hpStlAlt" onclick="setStlAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">🎨 Stellara outfit: Armor ⇄</button><button id="hpEbnEdict" onclick="setEbnEdict(({'base':'rage','rage':'sov','sov':'base'})[EDICT]||'rage')" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">⛓ Ebonwing edict: Base Edict ⇄</button><button id="hpEbnAlt" onclick="setEbnAlt(!EALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Ebonwing outfit: Armor ⇄</button><button id="hpNyxAlt" onclick="cycleNyxOut()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Nyxara outfit: Armor ⇄</button><button class="big" id="hpBack">◀ Back</button></div><div class="screen" id="hsolo"><div class="esTop" style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:4px;flex-wrap:wrap"><button id="hsQuit" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">◀ Title</button><div style="display:flex;gap:4px;align-items:center"><button id="btlSpdBtn" title="Battle speed" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#7fe0ff;font-size:13px">▶1x</button><button id="btlSkipBtn" title="Skip cut-in FX" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:12px;opacity:.75">Skip FX</button></div><button id="hsStatB" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">📊 Status</button></div><div id="hsFoes"></div><div id="hsPicWrap"><div id="hsPic"></div><div id="hsBqBadge" title="Bouquet Drain">💐</div></div><div class="name" id="hsName"></div><div style="width:100%"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HP</span><span id="hsEhpT"></span></div><div class="esb"><i id="hsEhpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div id="hsEst"></div></div><div id="hsHero"><img id="hsImg"><div class="esI"><b></b> <span id="hsLv"></span><div class="lbl"><span>HP</span><span id="hsHpT"></span></div><div class="esb"><i id="hsHpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div class="lbl"><span>Ammo</span><span id="hsAmL" style="color:#ffb347"></span></div><div class="lbl"><span id="hsGN"></span><span id="hsGT"></span></div><div class="esb gseg"><i id="hsGB" style="background:#ffd27a"></i></div><div id="hsSt"></div></div></div><div id="hsPasW"><div id="hsPas" class="pasBar"></div><div id="hsPasTip"></div></div><button id="hsOSF" style="display:none"></button><div id="hsCmds"></div><div id="hsLog"></div></div><script>
 try{document.querySelector('.jsw').style.display='none'}catch(e){}
 // touch: fire click on touchend (no 300ms delay / works in webviews); preventDefault avoids double click
 document.addEventListener('touchend',e=>{const b=e.target.closest&&e.target.closest('button,.acard,.ev');if(b&&!b.disabled&&e.cancelable){e.preventDefault();b.click()}},{passive:false});
@@ -509,6 +509,28 @@ const GAL=[
  {n:'Witchlight',img:()=>NYXHAT,el:'veinlight',r:'L',u:'Gallery look — a witch-hat variant. Not a combat mode and not a swimsuit.',st:{Look:'Witch hat and a glowing red sword, same face and wings'},ab:[['Gallery only','A look Martin sent; her battle kit stays the armor and dual swords']]},
  {n:'Nyxara — Dusk Bikini',img:()=>NYXSUM,el:'veinlight',r:'L',u:'Main swimsuit — dusk beach bikini, skirt removed. Cosmetic only.',st:{Look:'Black-and-crimson lace bikini, no skirt, lace garter, crystalline wings, dual swords, dusk beach under a red moon'},ab:[['Main swimsuit','The first look, with the long dark skirt taken off']]},
  {n:'Nyxara — Night Monokini',img:()=>NYXASUM,el:'veinlight',r:'R',u:'Alternate swimsuit — night monokini on a rocky shore. Cosmetic only.',st:{Look:'Crimson velvet monokini, sheer cape, lace thigh-highs, crystalline wings, dual swords, rocky night shore, red moon'},ab:[['Alternate swimsuit','The second look, kept as an outfit option']]}]],
+ ['❄ Kael Voss',[
+ {n:'Kael Voss',img:()=>KAVIDLE,el:'rimevolt',r:'L',u:'Title → ⚔ Heroines → ❄ Kael Voss.',st:{HP:'350 + 42/Lv',ATK:'25 + 4.4/Lv',DEF:'14 + 2.0/Lv',Crit:'12% (×2)',Gauge:'Rimevolt (500)'},ab:[['The Frozen Circuit','White-cyan armor with ice crystal plating and circuit lines, and a massive frost-energy greatsword'],['A living circuit of frozen light','He patrols the border between ancient ice and neon digital wastes']]},
+ {n:'Kael Voss — Portrait',img:()=>KAVFACE,el:'rimevolt',r:'R',u:'Battle portrait — used for status, introductions, and Burst speech.',st:{Role:'The Frozen Circuit',Title:'Cyber-Frost Knight'},ab:[['Battle portrait','The visor burns cyan over ice-crystal wings']]},
+ {n:'Frostslash',img:()=>KAVSLASH,el:'rimevolt',r:'R',u:'Basic, no cooldown. Two frost-edge cuts that plant Rime.',st:{Damage:'2 × ×1.15',Rime:'+1',Rimevolt:'+22'},ab:[['No cooldown','The frost-edge starts every sentence']]},
+ {n:'Glacial Lunge',img:()=>KAVLUNGE,el:'rimevolt',r:'E',u:'Skill 1, cooldown 2. A frost-edge charge.',st:{Damage:'pierce ×2.00 + ×0.35 per Rime',Rime:'+1',Rimevolt:'+24'},ab:[['Signature','Hold the line. Then break it.']]},
+ {n:'Rift Leap',img:()=>KAVLEAP,el:'rimevolt',r:'E',u:'Gallery plate — an aerial frost leap over the ice-border city.',st:{Look:'Aerial leap, ice-crystal wings, frost greatsword'},ab:[['Preferred pose','Aerial leap']]},
+ {n:'Overclock',img:()=>KAVOVER,el:'rimevolt',r:'L',u:'A free stance at 40 Rimevolt. Circuits run hot for 3 actions.',st:{Duration:'3 actions',Damage:'×1.35',Taken:'×1.15',SPD:'+4',Crit:'+6%'},ab:[['Overclock','Brighter, overheating energy. The ice stays in the armor.']]},
+ {n:'Frozen Circuit',img:()=>KAVULT,el:'rimevolt',r:'L',u:'Ultimate at 100 Rimevolt. A living circuit of frozen light, then a piercing finale.',st:{Damage:'3 × ×1.10 + piercing finale ×3.10, +×0.25 per Rime'},ab:[['Frozen Circuit','Ice and core, one cut.']]},
+ {n:'Absolute Zero',img:()=>KAVBURSTIN,el:'rimevolt',r:'L',u:'Absolute Zero — a free Burst at 100 Rimevolt, once per fight. Leftover Rimevolt is kept. On entry he cuts and FREEZES the foe.',st:{Duration:'3 actions',Damage:'×1.55',Taken:'×0.60',SPD:'+5',Entry:'pierce ×3.10 and a freeze (the foe skips their next action)'},ab:[['Absolute Zero','Be still. The frost has already decided. The enemy does not get a turn when the stance opens.']]},
+ {n:'Burst Mode Standing',img:()=>KAVBURST,el:'rimevolt',r:'L',u:'Battle portrait during Absolute Zero — wings flared, the greatsword planted in erupting frost.',st:{Portrait:'Absolute Zero idle',Look:'Huge ice wings, sword driven into the ice'},ab:[['Absolute Zero','Extreme frost lockdown']]},
+ {n:'Victory',img:()=>KAVWIN,el:'rimevolt',r:'R',u:'Victory portrait — the same planted-sword lock, the border held.',st:{Portrait:'Victory',Look:'Ice wings and a planted frost-edge greatsword'},ab:[['The border holds','Ice and light, still in the same body.']]}]],
+ ['💠 Kael-7',[
+ {n:'Kael-7',img:()=>CIRIDLE,el:'coreflux',r:'L',u:'Title → ⚔ Heroines → 💠 Kael-7.',st:{HP:'335 + 40/Lv',ATK:'27 + 4.7/Lv',DEF:'12 + 1.9/Lv',Crit:'13% (×2)',Gauge:'Coreflux (500)'},ab:[['Circuit','Pure white-cyan angular tech armor with holographic elements and a massive energy greatsword. No ice crystals.'],['Pure Cyber Apostate','He abandoned ice magic as too weak and integrated completely with the energy cores.']]},
+ {n:'Kael-7 — Portrait',img:()=>CIRFACE,el:'coreflux',r:'R',u:'Battle portrait — used for status, introductions, and Burst speech.',st:{Role:'Circuit',Title:'Pure Cyber Apostate'},ab:[['Battle portrait','Angular tech armor, no ice, a visor of pure cyan']]},
+ {n:'Circuit Cleave',img:()=>CIRSLASH,el:'coreflux',r:'R',u:'Basic, no cooldown. Two energy-blade cuts that plant a Core Mark.',st:{Damage:'2 × ×1.20',Marks:'+1',Coreflux:'+22'},ab:[['No cooldown','A clean compile of a cut']]},
+ {n:'Protocol Lunge',img:()=>CIRLUNGE,el:'coreflux',r:'E',u:'Skill 1, cooldown 2. A digital charge. Uses the same lunging plate as Circuit Cleave (only four source poses were sent).',st:{Damage:'pierce ×1.95 + ×0.30 per Mark',Marks:'+1',Coreflux:'+24'},ab:[['Signature','Protocol: close. Cut. Do not linger.']]},
+ {n:'Aerial Protocol',img:()=>CIRLEAP,el:'coreflux',r:'E',u:'Gallery plate — an aerial leap through neon rings over the digital city.',st:{Look:'Aerial leap, holographic rings, energy greatsword, no ice'},ab:[['Preferred pose','Aerial leap']]},
+ {n:'Apostate Sever',img:()=>CIRLEAP,el:'coreflux',r:'E',u:"Skill 2, cooldown 3. A piercing cut that shreds the foe's DEF. Uses the aerial plate.",st:{Damage:'pierce ×2.20',Shred:'20% DEF for 2 enemy turns',Coreflux:'+26'},ab:[['Apostate Sever','Armor is a delay. I do not wait.']]},
+ {n:'Core Severance',img:()=>CIRULT,el:'coreflux',r:'L',u:'Ultimate at 100 Coreflux. A pure digital crash, then a piercing finale. Uses the aerial plate (only four source poses were sent).',st:{Damage:'3 × ×1.12 + piercing finale ×3.00, +×0.22 per Mark'},ab:[['Core Severance','No frost. No compromise. Only the cut.']]},
+ {n:'Full Integration',img:()=>CIRBURSTIN,el:'coreflux',r:'L',u:'Full Integration — a free Burst at 100 Coreflux, once per fight. Leftover Coreflux is kept. Uses the kneeling power-up plate.',st:{Duration:'3 actions +1 per extra 100% banked',Damage:'×1.60',Taken:'×0.62',SPD:'+5',Crit:'+8%'},ab:[['Full Integration','Ice was never enough. Watch a finished compile. The enemy does not get a turn when he awakens.']]},
+ {n:'Burst Mode Standing',img:()=>CIRBURST,el:'coreflux',r:'L',u:'Battle portrait during Full Integration — the kneeling power-up over a neon plaza.',st:{Portrait:'Full Integration idle',Look:'Sword raised, holographic city, no ice crystals'},ab:[['Full Integration','A pure digital construct']]},
+ {n:'Victory',img:()=>CIRWIN,el:'coreflux',r:'R',u:'Victory portrait — standing ready in the neon plaza (reuses the idle plate).',st:{Portrait:'Victory',Look:'Standing ready, energy greatsword, no ice'},ab:[['Compile complete','The ice can keep its excuses.']]}]],
  ['🎯 Ethan',[
  {n:'Ethan "Sureshot" Vance',img:()=>ETHI,el:'gun',r:'R',u:'Joins after the duel; leads in Ethan-led campaign mode, and is a playable heroine.',st:{HP:'110 + 22/Lv',ATK:'12 + 4/Lv (campaign ally)',DEF:'5 + 2/Lv',MP:'30 + 6/Lv (campaign ally)',Crit:'35% (×2)',Ammo:'5'},ab:[['Overwatch','Counter-shot ×1.2 when the enemy moves (1 ammo)'],['Cover','½ damage, 35% dodge for a turn'],['Reload','Refill 5 rounds, +6 MP']]},
  {n:'Ethan — White Horizon Armor',img:()=>ETHHZ,el:'guard',r:'L',u:'Title → ⚔ Heroines → 🎯 Ethan Vance (playable).',st:{HP:'200 + 24/Lv',ATK:'18 + 4/Lv',DEF:'8 + 1.6/Lv',Crit:'15% (×2)',Ammo:'5'},ab:[['Horizon Mend','All his hits heal 25% of damage dealt'],['White Barrier','Barrier up to 40% max HP']]},
@@ -2993,7 +3015,7 @@ const bk=$('hpStlKit');if(bk)bk.onclick=()=>setStlKit(!SDAWN);
 try{stlAltUI()}catch(e){}})();
 
 
-/*VSFIX: VS opponents for later heroines (cae/ros/kvex/mna/noc/iso/stl/ebn/nyx — ebn and nyx also self-register in their modules)*/
+/*VSFIX: VS opponents for later heroines (cae/ros/kvex/mna/noc/iso/stl/ebn/nyx/kav/cir — later girls also self-register in their modules)*/
 (function(){
   if(typeof VS_IDS==='undefined'||typeof VS_FOE==='undefined')return;
   const alt=k=>!!window[k];
@@ -3818,5 +3840,493 @@ nyxAltUI();
 })();
 })();
 
+
+/*KAEL VOSS (The Frozen Circuit / Ice-Crystal Hybrid Cyber-Frost Knight). Code id is 'kav'. Gauge is Rimevolt. Does not alter any other heroine or the Fractured Timeline ft_nyx boss.*/
+const KAVFACE="img/kav_face.jpg?v=334840d5",KAVIDLE="img/kav_idle.jpg?v=0f22077f",KAVSLASH="img/kav_slash.jpg?v=5751cd03",KAVLUNGE="img/kav_lunge.jpg?v=1b50bc3d",KAVLEAP="img/kav_leap.jpg?v=b7a3d3a2",KAVULT="img/kav_ult.jpg?v=0afdbbdd",KAVBURST="img/kav_burst.jpg?v=f54ec219",KAVBURSTIN="img/kav_burstin.jpg?v=8adb9711",KAVOVER="img/kav_over.jpg?v=639c98c3",KAVWIN="img/kav_win.jpg?v=f54ec219";
+window.KAVIMG={face:KAVFACE,idle:KAVIDLE,slash:KAVSLASH,lunge:KAVLUNGE,leap:KAVLEAP,ult:KAVULT,burst:KAVBURST,burstin:KAVBURSTIN,over:KAVOVER,win:KAVWIN};
+GEL.rimevolt=GEL.rimevolt||['#7fe0ff','#082038','❄ Rimevolt'];
+(function(){
+const K=window.KAVK=Object.assign({
+  hp0:350,hpL:42,atk0:25,atkL:4.4,def0:14,defL:2.0,crit:.12,spd0:14,
+  slash:1.15,slashHits:2,slashG:22,rimeBasic:1,maxRime:3,rimeDmg:.06,
+  lunge:2.00,lungeRime:.35,lungeCD:2,lungeG:24,lungeRimeAdd:1,
+  ocCost:40,ocT:3,ocDmg:1.35,ocTaken:1.15,ocSpd:4,ocCrit:.06,
+  azCost:100,azT:3,azDmg:1.55,azTaken:.60,azSpd:5,azCrit:.08,azHit:3.10,
+  ultN:3,ult:1.10,ultFin:3.10,ultFinRime:.25,ultCost:100,
+  hitG:16
+},window.KAVKOVR||{});
+
+function AZ(){return !!(HS&&HS.kav&&HS.kav.az)}
+function OC(){return !!(HS&&HS.kav&&HS.kav.oc)}
+function pose(kind){
+  if(AZ()){
+    if(kind=='face')return KAVFACE;
+    if(kind=='idle'||kind=='burst'||kind=='win')return KAVBURST;
+    if(kind=='burstin')return KAVBURSTIN;
+    if(kind=='slash')return KAVSLASH;
+    if(kind=='lunge')return KAVLUNGE;
+    if(kind=='ult'||kind=='leap')return KAVULT;
+    if(kind=='over')return KAVOVER;
+    return KAVBURST;
+  }
+  if(OC()){
+    if(kind=='face')return KAVFACE;
+    if(kind=='idle'||kind=='over'||kind=='win')return KAVOVER;
+    if(kind=='slash')return KAVSLASH;
+    if(kind=='lunge')return KAVLUNGE;
+    if(kind=='ult'||kind=='leap')return KAVULT;
+    if(kind=='burst'||kind=='burstin')return KAVBURSTIN;
+    return KAVOVER;
+  }
+  if(kind=='face')return KAVFACE;
+  if(kind=='idle')return KAVIDLE;
+  if(kind=='slash')return KAVSLASH;
+  if(kind=='lunge')return KAVLUNGE;
+  if(kind=='leap')return KAVLEAP;
+  if(kind=='ult')return KAVULT;
+  if(kind=='burst')return KAVBURST;
+  if(kind=='burstin')return KAVBURSTIN;
+  if(kind=='over')return KAVOVER;
+  if(kind=='win')return KAVWIN;
+  return KAVIDLE;
+}
+window.kavPose=pose;
+
+const CMDS=()=>[
+  ['kvs','Frostslash',`2 frost-edge hits ×${K.slash}${AZ()||OC()?` (mode amp)`:''} · plants 1 ❄ Rime · +${K.slashG} Rimevolt · no CD`],
+  ['kvl','Glacial Lunge',`pierce ×${K.lunge} (+×${K.lungeRime} per Rime) · plants 1 ❄ Rime · +${K.lungeG} Rimevolt · CD ${K.lungeCD}`],
+  ['kvo','Overclock',`free action · spend ${K.ocCost} Rimevolt · ${K.ocT} actions: dmg ×${K.ocDmg}, taken ×${K.ocTaken}, +${K.ocSpd} SPD, +${Math.round(K.ocCrit*100)}% crit · brighter overheat · can't recast while active`],
+  ['kva','Absolute Zero',`FREE Burst: spend ${K.azCost} Rimevolt, leftover kept, once per fight. ${K.azT} actions: dmg ×${K.azDmg}, taken ×${K.azTaken}, +${K.azSpd} SPD. On entry, a lockdown cut (pierce ×${K.azHit}) FREEZES the foe (skips their next action).`],
+  ['ult','Frozen Circuit',`${K.ultN}× ×${K.ult} + piercing finale ×${K.ultFin} (+×${K.ultFinRime}/Rime)${AZ()||OC()?' · mode amp':''} · ${K.ultCost} Rimevolt`]
+];
+HEROS.kav={n:'Kael Voss',t:'The Frozen Circuit',buffImg:()=>!HS||!HS.kav?null:(HS.kav.az?pose('burst'):HS.kav.oc?pose('over'):null),img:()=>HS&&HS.kav&&HS.kav.won?pose('win'):(HEROS.kav.buffImg()||pose('idle')),face:()=>pose('face'),gauge:'Rimevolt',crit:K.crit,
+ intro:[['Kael Voss',()=>pose('face'),"Kael Voss. I walk the border between the old ice and the new light. Stay behind the frost, or step through it with me."],
+  ['Kael Voss',()=>pose('face'),"The cores burned a hole in my oath. What's left of me still keeps the line."]]
+ ,cmds:CMDS()};
+function rebuildCmds(){
+  const D=HEROS.kav; if(!D)return;
+  D.cmds=CMDS();
+  const box=$('hsCmds'); if(!box||!HS||HS.id!='kav')return;
+  box.innerHTML=D.cmds.map(([k,n,d])=>`<button data-hs="${k}">${n}<small>${d}</small></button>`).join('');
+  box.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
+}
+CRIT_KIT.kav={cc:0,cm:2.0};
+const _st=hsStats;hsStats=function(){if(HS&&HS.id=='kav'){const L=HS.lvl,T=HS.kav;const spdB=(T&&T.az?K.azSpd:0)+(T&&T.oc&&!T.az?K.ocSpd:0);return {mhp:K.hp0+K.hpL*L,atk:Math.round(K.atk0+K.atkL*L),def:Math.round(K.def0+K.defL*L),spd:K.spd0+L+spdB}}return _st.apply(this,arguments)};
+const s0=()=>hsStats();
+const gain=n=>{HS.g=Math.min(GMAX,HS.g+Math.round(n))};
+function dmgMul(){const T=HS.kav;let m=1;if(T&&T.az)m*=K.azDmg;else if(T&&T.oc)m*=K.ocDmg;const r=(E&&E.rime)||0;return m*(1+r*K.rimeDmg)}
+function rimeOf(f){return (f&&f.rime)||0}
+function plantRime(f,n){if(!f||f.hp<=0||!n)return 0;const was=rimeOf(f);f.rime=Math.min(K.maxRime,was+n);return f.rime-was}
+function syncCrit(){const T=HS&&HS.kav;if(!T)return;HEROS.kav.crit=K.crit+(T.az?K.azCrit:0)+(T.oc&&!T.az?K.ocCrit:0)}
+function nHit(f,m,o){if(!f||f.hp<=0)return 0;const cur=E;if(f&&f!==E)E=f;const r=hsHit(m,Object.assign({col:'#7fe0ff'},o||{}));if(f&&f!==cur)E=cur;return r}
+function foes(){return (HS.foes&&HS.foes.length)?HS.foes:[E]}
+function alive(){return foes().filter(f=>f.hp>0)}
+function retarget(){if(E&&E.hp>0)return E;const n=alive()[0];if(n)E=n;return E}
+window.kavOk=k=>{const T=HS&&HS.kav;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
+ if(k=='kvl')return T.cd.lunge<=0;
+ if(k=='kvo')return !T.oc&&!T.az&&HS.g>=K.ocCost;
+ if(k=='kva')return !T.azU&&!T.az&&HS.g>=K.azCost;
+ if(k=='ult')return HS.g>=K.ultCost;return true};
+const tickCD=()=>{const T=HS.kav;if(T.cd.lunge>0)T.cd.lunge--};
+const tickModes=()=>{const T=HS.kav;
+ if(T.az&&--T.azT<=0){T.az=0;syncCrit();rebuildCmds();hsLog('❄ Absolute Zero thaws — the lockdown lifts.','s');try{speak('Kael Voss',pose('face'),'The frost lets go. The line still holds.')}catch(e){}}
+ else if(T.oc&&!T.az&&--T.ocT<=0){T.oc=0;syncCrit();rebuildCmds();hsLog('❄ Overclock cools — the circuits dim.','s');try{speak('Kael Voss',pose('face'),'Heat fades. The ice stays.')}catch(e){}}
+};
+
+async function kavAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!kavOk(k))return;HS.busy=1;const T=HS.kav;let free=0;HS.kavA++;
+ const sp=(im,t,f)=>{try{adSplash(im,t,f)}catch(e){}};
+ const mul=dmgMul();
+ if(k=='kvo'){
+  T.oc=1;T.ocT=K.ocT;HS.g=Math.max(0,HS.g-K.ocCost);
+  syncCrit();rebuildCmds();free=1;
+  hsLog(`❄ <b>OVERCLOCK</b> — ${T.ocT} actions. Circuits run hot.`,'h');
+  try{speak('Kael Voss',pose('face'),'Circuits open. I can hold the heat for a few breaths.')}catch(e){}
+  sp(pose('over'),'Overclock',1);
+  await wait(450);try{await splashWait()}catch(e){}
+  hsUpd();HS.busy=0;hsUpd();return;
+ }
+ if(k=='kva'){
+  T.az=1;T.azU=1;T.azT=K.azT;HS.g=Math.max(0,HS.g-K.azCost);
+  if(T.oc){T.oc=0;T.ocT=0}
+  syncCrit();rebuildCmds();free=1;
+  sp(pose('burstin'),'Absolute Zero',1);
+  const d=nHit(E,K.azHit*K.azDmg,{name:'Absolute Zero',pierce:1});
+  plantRime(E,K.maxRime);
+  if(E&&E.hp>0){E.stun=1;E.charging=0;E.chg=0}
+  hsLog(`❄ <b>ABSOLUTE ZERO</b> — ${T.azT} actions. Lockdown cut for ${d||0}. The foe is FROZEN. Leftover Rimevolt ${HS.g}.`,'h');
+  try{speak('Kael Voss',pose('face'),'Be still. The frost has already decided.')}catch(e){}
+  await wait(450);try{await splashWait()}catch(e){}
+  hsUpd();HS.busy=0;hsUpd();return;
+ }
+ if(k=='kvs'){
+  sp(pose('slash'),'Frostslash');
+  nHit(E,K.slash*mul,{name:'Frostslash'});
+  if(E&&E.hp>0)nHit(E,K.slash*mul,{name:'Frostslash'});
+  const add=plantRime(E,K.rimeBasic);
+  gain(K.slashG);syncCrit();
+  hsLog(`Kael Voss cuts a Frostslash${add?` — ❄ Rime ${rimeOf(E)}`:''}.`,'h');
+ }
+ if(k=='kvl'){
+  sp(pose('lunge'),'Glacial Lunge');
+  const bonus=K.lungeRime*rimeOf(E);
+  nHit(E,(K.lunge+bonus)*mul,{name:'Glacial Lunge',pierce:1});
+  const add=plantRime(E,K.lungeRimeAdd);
+  gain(K.lungeG);syncCrit();
+  T.cd.lunge=K.lungeCD+1;
+  hsLog(`❄ Glacial Lunge — a frost-edge charge${add?` — ❄ Rime ${rimeOf(E)}`:''}.`,'h');
+  try{speak('Kael Voss',pose('face'),'Hold the line. Then break it.')}catch(e){}
+ }
+ if(k=='ult'){
+  HS.g=Math.max(0,HS.g-K.ultCost);
+  sp(pose('ult'),'Frozen Circuit',1);
+  let e0=(HS.foes||[E]).reduce((a,f)=>a+(f.hp||0),0);
+  for(let i=0;i<K.ultN;i++){
+    if(E.hp<=0)retarget();
+    if(!E||E.hp<=0)break;
+    nHit(E,K.ult*mul,{name:'Frozen Circuit'});
+    await wait(160);
+  }
+  alive().forEach(f=>{
+    const r=rimeOf(f);
+    nHit(f,(K.ultFin+K.ultFinRime*r)*mul,{name:'Frozen Circuit Finale',pierce:1});
+  });
+  const e1=(HS.foes||[E]).reduce((a,f)=>a+(f.hp||0),0);
+  hsLog(`❄ Frozen Circuit — a living circuit of frozen light. Dealt ${Math.max(0,e0-e1)}.`,'h');
+  try{speak('Kael Voss',pose('face'),'Ice and core, one cut.')}catch(e){}
+  retarget();
+ }
+ await wait(450);try{await splashWait()}catch(e){}
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ if(E&&E.hp<=0){if(E)E.rime=0;retarget();syncCrit()}
+ hsChkBreak&&hsChkBreak();
+ if(free){HS.busy=0;hsUpd();return}
+ tickCD();tickModes();
+ await wait(900);await hsEnemy(0);
+ if(HS.hp<=0)return hsLose();
+ HS.busy=0;hsUpd();
+}
+window.kavAct=kavAct;
+const _act=hsAct;hsAct=function(k){if(HS&&HS.id=='kav')return kavAct(k);return _act.apply(this,arguments)};
+
+const _core=hsEnemyCore;hsEnemyCore=async function(){if(!HS||HS.id!='kav')return _core.apply(this,arguments);
+ const T=HS.kav,hp0=HS.hp;
+ await _core.apply(this,arguments);
+ if(!T)return;
+ const mul=T.az?K.azTaken:(T.oc?K.ocTaken:1);
+ if(mul!==1&&HS.hp<hp0){
+  const raw=hp0-HS.hp;
+  HS.hp=Math.max(0,hp0-Math.round(raw*mul));
+ }
+};
+
+const _u=hsUpd;hsUpd=function(){const r=_u.apply(this,arguments);if(HS&&HS.id=='kav'&&HS.kav&&E){const T=HS.kav;syncCrit();HEROS.kav.cmds=CMDS();
+ document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs;b.disabled=!kavOk(k)});
+ const st=$('hsSt');if(st)st.textContent=[`❄ Rimevolt ${HS.g}/${GMAX}`,T.az?`❄ ABSOLUTE ZERO ${T.azT}`:'',T.oc&&!T.az?`❄ OVERCLOCK ${T.ocT}`:'',rimeOf(E)?`❄ Rime ${rimeOf(E)}`:''].filter(Boolean).join(' · ');
+ const gt=$('hsGT');if(gt)gt.textContent=`${HS.g} / ${GMAX}`;
+ const gb=$('hsGB');if(gb){gb.style.width=Math.min(100,HS.g/(GMAX/100))+'%';gb.style.background='linear-gradient(90deg,#082038,#1a6a9a 40%,#7fe0ff)'}
+ const im=$('hsImg');if(im){const src=HEROS.kav.img();if(im.src!==src)im.src=src}
+ }return r};
+
+const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='kav'){HS.g=0;HS.kav={az:0,azU:0,azT:0,oc:0,ocT:0,won:0,cd:{lunge:0}};HS.kavA=0;(HS.foes||[E]).forEach(f=>{f.rime=0});syncCrit();rebuildCmds();hsUpd();
+  try{
+    const rv=E&&(E.rv||E.k);
+    if(rv==='cir'||E&&E.k==='vcir'){
+      speak('Kael Voss',pose('face'),'So this is what you became when you threw the ice away.');
+      speak('Kael-7', (window.cirPose&&window.cirPose('face'))||(E.img&&E.img())||pose('face'),'Compromise froze you in place. I kept moving.');
+    }
+  }catch(e){}
+ }return r};
+const _w=hsWin;hsWin=function(){if(HS&&HS.id=='kav'&&HS.kav)HS.kav.won=1;return _w.apply(this,arguments)};
+
+PASS.kav={play:"Frostslash is his no-CD basic and plants ❄ Rime. Glacial Lunge is a piercing charge that hits harder for each Rime. Overclock is a free stance that runs his circuits hot for 3 actions. Bank 100 Rimevolt for Frozen Circuit, or spend it on a free Absolute Zero (once per fight, leftover kept) that freezes the foe.",
+ p:[{i:"❄",n:"Frost Circuit",k:"on",t:`Sword hits plant ❄ Rime on the current foe (max ${K.maxRime}, +${Math.round(K.rimeDmg*100)}% damage each). Rime falls when the foe does. Glacial Lunge gains +×${K.lungeRime} per Rime. When he is hit: +${K.hitG} Rimevolt.`},
+    {i:"❄",n:"Overclock",k:"cond",t:`Spend ${K.ocCost} Rimevolt as a free action to Overclock for ${K.ocT} actions: damage ×${K.ocDmg}, damage taken ×${K.ocTaken}, +${K.ocSpd} SPD, +${Math.round(K.ocCrit*100)}% crit. Can't recast while it is running, and Absolute Zero ends it.`,off:()=>!(HS&&HS.kav&&HS.kav.oc&&!HS.kav.az)},
+    {i:"❄",n:"Absolute Zero",k:"once",t:`Spend ${K.azCost} Rimevolt to enter Absolute Zero once per fight (leftover gauge is kept): damage ×${K.azDmg}, taken ×${K.azTaken}, +${K.azSpd} SPD, for ${K.azT} actions. On entry he cuts (pierce ×${K.azHit}) and FREEZES the foe (they skip their next action). Free action — the enemy does not get a turn from the stance itself. No auto-revive.`,used:()=>HS&&HS.kav&&HS.kav.azU}],
+ off:[]};
+CLEARS.kav=()=>[['Kael Voss',()=>pose('win'),"The border holds. Ice and light, still in the same body."],['Narrator',()=>pose('win'),"🏆 Kael Voss plants the frost-edge greatsword and the ice answers him."]];
+VS_TALK['kav:cir']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Kael Voss vs Kael-7'],['Kael-7',F.img(),"Compromise froze you in place. I kept moving."],['Kael Voss',()=>pose('face'),"So this is what you became when you threw the ice away."],['Narrator',F.img(),F.tip||'']];
+VS_TALK['kav:dk']=(D,F)=>[['Narrator',F.img(),`⚔ VS — Kael Voss vs ${F.n}`],[F.n,F.img(),"A knight split between two ages. I will finish both."],['Kael Voss',()=>pose('face'),"Then come to the border. The frost is still mine."],['Narrator',F.img(),`🖤 ${F.n} — ${VS_DK_TIER[VS_DK_T].n} tier. ${F.tip}`]];
+VS_TALK['kav:nyx']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Kael Voss vs Nyxara'],['Nyxara',F.img(),"Another refugee from a ruined line. Don't expect me to pity the armor."],['Kael Voss',()=>pose('face'),"I didn't cross to be pitied. I crossed to keep a border you would have burned."]];
+VS_TALK['kav:sig']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Kael Voss vs Sigrún'],[F.n,F.img(),"A knight should not be half a machine."],['Kael Voss',()=>pose('face'),"The oath didn't break. It froze around the light and held."]];
+VS_TALK['cir:kav']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Kael-7 vs Kael Voss'],['Kael Voss',F.img(),"So this is what you became when you threw the ice away."],['Kael-7',()=>D.face(),"Compromise froze you in place. I kept moving."]];
+VS_TALK['nyx:kav']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Nyxara vs Kael Voss'],['Kael Voss',F.img(),"I didn't cross to be pitied. I crossed to keep a border you would have burned."],['Nyxara',()=>D.face(),"Then keep it. I have a world of my own to correct."]];
+VS_TALK['sig:kav']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Sigrún vs Kael Voss'],['Kael Voss',F.img(),"The oath didn't break. It froze around the light and held."],[D.n,()=>D.face(),"Then show me it still knows which way to point."]];
+
+const _sr=stHeroRaw;stHeroRaw=function(id){if(id!='kav')return _sr.apply(this,arguments);const D=HEROS.kav,live=HS&&HS.id=='kav'&&STCTX=='hsolo',L=live?HS.lvl:3,mh=K.hp0+K.hpL*L,at=Math.round(K.atk0+K.atkL*L),df=Math.round(K.def0+K.defL*L),T=live?HS.kav:null,spd=K.spd0+L+(T&&T.az?K.azSpd:0)+(T&&T.oc&&!(T&&T.az)?K.ocSpd:0);
+ return `<div class="stTop"><img src="${live?D.img():D.face()}"><div class="stId"><b style="font-size:16px">${D.n}</b><br><small>${D.t}</small><br>Lv <b>${L}</b>${live?` · Fight ${HS.stage+1}/${hsF().length}`:' (start)'}<br>HP ${live?HS.hp:mh}/${mh}${stBar(live?HS.hp:mh,mh,'linear-gradient(90deg,#e33,#f96)')}Rimevolt ${live?HS.g:0} / 500${stBar(live?HS.g:0,500,'#7fe0ff')}</div></div>
+<div class="stSec"><h4>📈 Stats${live?' (live)':''}</h4><table><tr><th>HP</th><td>${K.hp0} + ${K.hpL}/Lv</td></tr><tr><th>ATK</th><td>${at} (${K.atk0} + ${K.atkL}/Lv)</td></tr><tr><th>DEF</th><td>${df} (${K.def0} + ${K.defL}/Lv)</td></tr><tr><th>SPD</th><td>${spd}</td></tr><tr><th>Crit</th><td>${Math.round(K.crit*100)}% (×2)</td></tr><tr><th>Passive</th><td>${PASS.kav.p.map(x=>x.n+': '+x.t).join('<br>')}</td></tr><tr><th>Rimevolt</th><td>+${K.slashG} Frostslash, +${K.lungeG} Glacial Lunge, +${K.hitG} when hit · 40 → Overclock · 100 → Frozen Circuit or Absolute Zero</td></tr>${T?`<tr><th>Now</th><td>${[T.az?`❄ ABSOLUTE ZERO ${T.azT}`:'',T.oc&&!T.az?`❄ OVERCLOCK ${T.ocT}`:'',E&&rimeOf(E)?`❄ Rime ${rimeOf(E)}`:''].filter(Boolean).join(' · ')||'—'}</td></tr>`:''}<tr><th>Story</th><td>Kael Voss was a royal Valkyrie knight caught in a realm collision of ice magic and experimental tech cores in a parallel timeline. He is now a living circuit of frozen light who patrols the border between ancient ice and neon digital wastes — white-cyan armor with ice crystal plating and circuit lines, and a massive frost-energy greatsword. Overclock runs the cores hot. Absolute Zero locks the field in frost. He still believes the ice was never the weakness his other self claims it is.</td></tr></table></div>
+<div class="stSec"><h4>⚔ Moves</h4>${D.cmds.map(([k,n,d])=>`<div><b>${n}</b> — ${d}</div>`).join('')}</div>`};
+const _rs=renderStatus;renderStatus=function(){_rs.apply(this,arguments);if(STW=='her'&&!(HS&&STCTX=='hsolo')){$('stBody').insertAdjacentHTML('beforeend','<hr style="border-color:#2d3a66">'+stHero('kav'))}};
+const b=$('hpKav');if(b)b.onclick=()=>hsModeOpen('kav');
+
+(function(){
+  if(typeof VS_IDS==='undefined'||typeof VS_FOE==='undefined')return;
+  if(!VS_IDS.includes('kav')){
+    const i=VS_IDS.indexOf('dk');
+    VS_IDS.splice(i>=0?i:VS_IDS.length,0,'kav');
+  }
+  VS_FOE.kav={
+    n:'Kael Voss',k:'vkav',rv:'kav',
+    img:()=>KAVIDLE,
+    img2:()=>KAVBURST,
+    hp:980,atk:58,def:12,boss:1,asc:.5,
+    ascN:'ABSOLUTE ZERO',ascE:'❄',
+    ascS:'❄ ABSOLUTE ZERO (×1.2, frost lockdown)',
+    tip:'A royal Valkyrie knight fused with ice and tech cores. Frostslash plants Rime; Glacial Lunge is a piercing charge. Frozen Circuit is a charged greatsword crash — break it (15% of his HP). At ≤50% HP: ABSOLUTE ZERO.',
+    moves:[
+      {n:'Frostslash',p:.95,hits:2,w:5,im:()=>KAVSLASH,msg:'cuts a Frostslash'},
+      {n:'Glacial Lunge',p:1.80,w:3,im:()=>KAVLUNGE,msg:'drives a Glacial Lunge'},
+      {n:'Overclock',w:2,buff:1,im:()=>KAVOVER,msg:'overclocks his frost circuits'},
+      {n:'Frozen Circuit',charge:1,p:2.5,brk:.15,w:2,im:()=>KAVULT,cmsg:'frost and neon braid together — Frozen Circuit is coming!',msg:'unleashes FROZEN CIRCUIT'}
+    ],
+    moves2:[
+      {n:'Frostslash',p:1.10,hits:2,w:5,im:()=>KAVSLASH,msg:'cuts a Frostslash under Absolute Zero'},
+      {n:'Glacial Lunge',p:2.10,w:3,im:()=>KAVLUNGE,msg:'drives a Glacial Lunge under Absolute Zero'},
+      {n:'Absolute Zero',p:2.60,w:2,im:()=>KAVBURST,msg:'brings the field to Absolute Zero'},
+      {n:'Frozen Circuit',charge:1,p:2.8,brk:.15,w:2,im:()=>KAVULT,cmsg:'the frost locks — Frozen Circuit is coming!',msg:'unleashes FROZEN CIRCUIT'}
+    ]
+  };
+  if(typeof VS_TAUNT==='object')VS_TAUNT.kav='I walk the border between the old ice and the new light. Stay behind the frost, or step through it with me.';
+})();
+})();
+/*KAEL-7 "CIRCUIT" VOSS (Pure Cyber Apostate). Code id is 'cir'. Gauge is Coreflux. Rival of Kael Voss. Does not alter any other heroine or the Fractured Timeline ft_nyx boss.*/
+const CIRFACE="img/cir_face.jpg?v=eff99be5",CIRIDLE="img/cir_idle.jpg?v=d7cff95a",CIRSLASH="img/cir_slash.jpg?v=7c9f2fc9",CIRLUNGE="img/cir_lunge.jpg?v=7c9f2fc9",CIRLEAP="img/cir_leap.jpg?v=15ae43d4",CIRULT="img/cir_ult.jpg?v=15ae43d4",CIRBURST="img/cir_burst.jpg?v=028220f9",CIRBURSTIN="img/cir_burstin.jpg?v=028220f9",CIRWIN="img/cir_win.jpg?v=d7cff95a";
+window.CIRIMG={face:CIRFACE,idle:CIRIDLE,slash:CIRSLASH,lunge:CIRLUNGE,leap:CIRLEAP,ult:CIRULT,burst:CIRBURST,burstin:CIRBURSTIN,win:CIRWIN};
+GEL.coreflux=GEL.coreflux||['#5ce1ff','#061018','💠 Coreflux'];
+(function(){
+const K=window.CIRK=Object.assign({
+  hp0:335,hpL:40,atk0:27,atkL:4.7,def0:12,defL:1.9,crit:.13,spd0:15,
+  slash:1.20,slashHits:2,slashG:22,markBasic:1,maxMark:3,markDmg:.05,markPierce:.08,
+  lunge:1.95,lungeMark:.30,lungeCD:2,lungeG:24,lungeMarkAdd:1,
+  sev:2.20,sevCD:3,sevG:26,sevShred:.20,sevT:2,
+  abCost:100,abT:3,abDmg:1.60,abTaken:.62,abSpd:5,abCrit:.08,abG:1.5,
+  ultN:3,ult:1.12,ultFin:3.00,ultFinMark:.22,ultCost:100,
+  hitG:16
+},window.CIRKOVR||{});
+
+function AB(){return !!(HS&&HS.cir&&HS.cir.ab)}
+function pose(kind){
+  if(AB()){
+    if(kind=='face')return CIRFACE;
+    if(kind=='idle'||kind=='burst'||kind=='win')return CIRBURST;
+    if(kind=='burstin')return CIRBURSTIN;
+    if(kind=='slash'||kind=='lunge')return CIRSLASH;
+    if(kind=='ult'||kind=='leap')return CIRULT;
+    return CIRBURST;
+  }
+  if(kind=='face')return CIRFACE;
+  if(kind=='idle')return CIRIDLE;
+  if(kind=='slash')return CIRSLASH;
+  if(kind=='lunge')return CIRLUNGE;
+  if(kind=='leap')return CIRLEAP;
+  if(kind=='ult')return CIRULT;
+  if(kind=='burst'||kind=='burstin')return CIRBURST;
+  if(kind=='win')return CIRWIN;
+  return CIRIDLE;
+}
+window.cirPose=pose;
+
+const CMDS=()=>{
+  const cut=AB()?1:0;
+  const lCD=Math.max(1,K.lungeCD-cut),sCD=Math.max(1,K.sevCD-cut);
+  return [
+    ['c7s','Circuit Cleave',`2 energy-blade hits ×${K.slash}${AB()?` (×${K.abDmg} in Burst)`:''} · plants 1 💠 Core Mark · +${K.slashG} Coreflux · no CD`],
+    ['c7l','Protocol Lunge',`pierce ×${K.lunge} (+×${K.lungeMark} per Mark) · plants 1 💠 Core Mark · +${K.lungeG} Coreflux · CD ${lCD}`],
+    ['c7v','Apostate Sever',`pierce ×${K.sev}${AB()?` (×${K.abDmg} in Burst)`:''} · shreds ${Math.round(K.sevShred*100)}% DEF for ${K.sevT} enemy turns · +${K.sevG} Coreflux · CD ${sCD}`],
+    ['c7b','Full Integration',`FREE Burst: spend ${K.abCost} Coreflux, leftover kept, once per fight. 3 actions +1 per extra 100%. Dmg ×${K.abDmg}, taken ×${K.abTaken}, +${Math.round(K.abCrit*100)}% crit, +${K.abSpd} SPD, CDs −1, Coreflux ×${K.abG}.`],
+    ['ult','Core Severance',`${K.ultN}× ×${K.ult} + piercing finale ×${K.ultFin} (+×${K.ultFinMark}/Mark)${AB()?' · Burst amp':''} · ${K.ultCost} Coreflux`]
+  ];
+};
+HEROS.cir={n:'Kael-7',t:'Circuit',buffImg:()=>!HS||!HS.cir?null:(HS.cir.ab?pose('burst'):null),img:()=>HS&&HS.cir&&HS.cir.won?pose('win'):(HEROS.cir.buffImg()||pose('idle')),face:()=>pose('face'),gauge:'Coreflux',crit:K.crit,
+ intro:[['Kael-7',()=>pose('face'),"Kael-7. Circuit. Ice was a compromise. I stopped compromising."],
+  ['Kael-7',()=>pose('face'),"The hybrid is a failed draft. I am the finished compile."]]
+ ,cmds:CMDS()};
+function rebuildCmds(){
+  const D=HEROS.cir; if(!D)return;
+  D.cmds=CMDS();
+  const box=$('hsCmds'); if(!box||!HS||HS.id!='cir')return;
+  box.innerHTML=D.cmds.map(([k,n,d])=>`<button data-hs="${k}">${n}<small>${d}</small></button>`).join('');
+  box.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
+}
+CRIT_KIT.cir={cc:0,cm:2.0};
+const _st=hsStats;hsStats=function(){if(HS&&HS.id=='cir'){const L=HS.lvl,T=HS.cir;const spdB=T&&T.ab?K.abSpd:0;return {mhp:K.hp0+K.hpL*L,atk:Math.round(K.atk0+K.atkL*L),def:Math.round(K.def0+K.defL*L),spd:K.spd0+L+spdB}}return _st.apply(this,arguments)};
+const s0=()=>hsStats();
+const gain=n=>{const T=HS.cir;const mul=T&&T.ab?K.abG:1;HS.g=Math.min(GMAX,HS.g+Math.round(n*mul))};
+function dmgMul(){const T=HS.cir;let m=T&&T.ab?K.abDmg:1;const mk=(E&&E.cmark)||0;return m*(1+mk*K.markDmg)}
+function markOf(f){return (f&&f.cmark)||0}
+function plantMark(f,n){if(!f||f.hp<=0||!n)return 0;const was=markOf(f);f.cmark=Math.min(K.maxMark,was+n);return f.cmark-was}
+function syncCrit(){const T=HS&&HS.cir;if(!T)return;HEROS.cir.crit=K.crit+(T.ab?K.abCrit:0)}
+function nHit(f,m,o){if(!f||f.hp<=0)return 0;const cur=E;if(f&&f!==E)E=f;const pierce=!!(o&&o.pierce)||(markOf(f)*K.markPierce>0&&o&&o.autoP);const r=hsHit(m,Object.assign({col:'#5ce1ff'},o||{}));if(f&&f!==cur)E=cur;return r}
+function foes(){return (HS.foes&&HS.foes.length)?HS.foes:[E]}
+function alive(){return foes().filter(f=>f.hp>0)}
+function retarget(){if(E&&E.hp>0)return E;const n=alive()[0];if(n)E=n;return E}
+window.cirOk=k=>{const T=HS&&HS.cir;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
+ if(k=='c7l')return T.cd.lunge<=0;
+ if(k=='c7v')return T.cd.sev<=0;
+ if(k=='c7b')return !T.abU&&!T.ab&&HS.g>=K.abCost;
+ if(k=='ult')return HS.g>=K.ultCost;return true};
+const cdVals=()=>{const T=HS.cir,cut=T.ab?1:0;return {lunge:Math.max(1,K.lungeCD-cut),sev:Math.max(1,K.sevCD-cut)}};
+const tickCD=()=>{const T=HS.cir;['lunge','sev'].forEach(x=>{if(T.cd[x]>0)T.cd[x]--});if(E&&E.cshredT){if(--E.cshredT<=0){E.cshred=0;E.cshredT=0}}};
+const tickAb=()=>{const T=HS.cir;if(T.ab&&--T.abT<=0){T.ab=0;syncCrit();rebuildCmds();hsLog('💠 Full Integration drops — the cores go quiet.','s');try{speak('Kael-7',pose('face'),'Compile complete. Returning to baseline.')}catch(e){}}};
+
+async function cirAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!cirOk(k))return;HS.busy=1;const T=HS.cir;let free=0;HS.cirA++;
+ const sp=(im,t,f)=>{try{adSplash(im,t,f)}catch(e){}};
+ const mul=dmgMul();
+ if(k=='c7b'){
+  const extra=Math.max(0,Math.floor(HS.g/100)-1);
+  T.abT=3+extra;T.ab=1;T.abU=1;HS.g=Math.max(0,HS.g-K.abCost);
+  syncCrit();rebuildCmds();free=1;
+  if(T.cd.lunge>0)T.cd.lunge=Math.max(0,T.cd.lunge-1);if(T.cd.sev>0)T.cd.sev=Math.max(0,T.cd.sev-1);
+  hsLog(`💠 <b>FULL INTEGRATION</b> — ${T.abT} actions. Ice was never enough. Leftover Coreflux ${HS.g}.`,'h');
+  try{speak('Kael-7',pose('face'),'Ice was never enough. Watch a finished compile.')}catch(e){}
+  sp(pose('burstin'),'Full Integration',1);
+  await wait(450);try{await splashWait()}catch(e){}
+  hsUpd();HS.busy=0;hsUpd();return;
+ }
+ if(k=='c7s'){
+  sp(pose('slash'),'Circuit Cleave');
+  nHit(E,K.slash*mul,{name:'Circuit Cleave'});
+  if(E&&E.hp>0)nHit(E,K.slash*mul,{name:'Circuit Cleave'});
+  const add=plantMark(E,K.markBasic);
+  gain(K.slashG);syncCrit();
+  hsLog(`Kael-7 cuts a Circuit Cleave${add?` — 💠 Marks ${markOf(E)}`:''}.`,'h');
+ }
+ if(k=='c7l'){
+  sp(pose('lunge'),'Protocol Lunge');
+  const bonus=K.lungeMark*markOf(E);
+  nHit(E,(K.lunge+bonus)*mul,{name:'Protocol Lunge',pierce:1});
+  const add=plantMark(E,K.lungeMarkAdd);
+  gain(K.lungeG);syncCrit();
+  T.cd.lunge=cdVals().lunge+1;
+  hsLog(`💠 Protocol Lunge — a clean compile of a charge${add?` — 💠 Marks ${markOf(E)}`:''}.`,'h');
+  try{speak('Kael-7',pose('face'),'Protocol: close. Cut. Do not linger.')}catch(e){}
+ }
+ if(k=='c7v'){
+  sp(pose('leap'),'Apostate Sever');
+  nHit(E,K.sev*mul,{name:'Apostate Sever',pierce:1});
+  if(E&&E.hp>0){E.cshred=K.sevShred;E.cshredT=K.sevT}
+  gain(K.sevG);syncCrit();
+  T.cd.sev=cdVals().sev+1;
+  hsLog(`💠 Apostate Sever — DEF shredded ${Math.round(K.sevShred*100)}% for ${K.sevT} turns.`,'h');
+  try{speak('Kael-7',pose('face'),'Armor is a delay. I do not wait.')}catch(e){}
+ }
+ if(k=='ult'){
+  HS.g=Math.max(0,HS.g-K.ultCost);
+  sp(pose('ult'),'Core Severance',1);
+  let e0=(HS.foes||[E]).reduce((a,f)=>a+(f.hp||0),0);
+  for(let i=0;i<K.ultN;i++){
+    if(E.hp<=0)retarget();
+    if(!E||E.hp<=0)break;
+    nHit(E,K.ult*mul,{name:'Core Severance'});
+    await wait(160);
+  }
+  alive().forEach(f=>{
+    const mk=markOf(f);
+    nHit(f,(K.ultFin+K.ultFinMark*mk)*mul,{name:'Core Severance Finale',pierce:1});
+  });
+  const e1=(HS.foes||[E]).reduce((a,f)=>a+(f.hp||0),0);
+  hsLog(`💠 Core Severance — a pure digital cut. Dealt ${Math.max(0,e0-e1)}.`,'h');
+  try{speak('Kael-7',pose('face'),'No frost. No compromise. Only the cut.')}catch(e){}
+  retarget();
+ }
+ await wait(450);try{await splashWait()}catch(e){}
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ if(E&&E.hp<=0){if(E){E.cmark=0;E.cshred=0;E.cshredT=0}retarget();syncCrit()}
+ hsChkBreak&&hsChkBreak();
+ if(free){HS.busy=0;hsUpd();return}
+ tickCD();tickAb();
+ await wait(900);await hsEnemy(0);
+ if(HS.hp<=0)return hsLose();
+ HS.busy=0;hsUpd();
+}
+window.cirAct=cirAct;
+const _act=hsAct;hsAct=function(k){if(HS&&HS.id=='cir')return cirAct(k);return _act.apply(this,arguments)};
+
+const _hit=hsHit;hsHit=function(m,o){
+  if(HS&&HS.id=='cir'&&E&&E.cshred&&!(o&&o.pierce)){
+    const cur=E.def;E.def=Math.round(cur*(1-E.cshred));
+    try{return _hit.apply(this,arguments)}finally{E.def=cur}
+  }
+  return _hit.apply(this,arguments);
+};
+
+const _core=hsEnemyCore;hsEnemyCore=async function(){if(!HS||HS.id!='cir')return _core.apply(this,arguments);
+ const T=HS.cir,hp0=HS.hp;
+ await _core.apply(this,arguments);
+ if(!T)return;
+ const mul=T.ab?K.abTaken:1;
+ if(mul<1&&HS.hp<hp0){
+  const raw=hp0-HS.hp;
+  HS.hp=Math.max(0,hp0-Math.round(raw*mul));
+ }
+};
+
+const _u=hsUpd;hsUpd=function(){const r=_u.apply(this,arguments);if(HS&&HS.id=='cir'&&HS.cir&&E){const T=HS.cir;syncCrit();HEROS.cir.cmds=CMDS();
+ document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs;b.disabled=!cirOk(k)});
+ const st=$('hsSt');if(st)st.textContent=[`💠 Coreflux ${HS.g}/${GMAX}`,T.ab?`💠 INTEGRATION ${T.abT}`:'',markOf(E)?`💠 Marks ${markOf(E)}`:'',E.cshred?`💠 DEF shred ${Math.round(E.cshred*100)}%`:''].filter(Boolean).join(' · ');
+ const gt=$('hsGT');if(gt)gt.textContent=`${HS.g} / ${GMAX}`;
+ const gb=$('hsGB');if(gb){gb.style.width=Math.min(100,HS.g/(GMAX/100))+'%';gb.style.background='linear-gradient(90deg,#061018,#0a4a6a 40%,#5ce1ff)'}
+ const im=$('hsImg');if(im){const src=HEROS.cir.img();if(im.src!==src)im.src=src}
+ }return r};
+
+const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='cir'){HS.g=0;HS.cir={ab:0,abU:0,abT:0,won:0,cd:{lunge:0,sev:0}};HS.cirA=0;(HS.foes||[E]).forEach(f=>{f.cmark=0;f.cshred=0;f.cshredT=0});syncCrit();rebuildCmds();hsUpd();
+  try{
+    const rv=E&&(E.rv||E.k);
+    if(rv==='kav'||E&&E.k==='vkav'){
+      speak('Kael-7',pose('face'),'Compromise froze you in place. I kept moving.');
+      speak('Kael Voss',(window.kavPose&&window.kavPose('face'))||(E.img&&E.img())||pose('face'),'So this is what you became when you threw the ice away.');
+    }
+  }catch(e){}
+ }return r};
+const _w=hsWin;hsWin=function(){if(HS&&HS.id=='cir'&&HS.cir)HS.cir.won=1;return _w.apply(this,arguments)};
+
+PASS.cir={play:"Circuit Cleave is his no-CD basic and plants 💠 Core Marks. Protocol Lunge is a piercing charge that hits harder for each Mark. Apostate Sever shreds the foe's DEF. Bank 100 Coreflux for Core Severance, or spend it on a free Full Integration (once per fight, leftover kept).",
+ p:[{i:"💠",n:"Apostate Code",k:"on",t:`Hits plant 💠 Core Marks on the current foe (max ${K.maxMark}, +${Math.round(K.markDmg*100)}% damage each). Marks fall when the foe does. Protocol Lunge gains +×${K.lungeMark} per Mark. He has no ice — only the cores.`},
+    {i:"💠",n:"Full Integration",k:"once",t:`Spend ${K.abCost} Coreflux to enter Full Integration once per fight (leftover gauge is kept): damage ×${K.abDmg}, taken ×${K.abTaken}, Coreflux gain ×${K.abG}, +${Math.round(K.abCrit*100)}% crit, +${K.abSpd} SPD, CDs −1. Lasts 3 actions +1 per extra 100% banked. Free action — the enemy does not get a turn. No auto-revive.`,used:()=>HS&&HS.cir&&HS.cir.abU}],
+ off:[]};
+CLEARS.cir=()=>[['Kael-7',()=>pose('win'),"Compile complete. The ice can keep its excuses."],['Narrator',()=>pose('win'),"🏆 Kael-7 lowers the energy greatsword. The holograms do not flicker."]];
+VS_TALK['cir:dk']=(D,F)=>[['Narrator',F.img(),`⚔ VS — Kael-7 vs ${F.n}`],[F.n,F.img(),"A hollow knight made of light. Easy to unmake."],['Kael-7',()=>pose('face'),"Then try. I already discarded the part of me that could freeze."],['Narrator',F.img(),`🖤 ${F.n} — ${VS_DK_TIER[VS_DK_T].n} tier. ${F.tip}`]];
+VS_TALK['cir:nyx']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Kael-7 vs Nyxara'],['Nyxara',F.img(),"You threw a whole half of yourself away. I at least kept my wings."],['Kael-7',()=>pose('face'),"Wings are weight. I travel lighter."]];
+VS_TALK['cir:sig']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Kael-7 vs Sigrún'],[F.n,F.img(),"There is no frost left in you. What oath do you even keep?"],['Kael-7',()=>pose('face'),"The only oath that compiled: finish the work. End the weakness."]];
+VS_TALK['nyx:cir']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Nyxara vs Kael-7'],['Kael-7',F.img(),"Wings are weight. I travel lighter."],['Nyxara',()=>D.face(),"Travel wherever you like. Just don't stand in my correction."]];
+VS_TALK['sig:cir']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Sigrún vs Kael-7'],['Kael-7',F.img(),"The only oath that compiled: finish the work. End the weakness."],[D.n,()=>D.face(),"An oath without a heart is just a program. I'll cut it anyway."]];
+
+const _sr=stHeroRaw;stHeroRaw=function(id){if(id!='cir')return _sr.apply(this,arguments);const D=HEROS.cir,live=HS&&HS.id=='cir'&&STCTX=='hsolo',L=live?HS.lvl:3,mh=K.hp0+K.hpL*L,at=Math.round(K.atk0+K.atkL*L),df=Math.round(K.def0+K.defL*L),T=live?HS.cir:null,spd=K.spd0+L+(T&&T.ab?K.abSpd:0);
+ return `<div class="stTop"><img src="${live?D.img():D.face()}"><div class="stId"><b style="font-size:16px">${D.n}</b><br><small>${D.t}</small><br>Lv <b>${L}</b>${live?` · Fight ${HS.stage+1}/${hsF().length}`:' (start)'}<br>HP ${live?HS.hp:mh}/${mh}${stBar(live?HS.hp:mh,mh,'linear-gradient(90deg,#e33,#f96)')}Coreflux ${live?HS.g:0} / 500${stBar(live?HS.g:0,500,'#5ce1ff')}</div></div>
+<div class="stSec"><h4>📈 Stats${live?' (live)':''}</h4><table><tr><th>HP</th><td>${K.hp0} + ${K.hpL}/Lv</td></tr><tr><th>ATK</th><td>${at} (${K.atk0} + ${K.atkL}/Lv)</td></tr><tr><th>DEF</th><td>${df} (${K.def0} + ${K.defL}/Lv)</td></tr><tr><th>SPD</th><td>${spd}</td></tr><tr><th>Crit</th><td>${Math.round(K.crit*100)}% (×2)</td></tr><tr><th>Passive</th><td>${PASS.cir.p.map(x=>x.n+': '+x.t).join('<br>')}</td></tr><tr><th>Coreflux</th><td>+${K.slashG} Circuit Cleave, +${K.lungeG} Protocol Lunge, +${K.sevG} Apostate Sever · 100 → Core Severance or Full Integration</td></tr>${T?`<tr><th>Now</th><td>${[T.ab?`💠 INTEGRATION ${T.abT}`:'',E&&markOf(E)?`💠 Marks ${markOf(E)}`:'',E&&E.cshred?`💠 DEF shred`:''].filter(Boolean).join(' · ')||'—'}</td></tr>`:''}<tr><th>Story</th><td>In the same collided timeline, this knight fully abandoned ice magic as too weak and integrated completely with the energy cores. Kael-7 "Circuit" Voss is a pure digital construct in white-cyan angular tech armor, with holographic elements and a massive energy greatsword — no ice crystals. He views the hybrid Kael Voss as a failed compromise, a rival and an antagonist, and he is here to prove the ice should have been thrown away.</td></tr></table></div>
+<div class="stSec"><h4>⚔ Moves</h4>${D.cmds.map(([k,n,d])=>`<div><b>${n}</b> — ${d}</div>`).join('')}</div>`};
+const _rs=renderStatus;renderStatus=function(){_rs.apply(this,arguments);if(STW=='her'&&!(HS&&STCTX=='hsolo')){$('stBody').insertAdjacentHTML('beforeend','<hr style="border-color:#2d3a66">'+stHero('cir'))}};
+const b=$('hpCir');if(b)b.onclick=()=>hsModeOpen('cir');
+
+(function(){
+  if(typeof VS_IDS==='undefined'||typeof VS_FOE==='undefined')return;
+  if(!VS_IDS.includes('cir')){
+    const i=VS_IDS.indexOf('dk');
+    VS_IDS.splice(i>=0?i:VS_IDS.length,0,'cir');
+  }
+  VS_FOE.cir={
+    n:'Kael-7',k:'vcir',rv:'cir',
+    img:()=>CIRIDLE,
+    img2:()=>CIRBURST,
+    hp:960,atk:62,def:10,boss:1,asc:.5,
+    ascN:'FULL INTEGRATION',ascE:'💠',
+    ascS:'💠 FULL INTEGRATION (×1.2, digital overload)',
+    tip:'A pure-cyber apostate who abandoned ice as weakness. Circuit Cleave plants Core Marks; Protocol Lunge is a piercing charge; Apostate Sever shreds DEF. Core Severance is a charged digital crash — break it (15% of his HP). At ≤50% HP: FULL INTEGRATION.',
+    moves:[
+      {n:'Circuit Cleave',p:.98,hits:2,w:5,im:()=>CIRSLASH,msg:'cuts a Circuit Cleave'},
+      {n:'Protocol Lunge',p:1.85,w:3,im:()=>CIRLUNGE,msg:'drives a Protocol Lunge'},
+      {n:'Apostate Sever',p:2.10,w:3,im:()=>CIRLEAP,msg:'cuts an Apostate Sever'},
+      {n:'Core Severance',charge:1,p:2.6,brk:.15,w:2,im:()=>CIRULT,cmsg:'holograms lock into a ring — Core Severance is coming!',msg:'unleashes CORE SEVERANCE'}
+    ],
+    moves2:[
+      {n:'Circuit Cleave',p:1.15,hits:2,w:5,im:()=>CIRSLASH,msg:'cuts a Circuit Cleave under Full Integration'},
+      {n:'Protocol Lunge',p:2.15,w:3,im:()=>CIRLUNGE,msg:'drives a Protocol Lunge under Full Integration'},
+      {n:'Apostate Sever',p:2.40,w:3,im:()=>CIRLEAP,msg:'cuts an Apostate Sever under Full Integration'},
+      {n:'Core Severance',charge:1,p:2.9,brk:.15,w:2,im:()=>CIRULT,cmsg:'the cores scream — Core Severance is coming!',msg:'unleashes CORE SEVERANCE'}
+    ]
+  };
+  if(typeof VS_TAUNT==='object')VS_TAUNT.cir='Ice was a compromise. I stopped compromising.';
+})();
+})();
 
 </script></body></html>
