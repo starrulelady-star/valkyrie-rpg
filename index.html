@@ -3721,7 +3721,11 @@ const _core=hsEnemyCore;hsEnemyCore=async function(){if(!HS||HS.id!='nyx')return
  HS.hp=hp0+BIG;let mv=null,dr=[];
  const L=[...(E.moves||[]),...(E.moves2||[])];const _l=hsLog;
  hsLog=function(t,c){const x=String(t);let m=x.match(/^⚔ .+? (?:attacks with|uses) (.+)!$/);if(m)mv=L.find(z=>z.n==m[1])||mv;if((m=x.match(/^It drains (\d+) HP\./)))dr.push(['d',+m[1]]);if((m=x.match(/^🪽 .+ drains (\d+) HP\./)))dr.push(['l',+m[1]]);return _l.apply(this,arguments)};
- try{await _core.apply(this,arguments)}finally{hsLog=_l}
+ // Freeze Veinlight during a veiled hit: the core grants +20 gauge on any hit, which was shown and then undone, so the bar looked like a drain.
+ const freezeG=!!(T&&T.veil);
+ if(freezeG) Object.defineProperty(HS,'g',{configurable:true,enumerable:true,get(){return g0},set(){}});
+ try{await _core.apply(this,arguments)}
+ finally{hsLog=_l;if(freezeG){try{delete HS.g}catch(e){}HS.g=g0}}
  const raw=Math.max(0,hp0+BIG-HS.hp);HS.hp=hp0;HS.g=g0;
  const off=mv&&!mv.buff&&!mv.guard&&!mv.cover&&!mv.link;
  if(T.veil&&(raw>0||off)){
