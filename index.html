@@ -542,8 +542,13 @@ const GAL=[
  {n:'Burst Mode Standing',img:()=>CELBURST,el:'heartbound',r:'L',u:'Battle portrait during Heartwing Ascension — the preferred Burst armor on a pink-gold celestial sky.',st:{Portrait:'Heartwing Ascension idle',Look:'White-pink-gold celestial armor, heart crystals, massive energy wings'},ab:[['Preferred Burst armor','The look Martin marked as loved']]},
  {n:'Victory',img:()=>CELWIN,el:'heartbound',r:'R',u:'Victory portrait — a new celebratory pose, staff raised, fist in the air, wings flared on the celestial courtyard.',st:{Portrait:'Victory',Look:'Ornate teacher gown, witch hat, heart-orb staff, cheerful raised fist'},ab:[['The lesson holds','The oath remains']]},
  {n:'Summer — Swimsuit',img:()=>CELSIDLE,el:'heartbound',r:'L',u:'Cosmetic swimsuit for the gallery, Hero Select, and the Summer Event. Keeper without head wings or hat, waving on the beach.',st:{Look:'White-pink bikini, back wings only, no hat',Path:'Hero Select outfit button, and the Summer Event forces this look'},ab:[['Swimsuit keeper','No head wings, no hat — the keepers Martin marked']]},
- {n:'Summer — Portrait',img:()=>CELSFACE,el:'heartbound',r:'R',u:'Swimsuit battle portrait.',st:{Look:'Swimsuit face / idle, back wings only'},ab:[['Bond scenes with Mana','A warmer day than the Heartbound usually allows']]},
- {n:'Summer — Victory',img:()=>CELSWIN,el:'heartbound',r:'E',u:'Swimsuit victory — a new celebratory pose on the beach, fist raised, same swimsuit, no hat or head wings.',st:{Look:'Celebratory pose, back wings only, no hat'},ab:[['Summer victory','Same swimsuit, a cheer on the sand']]}]],
+ {n:'Summer — Portrait',img:()=>CELSFACE,el:'heartbound',r:'R',u:'Swimsuit battle portrait — a unique face pose on the beach, finger to her lips, same bikini, no hat or head wings.',st:{Look:'Swimsuit face, back wings only, full body'},ab:[['Bond scenes with Mana','A warmer day than the Heartbound usually allows']]},
+ {n:'Summer — Victory',img:()=>CELSWIN,el:'heartbound',r:'E',u:'Swimsuit victory — a new celebratory pose on the beach, fist raised, same swimsuit, no hat or head wings.',st:{Look:'Celebratory pose, back wings only, no hat'},ab:[['Summer victory','Same swimsuit, a cheer on the sand']]},
+ {n:'Summer — Heart Orb',img:()=>CELSSLASH,el:'heartbound',r:'L',u:'Swimsuit basic — Heart Orb on the beach, staff and a pink-gold orb, same bikini, no hat or head wings.',st:{Look:'Full-body beach attack, back wings only'},ab:[['Heart Orb','A summer lesson, still precise']]},
+ {n:'Summer — Heartbond',img:()=>CELSCAST,el:'heartbound',r:'R',u:'Swimsuit skill cast for Heartbond, Binding Seal, and Wing Guard. Staff raised, glowing heart seals, same bikini, no hat or head wings.',st:{Look:'Cast pose, back wings only'},ab:[['Shared cast plate','Heartbond, Binding Seal, and Wing Guard']]},
+ {n:'Summer — Oath of the Heartwing',img:()=>CELSULT,el:'heartbound',r:'E',u:'Swimsuit Ult — wings fully spread, pink-gold light flood, same bikini, no hat or head wings.',st:{Look:'Wings open, light flood, back wings only'},ab:[['Oath of the Heartwing','The Heartbound oath on the sand']]},
+ {n:'Summer — Heart Lance',img:()=>CELSLANCE,el:'heartbound',r:'L',u:'Swimsuit Burst basic — Heart Lance, a staff beam on the beach, same bikini, no hat or head wings.',st:{Look:'Staff beam, back wings only'},ab:[['Heart Lance','Burst, still in the swimsuit']]},
+ {n:'Summer — Heartwing Ascension',img:()=>CELSBURST,el:'heartbound',r:'R',u:'Swimsuit Burst idle — energy wings and heart crystals, still the bikini, no plate armor, no hat or head wings.',st:{Look:'Energy wings, heart crystals, bikini, no helmet'},ab:[['Heartwing Ascension','A summer Burst, not the armor']]}]],
  ['🎯 Ethan',[
  {n:'Ethan "Sureshot" Vance',img:()=>ETHI,el:'gun',r:'R',u:'Joins after the duel; leads in Ethan-led campaign mode, and is a playable heroine.',st:{HP:'110 + 22/Lv',ATK:'12 + 4/Lv (campaign ally)',DEF:'5 + 2/Lv',MP:'30 + 6/Lv (campaign ally)',Crit:'35% (×2)',Ammo:'5'},ab:[['Overwatch','Counter-shot ×1.2 when the enemy moves (1 ammo)'],['Cover','½ damage, 35% dodge for a turn'],['Reload','Refill 5 rounds, +6 MP']]},
  {n:'Ethan — White Horizon Armor',img:()=>ETHHZ,el:'guard',r:'L',u:'Title → ⚔ Heroines → 🎯 Ethan Vance (playable).',st:{HP:'200 + 24/Lv',ATK:'18 + 4/Lv',DEF:'8 + 1.6/Lv',Crit:'15% (×2)',Ammo:'5'},ab:[['Horizon Mend','All his hits heal 25% of damage dealt'],['White Barrier','Barrier up to 40% max HP']]},
@@ -4344,8 +4349,8 @@ const b=$('hpCir');if(b)b.onclick=()=>hsModeOpen('cir');
 
 /*CELESTINE THE BONDWEAVER (Celestine Heartwing / Celestial Arcane Teacher). Code id is 'cel'. Gauge is Heartbound. Mana's master and mentor. Does not alter the existing Crownsteel heroine, Noire, or the Fractured Timeline ft_nyx boss.*/
 const CELFACE="img/cel_face.jpg?v=8af9fd99",CELIDLE="img/cel_idle.jpg?v=8af9fd99",CELSLASH="img/cel_slash.jpg?v=8af9fd99",CELCAST="img/cel_cast.jpg?v=8af9fd99",CELULT="img/cel_ult.jpg?v=7a95f0c1",CELBURST="img/cel_burst.jpg?v=d33fa7d9",CELBURSTIN="img/cel_burstin.jpg?v=d14a20d2",CELWIN="img/cel_win.jpg?v=f8d8547b",CELLANCE="img/cel_lance.jpg?v=7a95f0c1";
-const CELSFACE="img/cel_sface.jpg?v=43d28bc3",CELSIDLE="img/cel_sidle.jpg?v=43d28bc3",CELSCAST="img/cel_scast.jpg?v=43d28bc3",CELSULT="img/cel_sult.jpg?v=43d28bc3",CELSWIN="img/cel_swin.jpg?v=8090693e",CELSBURST="img/cel_sburst.jpg?v=d33fa7d9";
-window.CELIMG={face:CELFACE,idle:CELIDLE,slash:CELSLASH,cast:CELCAST,ult:CELULT,burst:CELBURST,burstin:CELBURSTIN,win:CELWIN,lance:CELLANCE,sface:CELSFACE,sidle:CELSIDLE,scast:CELSCAST,sult:CELSULT,swin:CELSWIN,sburst:CELSBURST};
+const CELSFACE="img/cel_sface.jpg?v=683a7f51",CELSIDLE="img/cel_sidle.jpg?v=43d28bc3",CELSCAST="img/cel_scast.jpg?v=94c8f35f",CELSULT="img/cel_sult.jpg?v=fbd3b6cd",CELSWIN="img/cel_swin.jpg?v=8090693e",CELSBURST="img/cel_sburst.jpg?v=329cce65",CELSSLASH="img/cel_sslash.jpg?v=d218cd67",CELSLANCE="img/cel_slance.jpg?v=3fc10e76";
+window.CELIMG={face:CELFACE,idle:CELIDLE,slash:CELSLASH,cast:CELCAST,ult:CELULT,burst:CELBURST,burstin:CELBURSTIN,win:CELWIN,lance:CELLANCE,sface:CELSFACE,sidle:CELSIDLE,scast:CELSCAST,sult:CELSULT,swin:CELSWIN,sburst:CELSBURST,sslash:CELSSLASH,slance:CELSLANCE};
 GEL.heartbound=GEL.heartbound||['#ffb0d8','#2a1020','💗 Heartbound'];
 (function(){
 const K=window.CELK=Object.assign({
@@ -4382,8 +4387,9 @@ function pose(kind){
   if(bur){
     if(kind=='face')return sw?CELSFACE:CELFACE;
     if(kind=='idle'||kind=='burst'||kind=='win')return bur&&!sw?CELBURST:(sw?CELSBURST:CELBURST);
-    if(kind=='burstin')return CELBURSTIN;
-    if(kind=='slash'||kind=='lance')return CELLANCE;
+    if(kind=='burstin')return sw?CELSBURST:CELBURSTIN;
+    if(kind=='slash')return sw?CELSSLASH:CELSLASH;
+    if(kind=='lance')return sw?CELSLANCE:CELLANCE;
     if(kind=='cast'||kind=='seal'||kind=='guard')return sw?CELSCAST:CELCAST;
     if(kind=='ult')return sw?CELSULT:CELULT;
     return CELBURST;
@@ -4391,7 +4397,8 @@ function pose(kind){
   if(sw){
     if(kind=='face')return CELSFACE;
     if(kind=='idle')return CELSIDLE;
-    if(kind=='slash'||kind=='lance')return CELSIDLE;
+    if(kind=='slash')return CELSSLASH;
+    if(kind=='lance')return CELSLANCE;
     if(kind=='cast'||kind=='seal'||kind=='guard')return CELSCAST;
     if(kind=='ult')return CELSULT;
     if(kind=='win')return CELSWIN;
