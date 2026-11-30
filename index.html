@@ -110,7 +110,7 @@ button:hover:not(:disabled){background:linear-gradient(#3b56a0,#1d2a55);transfor
 <div class="screen" id="gallery"><div class="ghead"><button id="galBack">◀ Back</button><h1>🖼 Gallery</h1><span></span></div><small>Main Game ⇄ Summer Event · tap a card to enlarge</small><div id="galBody" style="width:100%;display:flex;flex-direction:column;align-items:center"></div></div><div id="galZoom"></div><div class="screen" id="camp"><h1 style="font-size:30px">⛺ Camp</h1><div class="panel"><b>💞 Bond with Ethan: <span id="bondT"></span></b><div id="bondM"><div id="bondB"></div></div><small id="bondP"></small></div><div class="campB"><button class="big" id="cTalk">💬 Talk to Ethan</button><button class="big" id="cStat">📊 Status</button><button class="big" id="cGal">🖼 Gallery</button><button class="big" id="cGo">▶ Continue</button></div><div class="panel" id="campP" style="display:none"></div></div><div class="screen" id="inter"><h1 id="iTitle">Victory!</h1><img class="art" id="iArt" src="img/alt.jpg" style="max-height:38vh"><div class="panel" id="iText"></div><button class="big" id="nextBtn">⛺ To Camp ▶</button></div>
 <div class="screen" id="win"><h1 id="winH">The Dawn is Saved!</h1><img class="art" src="img/bow.jpg"><div class="panel"><span id="winP">Her dark mirror shatters into starlight. Sigrún's frost-light spreads across the land.</span><div id="winStats"></div></div><button class="big" id="again1">↻ Play Again</button></div>
 <div class="screen" id="over"><h1 style="color:#f66">Defeated...</h1><div class="panel">Sigrún's light flickers out... but Valkyries always rise again.</div><button class="big" id="again2">↻ Try Again</button></div>
-<div id="stScr"><div class="sth"><b>📊 Status</b><button class="stTab" data-st="sig">🛡 Sigrún</button><button class="stTab" data-st="eth">🎯 Ethan</button><button class="stTab" data-st="her">⚔ Heroines</button><button id="stClose">✕</button></div><div id="stBody"></div></div><div class="screen" id="hpick"><h1 style="font-size:28px;margin-top:30px">⚔ Heroines</h1><small id="hpIntro">Pick a heroine first. <b style="color:#7fe0ff">🏖 Summer Event</b> is the main path — or take the short Ember Dragon road.</small><div id="hsMode" style="display:none;width:100%;max-width:420px;margin:6px 0;padding:10px;border-radius:14px;border:2px solid #4ac0e0;background:#0a1f33;box-sizing:border-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img id="hsModeImg" style="width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 20%;border:2px solid #c9a24a"><div><b id="hsModeName" style="color:#ffe08a;font-size:17px"></b><br><small id="hsModeSub" style="color:#bcd">Choose a path</small></div></div><div id="hsModeInfo"></div><div id="hsModePick" style="display:flex;flex-direction:column;gap:8px"><button id="hsModeSum" style="padding:12px;border-radius:12px;border:2px solid #4ac0e0;background:#0e2a3a;color:#dff;font-size:16px;text-align:left">🏖 Summer Event<small style="display:block;color:#9de;font-size:12px;margin-top:2px">Main path · beach festival → Dark Valkyrie · continues from your progress</small></button><button id="hsModeShort" style="padding:12px;border-radius:12px;border:1px solid #2d3a66;background:#121a33;color:#bcd;font-size:15px;text-align:left">🐉 Short road<small style="display:block;color:#89a;font-size:12px;margin-top:2px">Frost Wolf → … → Ember Dragon (4 fights)</small></button><button id="hsModeVs" style="padding:12px;border-radius:12px;border:2px solid #c98a4a;background:#2a1a0e;color:#ffe0b0;font-size:16px;text-align:left">⚔ VS Heroine<small style="display:block;color:#dcb;font-size:12px;margin-top:2px">1v1 exhibition · full kit · no festival progress</small></button><button id="hsModeBack" class="big">◀ Back to heroines</button></div><div id="hsModeVsPanel" style="display:none"><b style="color:#ffc070">⚔ VS — pick opponent</b><div id="vsRow" style="display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px"></div><div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><small style="color:#bcd">Lv</small><button data-vslv="7" class="vsLv">7</button><button data-vslv="8" class="vsLv">8</button><button data-vslv="9" class="vsLv">9</button><button data-vslv="10" class="vsLv kon">10</button></div><small id="vsHint" style="color:#9ab"></small><button id="hsModeVsGo" class="big" style="margin-top:8px" disabled>▶ Fight</button><button id="hsModeVsBack" class="big">◀ Back</button></div><div id="hsModeSumStages" style="display:none"><b style="color:#7fe0ff">🏖 Summer — pick chapter</b><div id="sumRow"></div><small id="sumHint"></small><button id="hsModeGo" class="big" style="margin-top:8px" disabled>▶ Start Summer</button><button id="hsModeSumReset" style="margin-top:6px;padding:8px;border-radius:12px;border:1px solid #a44;background:#2a1218;color:#fca;font-size:13px;width:100%">↺ Reset this girl's Summer progress</button><button id="hsModeBack2" class="big">◀ Back</button></div></div><div id="hpList" class="hpc"><button id="hpDak"><img src="img/dakota.jpg"><b>🤠 Dakota Silverspur</b><small>Twin-Blade Gunslinger · Ammo, crits, Outlaw Star burst form</small></button><button id="hpNoi"><img src="img/noire.jpg"><b>🗡 Noire Ashblade</b><small>Twin-Katana Berserker · stronger as HP falls, lifesteal ultimate</small></button><button id="hpSky"><img src="img/skye.jpg"><b>⚡ Skye Vantor</b><small>Summer Speedster · Boost gauge, double actions, Sonic Valkyrie burst form</small></button><button id="hpSer"><img src="img/ser.jpg"><b>✨ Seraphine Vale</b><small>Holy Brawler · gold gauntlets, Faith gauge, Saint of the Tides burst form</small></button><button id="hpSig"><img src="img/sum_sigrun_select.jpg"><b>🪽 Sigrún</b><small>Valkyrie of Sword &amp; Shield · Aegis Guard &amp; ⚜ Retribution, Valor gauge, Ice Form burst</small></button><button id="hpHan"><img src="img/hana.jpg"><b>🌸 Hana Shirasagi</b><small>Sakura Swordswoman · iaido crits, Petals gauge, White Heron Bloom burst form</small></button><button id="hpMor"><img src="img/sum_morgana.jpg"><b>🌊 Morgana Tide</b><small>Tide Caller / Leviathan Binder · Depth gauge, Riptide, Leviathan Ascendant burst</small></button><button id="hpAur"><img src="img/sum_aurelia_select.jpg"><b>👑 Aurelia Crownsteel</b><small>Summer King of Knights · Mana / Pledge / Avalon · EXCALIBUR · King of Knights burst</small></button><button id="hpElo"><img src="img/sum_elowen_select.jpg"><b>🕊 Elowen Brightveil</b><small>Bridal-knight · Vow / Lace Barrier / Veil Waltz · Bridal Oath · White Procession burst</small></button><button id="hpCae"><img src="img/cae_idle.jpg"><b>☀ Caelia Solenne</b><small>Festival-stranded goddess · holy spells, Grace / Bloom, Jasmine Sanctuary · Heaven Unbound burst</small></button><button id="hpRos"><img src="img/ros_sum.jpg"><b>💗 Roselia Amorette</b><small>Matchmaking heart angel · holy spells, Heartmarks, swimsuit ⇄ armor · Celestial Heart burst</small></button><button id="hpFeth"><img src="img/feth_idle.jpg"><b>⏳ Future Ethan</b><small>Guest fighter · Temporal Operative · Time Fracture / Sync · Mission Override · Timeline Collapse</small></button><button id="hpKvex"><img src="img/kvex_idle.jpg"><b>🔥 Kaelyn Vex</b><small>Ash-Timeline Duelist · fire blade, Solar Burn / Ember · Suit ⇄ Swimsuit · Timeline Burn</small></button><button id="hpMna"><img src="img/mana_idle.jpg"><b>✨ Mana the Arcane</b><small>Magical Artillery / Hybrid Support · Emerald Resonance · Arcane Burst · Cataclysm Spell · Armor ⇄ Swimsuit</small></button><button id="hpNoc"><img src="img/noc_idle.jpg"><b>🩸 Noctira</b><small>Crimson Lance · High-ATK Physical Spear DPS / Hybrid Breaker · Cape of the Fallen · Crimson Awakening · Armor ⇄ Swimsuit</small></button><button id="hpIso"><img src="img/iso_idle.jpg"><b>🔷 Isolde Clairenne</b><small>Knight of the Sapphire Crown · Royal Greatsword / Stance Knight · Three Oaths · Coronation of the Dawn · Armor ⇄ Swimsuit</small></button><button id="hpStl"><img src="img/stl_idle.jpg"><b>⭐ Stellara</b><small>Starforged Blade · Star-Seal Sword DPS · Onyx ⇄ Dawnlight · Starforged Eclipse · Armor ⇄ Swimsuit</small></button><button id="hpEbn"><img src="img/ebn_idle.jpg?v=9381946f"><b>⛓ Ebonwing</b><small>The Self-Crowned · Chain-Whip Anti-Hero · Rage ⇄ Sovereign · Crimson Mandate · Armor ⇄ Swimsuit</small></button><button id="hpNyx"><img src="img/nyx_idle.jpg?v=7d761b83"><b>🦋 Nyxara</b><small>The Last Butterfly · Dual-Sword Rift Duelist · Vein Traces · Crimson Chrysalis · Armor ⇄ Swimsuit ⇄ Alt</small></button><button id="hpKav"><img src="img/kav_idle.jpg?v=0f22077f"><b>❄ Kael Voss</b><small>The Frozen Circuit · Cyber-Frost Knight · Overclock · Absolute Zero</small></button><button id="hpCir"><img src="img/cir_idle.jpg?v=d7cff95a"><b>💠 Kael-7</b><small>Circuit · Pure Cyber Apostate · Full Integration</small></button><button id="hpEth"><img src="img/eth_portrait.jpg"><b>🎯 Ethan Vance</b><small>Guest fighter · White Horizon rifle knight · Resolve / barrier / counters · Survival Mode burst</small></button></div><button id="hpDakAlt" onclick="setDakAlt(!DALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a2030;color:#ffe08a;font-size:15px">🎨 Dakota outfit ⇄</button><button id="hpEloAlt" onclick="eloNextAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8c0ff;background:#22182e;color:#ffe8f0;font-size:15px">🎨 Elowen outfit ⇄</button><button id="hpAurAlt" onclick="setAurAlt(!AALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a1830;color:#ffe08a;font-size:15px">🎨 Aurelia outfit ⇄</button><button id="hpNoiAlt" onclick="setNoAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">🎨 Noire outfit ⇄</button><button id="hpNoiSer" onclick="setNoSer(!NSER)" style="margin:0 0 6px;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">💢 Serious Mode ⇄</button><button id="hpMnaAlt" onclick="setMnaAlt(!MALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #5eecc0;background:#102820;color:#c8ffe8;font-size:15px">🎨 Mana outfit: Armor ⇄</button><button id="hpNocAlt" onclick="setNocAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e23b4a;background:#2a1018;color:#ffd0d6;font-size:15px">🎨 Noctira outfit: Armor ⇄</button><button id="hpIsoAlt" onclick="setIsoAlt(!IALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #3c7ee0;background:#102038;color:#d4e6ff;font-size:15px">🎨 Isolde outfit: Armor ⇄</button><button id="hpStlKit" onclick="setStlKit(!SDAWN)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">⚔ Stellara kit: Onyx ⇄</button><button id="hpStlAlt" onclick="setStlAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">🎨 Stellara outfit: Armor ⇄</button><button id="hpEbnEdict" onclick="setEbnEdict(({'base':'rage','rage':'sov','sov':'base'})[EDICT]||'rage')" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">⛓ Ebonwing edict: Base Edict ⇄</button><button id="hpEbnAlt" onclick="setEbnAlt(!EALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Ebonwing outfit: Armor ⇄</button><button id="hpNyxAlt" onclick="cycleNyxOut()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Nyxara outfit: Armor ⇄</button><button class="big" id="hpBack">◀ Back</button></div><div class="screen" id="hsolo"><div class="esTop" style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:4px;flex-wrap:wrap"><button id="hsQuit" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">◀ Title</button><div style="display:flex;gap:4px;align-items:center"><button id="btlSpdBtn" title="Battle speed" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#7fe0ff;font-size:13px">▶1x</button><button id="btlSkipBtn" title="Skip cut-in FX" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:12px;opacity:.75">Skip FX</button></div><button id="hsStatB" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">📊 Status</button></div><div id="hsFoes"></div><div id="hsPicWrap"><div id="hsPic"></div><div id="hsBqBadge" title="Bouquet Drain">💐</div></div><div class="name" id="hsName"></div><div style="width:100%"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HP</span><span id="hsEhpT"></span></div><div class="esb"><i id="hsEhpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div id="hsEst"></div></div><div id="hsHero"><img id="hsImg"><div class="esI"><b></b> <span id="hsLv"></span><div class="lbl"><span>HP</span><span id="hsHpT"></span></div><div class="esb"><i id="hsHpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div class="lbl"><span>Ammo</span><span id="hsAmL" style="color:#ffb347"></span></div><div class="lbl"><span id="hsGN"></span><span id="hsGT"></span></div><div class="esb gseg"><i id="hsGB" style="background:#ffd27a"></i></div><div id="hsSt"></div></div></div><div id="hsPasW"><div id="hsPas" class="pasBar"></div><div id="hsPasTip"></div></div><button id="hsOSF" style="display:none"></button><div id="hsCmds"></div><div id="hsLog"></div></div><script>
+<div id="stScr"><div class="sth"><b>📊 Status</b><button class="stTab" data-st="sig">🛡 Sigrún</button><button class="stTab" data-st="eth">🎯 Ethan</button><button class="stTab" data-st="her">⚔ Heroines</button><button id="stClose">✕</button></div><div id="stBody"></div></div><div class="screen" id="hpick"><h1 style="font-size:28px;margin-top:30px">⚔ Heroines</h1><small id="hpIntro">Pick a heroine first. <b style="color:#7fe0ff">🏖 Summer Event</b> is the main path — or take the short Ember Dragon road.</small><div id="hsMode" style="display:none;width:100%;max-width:420px;margin:6px 0;padding:10px;border-radius:14px;border:2px solid #4ac0e0;background:#0a1f33;box-sizing:border-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img id="hsModeImg" style="width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 20%;border:2px solid #c9a24a"><div><b id="hsModeName" style="color:#ffe08a;font-size:17px"></b><br><small id="hsModeSub" style="color:#bcd">Choose a path</small></div></div><div id="hsModeInfo"></div><div id="hsModePick" style="display:flex;flex-direction:column;gap:8px"><button id="hsModeSum" style="padding:12px;border-radius:12px;border:2px solid #4ac0e0;background:#0e2a3a;color:#dff;font-size:16px;text-align:left">🏖 Summer Event<small style="display:block;color:#9de;font-size:12px;margin-top:2px">Main path · beach festival → Dark Valkyrie · continues from your progress</small></button><button id="hsModeShort" style="padding:12px;border-radius:12px;border:1px solid #2d3a66;background:#121a33;color:#bcd;font-size:15px;text-align:left">🐉 Short road<small style="display:block;color:#89a;font-size:12px;margin-top:2px">Frost Wolf → … → Ember Dragon (4 fights)</small></button><button id="hsModeVs" style="padding:12px;border-radius:12px;border:2px solid #c98a4a;background:#2a1a0e;color:#ffe0b0;font-size:16px;text-align:left">⚔ VS Heroine<small style="display:block;color:#dcb;font-size:12px;margin-top:2px">1v1 exhibition · full kit · no festival progress</small></button><button id="hsModeBack" class="big">◀ Back to heroines</button></div><div id="hsModeVsPanel" style="display:none"><b style="color:#ffc070">⚔ VS — pick opponent</b><div id="vsRow" style="display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px"></div><div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><small style="color:#bcd">Lv</small><button data-vslv="7" class="vsLv">7</button><button data-vslv="8" class="vsLv">8</button><button data-vslv="9" class="vsLv">9</button><button data-vslv="10" class="vsLv kon">10</button></div><small id="vsHint" style="color:#9ab"></small><button id="hsModeVsGo" class="big" style="margin-top:8px" disabled>▶ Fight</button><button id="hsModeVsBack" class="big">◀ Back</button></div><div id="hsModeSumStages" style="display:none"><b style="color:#7fe0ff">🏖 Summer — pick chapter</b><div id="sumRow"></div><small id="sumHint"></small><button id="hsModeGo" class="big" style="margin-top:8px" disabled>▶ Start Summer</button><button id="hsModeSumReset" style="margin-top:6px;padding:8px;border-radius:12px;border:1px solid #a44;background:#2a1218;color:#fca;font-size:13px;width:100%">↺ Reset this girl's Summer progress</button><button id="hsModeBack2" class="big">◀ Back</button></div></div><div id="hpList" class="hpc"><button id="hpDak"><img src="img/dakota.jpg"><b>🤠 Dakota Silverspur</b><small>Twin-Blade Gunslinger · Ammo, crits, Outlaw Star burst form</small></button><button id="hpNoi"><img src="img/noire.jpg"><b>🗡 Noire Ashblade</b><small>Twin-Katana Berserker · stronger as HP falls, lifesteal ultimate</small></button><button id="hpSky"><img src="img/skye.jpg"><b>⚡ Skye Vantor</b><small>Summer Speedster · Boost gauge, double actions, Sonic Valkyrie burst form</small></button><button id="hpSer"><img src="img/ser.jpg"><b>✨ Seraphine Vale</b><small>Holy Brawler · gold gauntlets, Faith gauge, Saint of the Tides burst form</small></button><button id="hpSig"><img src="img/sum_sigrun_select.jpg"><b>🪽 Sigrún</b><small>Valkyrie of Sword &amp; Shield · Aegis Guard &amp; ⚜ Retribution, Valor gauge, Ice Form burst</small></button><button id="hpHan"><img src="img/hana.jpg"><b>🌸 Hana Shirasagi</b><small>Sakura Swordswoman · iaido crits, Petals gauge, White Heron Bloom burst form</small></button><button id="hpMor"><img src="img/sum_morgana.jpg"><b>🌊 Morgana Tide</b><small>Tide Caller / Leviathan Binder · Depth gauge, Riptide, Leviathan Ascendant burst</small></button><button id="hpAur"><img src="img/sum_aurelia_select.jpg"><b>👑 Aurelia Crownsteel</b><small>Summer King of Knights · Mana / Pledge / Avalon · EXCALIBUR · King of Knights burst</small></button><button id="hpElo"><img src="img/sum_elowen_select.jpg"><b>🕊 Elowen Brightveil</b><small>Bridal-knight · Vow / Lace Barrier / Veil Waltz · Bridal Oath · White Procession burst</small></button><button id="hpCae"><img src="img/cae_idle.jpg"><b>☀ Caelia Solenne</b><small>Festival-stranded goddess · holy spells, Grace / Bloom, Jasmine Sanctuary · Heaven Unbound burst</small></button><button id="hpRos"><img src="img/ros_sum.jpg"><b>💗 Roselia Amorette</b><small>Matchmaking heart angel · holy spells, Heartmarks, swimsuit ⇄ armor · Celestial Heart burst</small></button><button id="hpFeth"><img src="img/feth_idle.jpg"><b>⏳ Future Ethan</b><small>Guest fighter · Temporal Operative · Time Fracture / Sync · Mission Override · Timeline Collapse</small></button><button id="hpKvex"><img src="img/kvex_idle.jpg"><b>🔥 Kaelyn Vex</b><small>Ash-Timeline Duelist · fire blade, Solar Burn / Ember · Suit ⇄ Swimsuit · Timeline Burn</small></button><button id="hpMna"><img src="img/mana_idle.jpg"><b>✨ Mana the Arcane</b><small>Magical Artillery / Hybrid Support · Emerald Resonance · Arcane Burst · Cataclysm Spell · Armor ⇄ Swimsuit</small></button><button id="hpNoc"><img src="img/noc_idle.jpg"><b>🩸 Noctira</b><small>Crimson Lance · High-ATK Physical Spear DPS / Hybrid Breaker · Cape of the Fallen · Crimson Awakening · Armor ⇄ Swimsuit</small></button><button id="hpIso"><img src="img/iso_idle.jpg"><b>🔷 Isolde Clairenne</b><small>Knight of the Sapphire Crown · Royal Greatsword / Stance Knight · Three Oaths · Coronation of the Dawn · Armor ⇄ Swimsuit</small></button><button id="hpStl"><img src="img/stl_idle.jpg"><b>⭐ Stellara</b><small>Starforged Blade · Star-Seal Sword DPS · Onyx ⇄ Dawnlight · Starforged Eclipse · Armor ⇄ Swimsuit</small></button><button id="hpEbn"><img src="img/ebn_idle.jpg?v=9381946f"><b>⛓ Ebonwing</b><small>The Self-Crowned · Chain-Whip Anti-Hero · Rage ⇄ Sovereign · Crimson Mandate · Armor ⇄ Swimsuit</small></button><button id="hpNyx"><img src="img/nyx_idle.jpg?v=7d761b83"><b>🦋 Nyxara</b><small>The Last Butterfly · Dual-Sword Rift Duelist · Vein Traces · Crimson Chrysalis · Armor ⇄ Swimsuit ⇄ Alt</small></button><button id="hpKav"><img src="img/kav_idle.jpg?v=0f22077f"><b>❄ Kael Voss</b><small>The Frozen Circuit · Cyber-Frost Knight · Overclock · Absolute Zero</small></button><button id="hpCir"><img src="img/cir_idle.jpg?v=d7cff95a"><b>💠 Kael-7</b><small>Circuit · Pure Cyber Apostate · Full Integration</small></button><button id="hpCel"><img src="img/cel_idle.jpg?v=8af9fd99"><b>💗 Celestine</b><small>The Bondweaver · Heartbound Mage / Support · Heartwing Ascension · Armor ⇄ Swimsuit</small></button><button id="hpEth"><img src="img/eth_portrait.jpg"><b>🎯 Ethan Vance</b><small>Guest fighter · White Horizon rifle knight · Resolve / barrier / counters · Survival Mode burst</small></button></div><button id="hpDakAlt" onclick="setDakAlt(!DALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a2030;color:#ffe08a;font-size:15px">🎨 Dakota outfit ⇄</button><button id="hpEloAlt" onclick="eloNextAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8c0ff;background:#22182e;color:#ffe8f0;font-size:15px">🎨 Elowen outfit ⇄</button><button id="hpAurAlt" onclick="setAurAlt(!AALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a1830;color:#ffe08a;font-size:15px">🎨 Aurelia outfit ⇄</button><button id="hpNoiAlt" onclick="setNoAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">🎨 Noire outfit ⇄</button><button id="hpNoiSer" onclick="setNoSer(!NSER)" style="margin:0 0 6px;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">💢 Serious Mode ⇄</button><button id="hpMnaAlt" onclick="setMnaAlt(!MALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #5eecc0;background:#102820;color:#c8ffe8;font-size:15px">🎨 Mana outfit: Armor ⇄</button><button id="hpNocAlt" onclick="setNocAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e23b4a;background:#2a1018;color:#ffd0d6;font-size:15px">🎨 Noctira outfit: Armor ⇄</button><button id="hpIsoAlt" onclick="setIsoAlt(!IALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #3c7ee0;background:#102038;color:#d4e6ff;font-size:15px">🎨 Isolde outfit: Armor ⇄</button><button id="hpStlKit" onclick="setStlKit(!SDAWN)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">⚔ Stellara kit: Onyx ⇄</button><button id="hpStlAlt" onclick="setStlAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">🎨 Stellara outfit: Armor ⇄</button><button id="hpEbnEdict" onclick="setEbnEdict(({'base':'rage','rage':'sov','sov':'base'})[EDICT]||'rage')" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">⛓ Ebonwing edict: Base Edict ⇄</button><button id="hpEbnAlt" onclick="setEbnAlt(!EALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Ebonwing outfit: Armor ⇄</button><button id="hpNyxAlt" onclick="cycleNyxOut()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Nyxara outfit: Armor ⇄</button><button id="hpCelAlt" onclick="setCelAlt(!CALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8a0c0;background:#2a1020;color:#ffe0f0;font-size:15px">🎨 Celestine outfit: Armor ⇄</button><button class="big" id="hpBack">◀ Back</button></div><div class="screen" id="hsolo"><div class="esTop" style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:4px;flex-wrap:wrap"><button id="hsQuit" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">◀ Title</button><div style="display:flex;gap:4px;align-items:center"><button id="btlSpdBtn" title="Battle speed" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#7fe0ff;font-size:13px">▶1x</button><button id="btlSkipBtn" title="Skip cut-in FX" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:12px;opacity:.75">Skip FX</button></div><button id="hsStatB" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">📊 Status</button></div><div id="hsFoes"></div><div id="hsPicWrap"><div id="hsPic"></div><div id="hsBqBadge" title="Bouquet Drain">💐</div></div><div class="name" id="hsName"></div><div style="width:100%"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HP</span><span id="hsEhpT"></span></div><div class="esb"><i id="hsEhpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div id="hsEst"></div></div><div id="hsHero"><img id="hsImg"><div class="esI"><b></b> <span id="hsLv"></span><div class="lbl"><span>HP</span><span id="hsHpT"></span></div><div class="esb"><i id="hsHpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div class="lbl"><span>Ammo</span><span id="hsAmL" style="color:#ffb347"></span></div><div class="lbl"><span id="hsGN"></span><span id="hsGT"></span></div><div class="esb gseg"><i id="hsGB" style="background:#ffd27a"></i></div><div id="hsSt"></div></div></div><div id="hsPasW"><div id="hsPas" class="pasBar"></div><div id="hsPasTip"></div></div><button id="hsOSF" style="display:none"></button><div id="hsCmds"></div><div id="hsLog"></div></div><script>
 try{document.querySelector('.jsw').style.display='none'}catch(e){}
 // touch: fire click on touchend (no 300ms delay / works in webviews); preventDefault avoids double click
 document.addEventListener('touchend',e=>{const b=e.target.closest&&e.target.closest('button,.acard,.ev');if(b&&!b.disabled&&e.cancelable){e.preventDefault();b.click()}},{passive:false});
@@ -531,6 +531,19 @@ const GAL=[
  {n:'Full Integration',img:()=>CIRBURSTIN,el:'coreflux',r:'L',u:'Full Integration — a free Burst at 100 Coreflux, once per fight. Leftover Coreflux is kept. Uses the kneeling power-up plate.',st:{Duration:'3 actions +1 per extra 100% banked',Damage:'×1.60',Taken:'×0.62',SPD:'+5',Crit:'+8%'},ab:[['Full Integration','Ice was never enough. Watch a finished compile. The enemy does not get a turn when he awakens.']]},
  {n:'Burst Mode Standing',img:()=>CIRBURST,el:'coreflux',r:'L',u:'Battle portrait during Full Integration — the kneeling power-up over a neon plaza.',st:{Portrait:'Full Integration idle',Look:'Sword raised, holographic city, no ice crystals'},ab:[['Full Integration','A pure digital construct']]},
  {n:'Victory',img:()=>CIRWIN,el:'coreflux',r:'R',u:'Victory portrait — standing ready in the neon plaza (reuses the idle plate).',st:{Portrait:'Victory',Look:'Standing ready, energy greatsword, no ice'},ab:[['Compile complete','The ice can keep its excuses.']]}]],
+ ['💗 Celestine',[
+ {n:'Celestine the Bondweaver',img:()=>CELIDLE,el:'heartbound',r:'L',u:'Title → ⚔ Heroines → 💗 Celestine.',st:{HP:'310 + 38/Lv',ATK:'16 + 3.2/Lv',DEF:'13 + 2.0/Lv',Crit:'10% (×2)',Gauge:'Heartbound (500)'},ab:[['The Bondweaver','Celestine Heartwing, Celestial Arcane Teacher of the Frozen Dawn, master and mentor to Mana the Arcane'],['Heartbound','Her heart motifs are binding contracts and protective auras, not decoration']]},
+ {n:'Celestine — Portrait',img:()=>CELFACE,el:'heartbound',r:'R',u:'Battle portrait — used for status, introductions, and Burst speech.',st:{Role:'The Bondweaver',Title:'Celestial Arcane Teacher'},ab:[['Battle portrait','Layered white-gold-pink wings, a witch hat, and a heart-orb staff']]},
+ {n:'Heart Orb',img:()=>CELSLASH,el:'heartbound',r:'R',u:'Basic, no cooldown. Two pink-gold staff orbs. In Burst this becomes Heart Lance.',st:{Damage:'2 × ×0.85 (Burst: pierce ×1.70)',Heartbound:'+18 / +20'},ab:[['No cooldown','A gentle staff, until it is not']]},
+ {n:'Heartbond / Binding Seal / Wing Guard',img:()=>CELCAST,el:'heartbound',r:'E',u:'The supportive mid-kit. Heartbond heals and lifts ATK/DEF. Binding Seal plants heart marks and restrains. Wing Guard raises a barrier. In 1v1 every one of these lands on her.',st:{Heartbond:'heal 18% + ATK/DEF for 2 actions (3 at Bond 60)',Seal:'×1.05, marks, restrain',Guard:'barrier 18% of max HP (25% in Burst)'},ab:[['Support hybrid','She rarely takes the front line unless Mana or the Valkyries are in true danger']]},
+ {n:'Oath of the Heartwing',img:()=>CELULT,el:'heartbound',r:'L',u:'Ultimate at 100 Heartbound. A party (self) heal, strong buffs, and a short Heartbound window. In Burst it also fires a piercing pulse and leaves a one-hit ward.',st:{Heal:'28% (40% in Burst)',Buffs:'ATK / CRIT / DEF for 3 actions',Burst:'pierce ×2.40 + a one-hit ward'},ab:[['Oath of the Heartwing','Wings fully spread, pink-gold light flood']]},
+ {n:'Heart Lance',img:()=>CELLANCE,el:'heartbound',r:'L',u:'Burst basic — a staff beam. Uses the preferred Burst armor with the staff forward.',st:{Damage:'pierce ×1.70',Heartbound:'+20'},ab:[['Heart Lance','The Heartbound, focused to a point']]},
+ {n:'Heartwing Ascension',img:()=>CELBURSTIN,el:'heartbound',r:'L',u:'Heartwing Ascension — a free Burst at 100 Heartbound, once per fight. Leftover Heartbound is kept.',st:{Duration:'3 actions +1 per extra 100% banked',Heals:'×1.40',Damage:'×1.35',SPD:'+3'},ab:[['Heartwing Ascension','Celestial white-pink-gold armor, glowing heart crystals, massive energy wings. The enemy does not get a turn when she awakens.']]},
+ {n:'Burst Mode Standing',img:()=>CELBURST,el:'heartbound',r:'L',u:'Battle portrait during Heartwing Ascension — the preferred Burst armor on a pink-gold celestial sky.',st:{Portrait:'Heartwing Ascension idle',Look:'White-pink-gold celestial armor, heart crystals, massive energy wings'},ab:[['Preferred Burst armor','The look Martin marked as loved']]},
+ {n:'Victory',img:()=>CELWIN,el:'heartbound',r:'R',u:'Victory portrait — a new celebratory pose, staff raised, fist in the air, wings flared on the celestial courtyard.',st:{Portrait:'Victory',Look:'Ornate teacher gown, witch hat, heart-orb staff, cheerful raised fist'},ab:[['The lesson holds','The oath remains']]},
+ {n:'Summer — Swimsuit',img:()=>CELSIDLE,el:'heartbound',r:'L',u:'Cosmetic swimsuit for the gallery, Hero Select, and the Summer Event. Keeper without head wings or hat, waving on the beach.',st:{Look:'White-pink bikini, back wings only, no hat',Path:'Hero Select outfit button, and the Summer Event forces this look'},ab:[['Swimsuit keeper','No head wings, no hat — the keepers Martin marked']]},
+ {n:'Summer — Portrait',img:()=>CELSFACE,el:'heartbound',r:'R',u:'Swimsuit battle portrait.',st:{Look:'Swimsuit face / idle, back wings only'},ab:[['Bond scenes with Mana','A warmer day than the Heartbound usually allows']]},
+ {n:'Summer — Victory',img:()=>CELSWIN,el:'heartbound',r:'E',u:'Swimsuit victory — a new celebratory pose on the beach, fist raised, same swimsuit, no hat or head wings.',st:{Look:'Celebratory pose, back wings only, no hat'},ab:[['Summer victory','Same swimsuit, a cheer on the sand']]}]],
  ['🎯 Ethan',[
  {n:'Ethan "Sureshot" Vance',img:()=>ETHI,el:'gun',r:'R',u:'Joins after the duel; leads in Ethan-led campaign mode, and is a playable heroine.',st:{HP:'110 + 22/Lv',ATK:'12 + 4/Lv (campaign ally)',DEF:'5 + 2/Lv',MP:'30 + 6/Lv (campaign ally)',Crit:'35% (×2)',Ammo:'5'},ab:[['Overwatch','Counter-shot ×1.2 when the enemy moves (1 ammo)'],['Cover','½ damage, 35% dodge for a turn'],['Reload','Refill 5 rounds, +6 MP']]},
  {n:'Ethan — White Horizon Armor',img:()=>ETHHZ,el:'guard',r:'L',u:'Title → ⚔ Heroines → 🎯 Ethan Vance (playable).',st:{HP:'200 + 24/Lv',ATK:'18 + 4/Lv',DEF:'8 + 1.6/Lv',Crit:'15% (×2)',Ammo:'5'},ab:[['Horizon Mend','All his hits heal 25% of damage dealt'],['White Barrier','Barrier up to 40% max HP']]},
@@ -3015,7 +3028,7 @@ const bk=$('hpStlKit');if(bk)bk.onclick=()=>setStlKit(!SDAWN);
 try{stlAltUI()}catch(e){}})();
 
 
-/*VSFIX: VS opponents for later heroines (cae/ros/kvex/mna/noc/iso/stl/ebn/nyx/kav/cir — later girls also self-register in their modules)*/
+/*VSFIX: VS opponents for later heroines (cae/ros/kvex/mna/noc/iso/stl/ebn/nyx/kav/cir/cel — later girls also self-register in their modules)*/
 (function(){
   if(typeof VS_IDS==='undefined'||typeof VS_FOE==='undefined')return;
   const alt=k=>!!window[k];
@@ -4326,6 +4339,366 @@ const b=$('hpCir');if(b)b.onclick=()=>hsModeOpen('cir');
     ]
   };
   if(typeof VS_TAUNT==='object')VS_TAUNT.cir='Ice was a compromise. I stopped compromising.';
+})();
+})();
+
+/*CELESTINE THE BONDWEAVER (Celestine Heartwing / Celestial Arcane Teacher). Code id is 'cel'. Gauge is Heartbound. Mana's master and mentor. Does not alter the existing Crownsteel heroine, Noire, or the Fractured Timeline ft_nyx boss.*/
+const CELFACE="img/cel_face.jpg?v=8af9fd99",CELIDLE="img/cel_idle.jpg?v=8af9fd99",CELSLASH="img/cel_slash.jpg?v=8af9fd99",CELCAST="img/cel_cast.jpg?v=8af9fd99",CELULT="img/cel_ult.jpg?v=7a95f0c1",CELBURST="img/cel_burst.jpg?v=d33fa7d9",CELBURSTIN="img/cel_burstin.jpg?v=d14a20d2",CELWIN="img/cel_win.jpg?v=f8d8547b",CELLANCE="img/cel_lance.jpg?v=7a95f0c1";
+const CELSFACE="img/cel_sface.jpg?v=43d28bc3",CELSIDLE="img/cel_sidle.jpg?v=43d28bc3",CELSCAST="img/cel_scast.jpg?v=43d28bc3",CELSULT="img/cel_sult.jpg?v=43d28bc3",CELSWIN="img/cel_swin.jpg?v=8090693e",CELSBURST="img/cel_sburst.jpg?v=d33fa7d9";
+window.CELIMG={face:CELFACE,idle:CELIDLE,slash:CELSLASH,cast:CELCAST,ult:CELULT,burst:CELBURST,burstin:CELBURSTIN,win:CELWIN,lance:CELLANCE,sface:CELSFACE,sidle:CELSIDLE,scast:CELSCAST,sult:CELSULT,swin:CELSWIN,sburst:CELSBURST};
+GEL.heartbound=GEL.heartbound||['#ffb0d8','#2a1020','💗 Heartbound'];
+(function(){
+const K=window.CELK=Object.assign({
+  hp0:310,hpL:38,atk0:16,atkL:3.2,def0:13,defL:2.0,crit:.10,spd0:13,
+  orb:.85,orbHits:2,orbG:18,
+  lance:1.70,lanceG:20,
+  bondHeal:.18,bondAtk:.12,bondDef:.12,bondT:2,bondT60:3,bondCD:2,bondG:22,
+  seal:1.05,sealMarks:1,sealMarksAb:2,sealSlow:2,sealSlowAb:3,sealCD:3,sealG:20,markMax:3,markDmg:.12,slowMul:.75,
+  guard:.18,guardAb:.25,shCap:.35,guardCD:3,guardG:16,
+  ultHeal:.28,ultHealAb:.40,ultAtk:.18,ultDef:.18,ultCrit:.08,ultBuffT:3,ultPulse:2.40,ultCost:100,oathT:2,oathHeal:1.35,oathMark:1.25,
+  abCost:100,abDmg:1.35,abHeal:1.40,abGuard:1.15,abCrit:.06,abSpd:3,
+  hitG:10,loFrac:.30,b30heal:.06,spark:.35
+},window.CELKOVR||{});
+
+let CALT=0;
+try{CALT=localStorage.getItem('vrpg_cel_alt')==='1'?1:0}catch(e){CALT=0}
+window.CALT=CALT;
+window.setCelAlt=function(v){CALT=v?1:0;window.CALT=CALT;try{localStorage.setItem('vrpg_cel_alt',String(CALT))}catch(e){}if(HS&&HS.id=='cel'&&HS.cel){HS.cel.out=HS.sum?1:CALT;HS.cel.swim=!!HS.cel.out}celAltUI();if(HS)hsUpd();if($('stScr')&&$('stScr').classList.contains('on'))renderStatus()};
+function celAltUI(){const b=$('hpCelAlt');if(b)b.textContent=`🎨 Celestine outfit: ${CALT?'Swimsuit':'Armor'} ⇄`;const im=document.querySelector('#hpCel img');if(im)im.src=CALT?CELSIDLE:CELIDLE;if(typeof HPPEND!=='undefined'&&HPPEND=='cel'){const m=$('hsModeImg');if(m)m.src=CALT?CELSFACE:CELFACE}}
+window.celAltUI=celAltUI;
+
+function bond(){try{return Math.max(0,Math.min(100,parseInt(localStorage.getItem('vrpg_cel_mna_bond')||'0',10)||0))}catch(e){return 0}}
+function setBond(n){n=Math.max(0,Math.min(100,n|0));try{localStorage.setItem('vrpg_cel_mna_bond',String(n))}catch(e){}return n}
+function addBond(d,why){const a=bond(),b=setBond(a+d);if(b>a){try{hsLog(`💗 Teacher's Bond ${a} → <b>${b}</b>${why?' — '+why:''}`,'s')}catch(e){}}return b}
+window.celBond=bond;
+window.celSetBond=setBond;
+window.celAddBond=addBond;
+
+function AB(){return !!(HS&&HS.cel&&HS.cel.ab)}
+function swim(){if(HS&&HS.cel)return !!HS.cel.swim; if(HS&&HS.sum&&HS.id=='cel')return 1; return !!CALT}
+function pose(kind){
+  const bur=AB();
+  const sw=swim();
+  if(bur){
+    if(kind=='face')return sw?CELSFACE:CELFACE;
+    if(kind=='idle'||kind=='burst'||kind=='win')return bur&&!sw?CELBURST:(sw?CELSBURST:CELBURST);
+    if(kind=='burstin')return CELBURSTIN;
+    if(kind=='slash'||kind=='lance')return CELLANCE;
+    if(kind=='cast'||kind=='seal'||kind=='guard')return sw?CELSCAST:CELCAST;
+    if(kind=='ult')return sw?CELSULT:CELULT;
+    return CELBURST;
+  }
+  if(sw){
+    if(kind=='face')return CELSFACE;
+    if(kind=='idle')return CELSIDLE;
+    if(kind=='slash'||kind=='lance')return CELSIDLE;
+    if(kind=='cast'||kind=='seal'||kind=='guard')return CELSCAST;
+    if(kind=='ult')return CELSULT;
+    if(kind=='win')return CELSWIN;
+    if(kind=='burst'||kind=='burstin')return CELSBURST;
+    return CELSIDLE;
+  }
+  if(kind=='face')return CELFACE;
+  if(kind=='idle')return CELIDLE;
+  if(kind=='slash'||kind=='lance')return CELSLASH;
+  if(kind=='cast'||kind=='seal'||kind=='guard')return CELCAST;
+  if(kind=='ult')return CELULT;
+  if(kind=='burst')return CELBURST;
+  if(kind=='burstin')return CELBURSTIN;
+  if(kind=='win')return CELWIN;
+  return CELIDLE;
+}
+window.celPose=pose;
+
+function manaFace(){try{if(typeof MNAFACE!=='undefined')return MNAFACE}catch(e){}try{if(window.MNAIMG&&window.MNAIMG.face)return window.MNAIMG.face}catch(e){}return pose('face')}
+
+const CMDS=()=>{
+  const bur=AB();
+  const b=bond();
+  const bt=b>=60?K.bondT60:K.bondT;
+  return [
+    bur
+      ?['chs','Heart Lance',`staff beam ×${K.lance} (Burst) · +${K.lanceG} Heartbound · no CD`]
+      :['chs','Heart Orb',`${K.orbHits} pink-gold orbs ×${K.orb} · +${K.orbG} Heartbound · no CD`],
+    ['chb','Heartbond',`heal ${Math.round(K.bondHeal*100)}% HP + ATK/DEF +${Math.round(K.bondAtk*100)}% for ${bt} actions${b>=60?' (bond 60: longer)':''} · +${K.bondG} Heartbound · CD ${K.bondCD}`],
+    ['cse','Binding Seal',`×${K.seal} + heart marks (follow-ups +${Math.round(K.markDmg*100)}% each, max ${K.markMax}) and a ${bur?K.sealSlowAb:K.sealSlow}-turn restrain${bur?' · Burst: wider / more marks':''} · +${K.sealG} Heartbound · CD ${K.sealCD}`],
+    ['cwg','Wing Guard',`barrier ${Math.round((bur?K.guardAb:K.guard)*100)}% of max HP (in 1v1 it covers her) · +${K.guardG} Heartbound · CD ${K.guardCD}`],
+    ['cab','Heartwing Ascension',`FREE Burst: spend ${K.abCost} Heartbound, leftover kept, once per fight. ${3}+ actions: heals and buffs ×${K.abHeal}, dmg ×${K.abDmg}, Heart Lance, expanded seals. The enemy does not get a turn from the awakening itself.`],
+    ['ult','Oath of the Heartwing',bur
+      ?`Burst Oath: party (self) heal ${Math.round(K.ultHealAb*100)}% + a piercing pulse ×${K.ultPulse} + a 1-hit ward. Buffs and a Heartbound window. ${K.ultCost} Heartbound`
+      :`heal ${Math.round(K.ultHeal*100)}% + ATK/CRIT/DEF buffs for ${K.ultBuffT} actions and a ${K.oathT}-action Heartbound window (heals and marks amplified) · ${K.ultCost} Heartbound`]
+  ];
+};
+HEROS.cel={n:'Celestine',t:'The Bondweaver',buffImg:()=>!HS||!HS.cel?null:(HS.cel.ab?pose('burst'):null),img:()=>HS&&HS.cel&&HS.cel.won?pose('win'):(HEROS.cel.buffImg()||pose('idle')),face:()=>pose('face'),gauge:'Heartbound',crit:K.crit,
+ intro:[['Celestine',()=>pose('face'),"Celestine the Bondweaver. I taught a wild little spark how to give her magic a home. If you stand with my apprentice, you stand with me."],
+  ['Celestine',()=>pose('face'),"Heartbound is not decoration. It is a contract. I only place it on people worth protecting."]]
+ ,cmds:CMDS()};
+function rebuildCmds(){
+  const D=HEROS.cel; if(!D)return;
+  D.cmds=CMDS();
+  const box=$('hsCmds'); if(!box||!HS||HS.id!='cel')return;
+  box.innerHTML=D.cmds.map(([k,n,d])=>`<button data-hs="${k}">${n}<small>${d}</small></button>`).join('');
+  box.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
+}
+CRIT_KIT.cel={cc:0,cm:2.0};
+const _st=hsStats;hsStats=function(){if(HS&&HS.id=='cel'){const L=HS.lvl,T=HS.cel;const spdB=(T&&T.ab?K.abSpd:0);const defB=(T&&T.defB)?(1+T.defB):1;return {mhp:K.hp0+K.hpL*L,atk:Math.round(K.atk0+K.atkL*L),def:Math.round((K.def0+K.defL*L)*defB),spd:K.spd0+L+spdB}}return _st.apply(this,arguments)};
+const s0=()=>hsStats();
+const gain=n=>{HS.g=Math.min(GMAX,HS.g+Math.round(n))};
+function vsMana(){return !!(HS&&(HS.foe=='mna'||(E&&((E.rv=='mna')||(E.n&&/Mana/.test(String(E.n)))))))}
+function teacherMul(){let m=1.10;const b=bond();if(b>=30)m+=.06;if(b>=60)m+=.06;if(b>=90)m+=.04;if(vsMana())m+=.08;return m}
+function dmgMul(){const T=HS.cel||{};let m=1;if(T.atkB)m*=(1+T.atkB);if(T.ab)m*=K.abDmg;const marks=(E&&E.cmark)||0;let add=marks*K.markDmg;if(T.oath)add*=K.oathMark;return m*(1+add)}
+function syncCrit(){const T=HS&&HS.cel;if(!T)return;HEROS.cel.crit=K.crit+(T.critB||0)+(T.ab?K.abCrit:0)}
+function nHit(f,m,o){if(!f||f.hp<=0)return 0;const cur=E;if(f&&f!==E)E=f;const r=hsHit(m,Object.assign({col:'#ffb0d8'},o||{}));if(f&&f!==cur)E=cur;return r}
+function foes(){return (HS.foes&&HS.foes.length)?HS.foes:[E]}
+function alive(){return foes().filter(f=>f.hp>0)}
+function plantMark(f,n){if(!f||f.hp<=0||!n)return 0;const was=f.cmark||0;f.cmark=Math.min(K.markMax,was+n);return f.cmark-was}
+function heal(frac){const s=s0(),T=HS.cel||{};let f=frac*teacherMul();if(T.oath)f*=K.oathHeal;if(T.ab)f*=K.abHeal;const h=Math.max(1,Math.round(s.mhp*f));const got=Math.max(0,Math.min(s.mhp-HS.hp,h));HS.hp=Math.min(s.mhp,HS.hp+got);if(got){try{hsPop('hsImg','+'+got,'#ffb0d8')}catch(e){}}return got}
+window.celOk=k=>{const T=HS&&HS.cel;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
+ if(k=='chb')return T.cd.bond<=0;
+ if(k=='cse')return T.cd.seal<=0;
+ if(k=='cwg')return T.cd.guard<=0;
+ if(k=='cab')return !T.abU&&!T.ab&&HS.g>=K.abCost;
+ if(k=='ult')return HS.g>=K.ultCost;return true};
+const tickCD=()=>{const T=HS.cel;if(T.cd.bond>0)T.cd.bond--;if(T.cd.seal>0)T.cd.seal--;if(T.cd.guard>0)T.cd.guard--};
+const tickModes=()=>{const T=HS.cel;
+ if(T.buffT>0&&--T.buffT<=0){T.atkB=0;T.defB=0;T.critB=0;syncCrit();hsLog('💗 Heartbond blessings fade.','s')}
+ if(T.oath&&--T.oathT<=0){T.oath=0;hsLog('💗 The Heartbound window closes.','s')}
+ if(T.ab&&--T.abT<=0){T.ab=0;syncCrit();rebuildCmds();hsLog('💗 Heartwing Ascension settles — the wings fold.','s');try{speak('Celestine',pose('face'),'The light will wait. The oath remains.')}catch(e){}}
+ (HS.foes||[E]).forEach(f=>{if(f&&f.cslow>0)f.cslow--});
+};
+
+async function celAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!celOk(k))return;HS.busy=1;const T=HS.cel;let free=0;HS.celA++;
+ const sp=(im,t,f)=>{try{adSplash(im,t,f)}catch(e){}};
+ const mul=dmgMul();
+ if(k=='cab'){
+  const dur=(typeof hsBurstT==='function')?hsBurstT():(3+Math.max(0,Math.floor(HS.g/100)-1));
+  T.ab=1;T.abU=1;T.abT=dur;HS.g=Math.max(0,HS.g-K.abCost);
+  syncCrit();rebuildCmds();free=1;
+  sp(pose('burstin'),'Heartwing Ascension',1);
+  hsLog(`💗 <b>HEARTWING ASCENSION</b> — ${T.abT} actions. Heals and buffs swell. Leftover Heartbound ${HS.g}.`,'h');
+  try{speak('Celestine',pose('face'),'Wings wide. The Heartbound is awake. Stay behind me, little spark.')}catch(e){}
+  await wait(450);try{await splashWait()}catch(e){}
+  maybeBond30('cab');
+  hsUpd();HS.busy=0;hsUpd();return;
+ }
+ if(k=='chs'){
+  if(AB()){
+   sp(pose('lance'),'Heart Lance');
+   nHit(E,K.lance*mul,{name:'Heart Lance',pierce:1});
+   gain(K.lanceG);
+   hsLog('Celestine looses a Heart Lance.','h');
+  }else{
+   sp(pose('slash'),'Heart Orb');
+   for(let i=0;i<K.orbHits;i++)if(E&&E.hp>0)nHit(E,K.orb*mul,{name:'Heart Orb'});
+   gain(K.orbG);
+   hsLog('Celestine looses a Heart Orb.','h');
+  }
+ }
+ if(k=='chb'){
+  T.cd.bond=K.bondCD;
+  const dur=(bond()>=60?K.bondT60:K.bondT);
+  T.atkB=K.bondAtk;T.defB=K.bondDef;T.buffT=Math.max(T.buffT||0,dur);
+  sp(pose('cast'),'Heartbond');
+  const h=heal(K.bondHeal);
+  gain(K.bondG);syncCrit();
+  hsLog(`💗 Heartbond mends ${h} HP and steadies her for ${dur} actions.`,'h');
+  try{speak('Celestine',pose('face'),'Anchor it. Power without a home is just a storm.')}catch(e){}
+ }
+ if(k=='cse'){
+  T.cd.seal=K.sealCD;
+  sp(pose('cast'),'Binding Seal');
+  const marks=AB()?K.sealMarksAb:K.sealMarks;
+  const slow=AB()?K.sealSlowAb:K.sealSlow;
+  nHit(E,K.seal*mul,{name:'Binding Seal'});
+  alive().forEach(f=>{plantMark(f,marks);f.cslow=Math.max(f.cslow||0,slow)});
+  gain(K.sealG);
+  hsLog(`💗 Binding Seal — heart marks ${E&&E.cmark||0}, the foe is restrained.`,'h');
+  try{speak('Celestine',pose('face'),'Hold. The contract is on you now.')}catch(e){}
+ }
+ if(k=='cwg'){
+  T.cd.guard=K.guardCD;
+  const s=s0();
+  const add=Math.round(s.mhp*(AB()?K.guardAb:K.guard)*teacherMul());
+  const cap=Math.round(s.mhp*K.shCap);
+  HS.sh=Math.min(cap,(HS.sh||0)+add);
+  sp(pose('cast'),'Wing Guard');
+  gain(K.guardG);
+  hsLog(`💗 Wing Guard — a barrier of ${add} holds over her.`,'h');
+  try{speak('Celestine',pose('face'),'My wings are not only for flight.')}catch(e){}
+ }
+ if(k=='ult'){
+  HS.g=Math.max(0,HS.g-K.ultCost);
+  T.atkB=K.ultAtk;T.defB=K.ultDef;T.critB=K.ultCrit;T.buffT=Math.max(T.buffT||0,K.ultBuffT);
+  T.oath=1;T.oathT=K.oathT;
+  syncCrit();rebuildCmds();
+  sp(pose('ult'),'Oath of the Heartwing',1);
+  const h=heal(AB()?K.ultHealAb:K.ultHeal);
+  let pulse=0;
+  if(AB()&&E&&E.hp>0){
+   pulse=nHit(E,K.ultPulse*dmgMul(),{name:'Oath of the Heartwing',pierce:1});
+   T.ward=1;
+  }
+  hsLog(`💗 <b>OATH OF THE HEARTWING</b> — mended ${h} HP.${pulse?` Pulse ${pulse}. A ward holds.`:' The Heartbound window is open.'}`,'h');
+  try{speak('Celestine',pose('face'),'By the Heartbound I swore to keep: rise, and do not fall while I still stand.')}catch(e){}
+ }
+ maybeBond30(k);
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ if(!free){tickCD();tickModes()}
+ hsUpd();
+ if(E.hp>0){
+  await wait(900);await hsEnemy(0);
+ }
+ HS.busy=0;hsUpd();
+}
+window.celAct=celAct;
+function maybeBond30(k){if(bond()<30)return;if(k=='cab')return;const s=s0();const h=Math.max(1,Math.round(s.mhp*K.b30heal));const got=Math.max(0,Math.min(s.mhp-HS.hp,h));if(!got)return;HS.hp+=got;try{hsPop('hsImg','+'+got,'#ffd0ea');hsLog(`💗 Bond 30 — a shared heal of ${got}.`,'s')}catch(e){}}
+
+const _act=hsAct;hsAct=function(k){
+  if(HS&&HS.id=='cel')return celAct(k);
+  if(HS&&HS.id=='mna'){
+    const g0=HS.g,h0=HS.hp,e0=E&&E.hp;
+    const r=_act.apply(this,arguments);
+    const after=()=>{try{if(HS&&HS.id=='mna'&&(HS.g!==g0||HS.hp!==h0||(E&&E.hp!==e0)))celOnManaAct(k)}catch(e){}};
+    if(r&&typeof r.then==='function')return r.then(v=>{after();return v});
+    after();return r;
+  }
+  return _act.apply(this,arguments);
+};
+function celOnManaAct(k){
+  const b=bond();if(b<30)return;
+  const s=(typeof hsStats==='function')?hsStats():{mhp:HS.hp};
+  const h=Math.max(1,Math.round((s.mhp||HS.hp)*K.b30heal));
+  const got=Math.max(0,Math.min((s.mhp||HS.hp)-HS.hp,h));
+  if(got){HS.hp+=got;try{hsPop('hsImg','+'+got,'#ffb0d8');hsLog(`💗 Bond 30 — Celestine's oath shares a heal of ${got}.`,'s')}catch(e){}}
+  if(b>=60&&E&&E.hp>0){
+    const cur=E;const d=hsHit(K.spark,{name:'Heart-Spark',col:'#ffb0d8'});
+    try{hsLog(`💗 Bond 60 — a Heart-Spark tags the foe for ${d||0}.`,'s')}catch(e){}
+    if(E!==cur)E=cur;
+  }
+}
+
+const _core=hsEnemyCore;hsEnemyCore=async function(){
+  if(HS&&HS.id=='cel'&&HS.cel&&HS.cel.ward){
+    const hp0=HS.hp,g0=HS.g,BIG=1e6;
+    HS.hp=hp0+BIG;
+    try{await _core.apply(this,arguments)}finally{}
+    const raw=Math.max(0,hp0+BIG-HS.hp);
+    HS.hp=hp0;HS.g=g0;
+    if(raw>0){HS.cel.ward=0;hsLog('💗 Oath Ward — the hit is stopped cold.','h')}
+    tryLastOath();hsUpd();return;
+  }
+  if(HS&&HS.id=='cel'){
+    const hp0=HS.hp,g0=HS.g,BIG=1e6;
+    HS.hp=hp0+BIG;
+    try{await _core.apply(this,arguments)}finally{}
+    let raw=Math.max(0,hp0+BIG-HS.hp);
+    HS.hp=hp0;HS.g=g0;
+    if(raw>0&&E&&(E.cslow||0)>0){const cut=Math.max(1,Math.round(raw*K.slowMul));if(cut!==raw)hsLog(`💗 Binding Seal slows the blow: ${raw} → <b>${cut}</b>`,'h');raw=cut}
+    if(raw>0){HS.hp=Math.max(0,HS.hp-raw);gain(K.hitG)}
+    tryLastOath();hsUpd();return;
+  }
+  const r=await _core.apply(this,arguments);
+  if(HS&&HS.id=='mna')tryLastOath();
+  return r;
+};
+
+function tryLastOath(){
+  if(!HS||HS.hp>0)return false;
+  if(bond()<90)return false;
+  const T=HS.id=='cel'?HS.cel:(HS.id=='mna'? (HS.mn||HS.celLo||(HS.celLo={})) :null);
+  if(!T||T.loU)return false;
+  const s=s0();
+  const hp=Math.max(1,Math.round(s.mhp*K.loFrac));
+  T.loU=1;if(HS.id=='mna'){HS.celLo=HS.celLo||T;HS.celLo.loU=1}
+  HS.hp=hp;HS.busy=0;
+  hsLog('💗 <b>LAST OATH</b> — the bond will not let her fall.','h');
+  try{
+    if(HS.id=='cel')speak('Celestine',pose('face'),'Not yet. I still have a student to keep.');
+    else speak('Celestine', (typeof CELFACE!=='undefined'?CELFACE:pose('face')), 'Stand up, Mana. That was not the end of your lesson.');
+  }catch(e){}
+  try{hsUpd()}catch(e){}
+  return true;
+}
+
+window.celTryLastOath=tryLastOath;
+const _u=hsUpd;hsUpd=function(){const r=_u.apply(this,arguments);if(HS&&HS.id=='cel'&&HS.cel&&E){const T=HS.cel;syncCrit();HEROS.cel.cmds=CMDS();
+ document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs;b.disabled=!celOk(k)});
+ const D=HEROS.cel;if(D){D.cmds=CMDS();document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const c=D.cmds.find(x=>x[0]==b.dataset.hs);if(c){const sm=b.querySelector('small');if(sm)sm.textContent=c[2];else b.innerHTML=c[1]+'<small>'+c[2]+'</small>'}})}
+ const im=$('hsImg');if(im){const src=HEROS.cel.img();if(im.src!==src)im.src=src}
+ const es=$('hsEst');if(es){const x=[(E.cmark||0)>0?`💗 Marks ${E.cmark}`:'',(E.cslow||0)>0?`⛓ Restrained ${E.cslow}`:''].filter(Boolean).join(' · ');if(x)es.textContent=(es.textContent?es.textContent+' · ':'')+x}
+ const st=$('hsSt');if(st)st.textContent=[T.swim?'👙 Swimsuit':'🧥 Armor',`💗 Bond with Mana ${bond()}`,T.ab?`💗 HEARTWING ${T.abT}`:'',T.oath?`💗 Oath window ${T.oathT}`:'',T.buffT?`💗 Buff ${T.buffT}`:'',T.ward?'💗 Ward':'',T.abU?'':'💗 Burst ready at 100',HS.sh?`🛡 Barrier ${HS.sh}`:'',`Heartbound ${HS.g}`].filter(Boolean).join(' · ')}
+ return r};
+
+const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='cel'){HS.g=0;const out=HS.sum?1:CALT;HS.cel={ab:0,abU:0,abT:0,won:0,oath:0,oathT:0,ward:0,loU:0,atkB:0,defB:0,critB:0,buffT:0,cd:{bond:0,seal:0,guard:0},out:out,swim:out>0};HS.celA=0;HS.sh=HS.sh||0;(HS.foes||[E]).forEach(f=>{f.cmark=0;f.cslow=0});syncCrit();rebuildCmds();hsUpd();
+  if(HS.vs&&vsMana()){
+    try{
+      speak('Celestine',pose('face'),'A rehearsal, little spark. Show me you still remember why we fight.');
+      speak('Mana',manaFace(),'I remember. You told me to anchor it to something worth protecting. That is still you.');
+    }catch(e){}
+  }
+}else if(HS&&HS.id=='mna'){HS.celLo={loU:0}}
+return r};
+
+const _w=hsWin;hsWin=function(){if(HS&&HS.id=='cel'&&HS.cel){HS.cel.won=1;addBond(vsMana()?15:8, vsMana()?'a lesson with Mana':'a fight survived')}if(HS&&HS.id=='mna'){addBond((HS.foe=='cel'||(E&&E.rv=='cel'))?15:8,(HS.foe=='cel')?'a lesson with her teacher':'a fight survived')}return _w.apply(this,arguments)};
+
+const _hitM=hsHit;
+/* Teacher's Bond: while the saved bond is alive, Mana's spells hit a little harder. Wrap after her own hooks. */
+hsHit=function(m,o){
+  if(HS&&HS.id=='mna'&&bond()>0&&!(o&&o._celSpark)){
+    m=(m||0)*1.05;
+  }
+  return _hitM.apply(this,arguments);
+};
+
+PASS.cel={play:"Heart Orb is her no-CD basic. Heartbond is a self-heal and a short ATK/DEF lift (in 1v1 there is no party, so it lands on her; it lasts longer at Bond 60 with Mana). Binding Seal plants heart marks (follow-ups hit harder) and restrains the foe. Wing Guard raises a barrier on her. Bank 100 Heartbound for Oath of the Heartwing, or spend it on a free Heartwing Ascension (once per fight, leftover kept) that turns her basic into Heart Lance and makes the Oath a heal, a damage pulse, and a one-hit ward.",
+ p:[{i:"💗",n:"Teacher's Bond",k:"always",t:"Heals and buffs grow with her saved Bond with Mana (a 0–100 meter that rises when either of them wins; it stands in for a party member, because most fights are 1v1). Fighting Mana herself makes the teaching even stronger. Mana also receives a small damage bonus from this bond."},
+    {i:"💗",n:"Bond 30",k:"bond",t:"When either casts a skill, a small shared heal ticks."},
+    {i:"💗",n:"Bond 60",k:"bond",t:"Heartbond and other buffs last longer. Mana's spells gain a Heart-Spark follow-up hit."},
+    {i:"💗",n:"Bond 90 — Last Oath",k:"once",t:"Once per battle, if Celestine or Mana would fall, the other pulls them back to 30% HP.",used:()=>HS&&((HS.id=='cel'&&HS.cel&&HS.cel.loU)||(HS.id=='mna'&&HS.celLo&&HS.celLo.loU))},
+    {i:"💗",n:"Heartwing Ascension",k:"once",t:`Spend ${K.abCost} Heartbound to enter Burst once per fight (leftover gauge is kept): heals and buffs ×${K.abHeal}, damage ×${K.abDmg}, +${K.abSpd} SPD. Basics become Heart Lance. Binding Seal plants more marks. The Burst Oath adds a piercing pulse and a one-hit ward. Free action — the enemy does not get a turn from the awakening itself.`,used:()=>HS&&HS.cel&&HS.cel.abU}]};
+
+VS_TALK['cel:mna']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Celestine vs Mana the Arcane'],['Mana',F.img(),"I remember the lesson. Anchor it to something worth protecting."],['Celestine',()=>pose('face'),"Then show me, little spark. This is only a rehearsal."],['Narrator',F.img(),F.tip||'']];
+VS_TALK['mna:cel']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Mana the Arcane vs Celestine'],['Celestine',F.img(),"A rehearsal, little spark. Show me you still remember why we fight."],['Mana',()=>D.face(),"I remember. You told me to anchor it to something worth protecting. That is still you."]];
+VS_TALK['cel:dk']=(D,F)=>[['Narrator',F.img(),`⚔ VS — Celestine vs ${F.n}`],[F.n,F.img(),"Warm magic. Soft oaths. They will freeze just the same."],['Celestine',()=>pose('face'),"You may freeze a body. You will not freeze a will I have already bound."],['Narrator',F.img(),`🖤 ${F.n} — ${VS_DK_TIER[VS_DK_T].n} tier. ${F.tip}`]];
+VS_TALK['cel:sig']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Celestine vs Sigrún'],[F.n,F.img(),"A teacher who fights with hearts instead of steel."],['Celestine',()=>pose('face'),"Steel keeps a line. A heart keeps a person. We need both."]];
+VS_TALK['sig:cel']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Sigrún vs Celestine'],['Celestine',F.img(),"Steel keeps a line. A heart keeps a person. We need both."],[D.n,()=>D.face(),"Then keep up. The line will not wait for a sermon."]];
+VS_TALK['cel:nyx']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Celestine vs Nyxara'],['Nyxara',F.img(),"Oaths did not save my kingdom. Pretty light will not save yours."],['Celestine',()=>pose('face'),"An oath is not a wall. It is a reason to stand back up."]];
+VS_TALK['nyx:cel']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Nyxara vs Celestine'],['Celestine',F.img(),"An oath is not a wall. It is a reason to stand back up."],['Nyxara',()=>D.face(),"Stand if you like. I have a world of my own to correct."]];
+
+const _sr=stHeroRaw;stHeroRaw=function(id){if(id!='cel')return _sr.apply(this,arguments);const D=HEROS.cel,live=HS&&HS.id=='cel'&&STCTX=='hsolo',L=live?HS.lvl:3,mh=K.hp0+K.hpL*L,at=Math.round(K.atk0+K.atkL*L),df=Math.round(K.def0+K.defL*L),T=live?HS.cel:null,spd=K.spd0+L+(T&&T.ab?K.abSpd:0);
+return `<div class="stSec"><h4>📈 Stats${live?' (live)':''}</h4><table><tr><th>HP</th><td>${K.hp0} + ${K.hpL}/Lv</td></tr><tr><th>ATK</th><td>${at} (${K.atk0} + ${K.atkL}/Lv)</td></tr><tr><th>DEF</th><td>${df} (${K.def0} + ${K.defL}/Lv)</td></tr><tr><th>SPD</th><td>${spd}</td></tr><tr><th>Crit</th><td>${Math.round(K.crit*100)}% (×2)</td></tr><tr><th>Passive</th><td>${PASS.cel.p.map(x=>x.n+': '+x.t).join('<br>')}</td></tr><tr><th>Heartbound</th><td>+${K.orbG} Heart Orb, +${K.lanceG} Heart Lance, +${K.bondG} Heartbond, +${K.sealG} Binding Seal, +${K.guardG} Wing Guard, +${K.hitG} when hit · 100 → Oath of the Heartwing or Heartwing Ascension</td></tr><tr><th>Bond with Mana</th><td>${bond()} / 100 (rises when either of them wins; 30 / 60 / 90 unlock shared heal, Heart-Spark, and Last Oath)</td></tr>${T?`<tr><th>Now</th><td>${[T.ab?`💗 HEARTWING ${T.abT}`:'',T.oath?`💗 Oath window ${T.oathT}`:'',T.buffT?`💗 Buff ${T.buffT}`:'',T.ward?'💗 Ward':'',HS.sh?`🛡 Barrier ${HS.sh}`:''].filter(Boolean).join(' · ')||'—'}</td></tr>`:''}<tr><th>Story</th><td>Celestine the Bondweaver (Celestine Heartwing) is an ancient celestial sorceress and the Celestial Arcane Teacher of the Frozen Dawn. She is master and mentor to Mana the Arcane. She once guarded the Heartbound — a rare school of magic that weaves emotion, oaths, and protective frost into living spells. Her heart motifs are not decoration; they are binding contracts and protective auras. She found Mana as a young talent with a gift for structured magic and almost no control over her feelings, and taught her to anchor that power to someone worth protecting. Mana's teal-and-gold style and precise staff work come from those lessons. Celestine is the more ornate, supportive, and slightly theatrical of the two. She floats on layered white-gold-pink wings and fights with a heart-orb staff. She rarely takes the front line unless Mana or the Valkyries are in true danger — and when she does, pink-gold Heartbound light can freeze an enemy's will as surely as any ice spell.</td></tr></table></div>`};
+
+const b=$('hpCel');if(b)b.onclick=()=>hsModeOpen('cel');
+celAltUI();
+
+(function(){
+  if(typeof VS_IDS==='undefined'||typeof VS_FOE==='undefined')return;
+  if(!VS_IDS.includes('cel')){
+    const i=VS_IDS.indexOf('dk');
+    VS_IDS.splice(i>=0?i:VS_IDS.length,0,'cel');
+  }
+  VS_FOE.cel={
+    n:'Celestine',k:'vcel',rv:'cel',
+    img:()=>CELIDLE,
+    img2:()=>CELBURST,
+    hp:920,atk:48,def:14,boss:1,asc:.5,
+    ascN:'HEARTWING ASCENSION',ascE:'💗',
+    ascS:'💗 HEARTWING ASCENSION (heals swell, Heart Lance, a ward)',
+    tip:'Celestine the Bondweaver, Mana\'s teacher. Heart Orb chips from range; Binding Seal plants marks and restrains; Wing Guard raises a barrier; Oath of the Heartwing is a charged blessing — break it (15% of her HP). At ≤50% HP: HEARTWING ASCENSION.',
+    moves:[
+      {n:'Heart Orb',p:.80,hits:2,w:5,im:()=>CELSLASH,msg:'looses a Heart Orb'},
+      {n:'Binding Seal',p:1.10,w:3,im:()=>CELCAST,msg:'casts a Binding Seal'},
+      {n:'Wing Guard',w:2,buff:1,im:()=>CELCAST,msg:'spreads a Wing Guard'},
+      {n:'Oath of the Heartwing',charge:1,p:2.2,brk:.15,w:2,im:()=>CELULT,cmsg:'pink-gold light floods the field — the Oath is coming!',msg:'unleashes the OATH OF THE HEARTWING'}
+    ],
+    moves2:[
+      {n:'Heart Lance',p:1.55,w:5,im:()=>CELLANCE,msg:'looses a Heart Lance'},
+      {n:'Binding Seal',p:1.30,w:3,im:()=>CELCAST,msg:'casts an expanded Binding Seal'},
+      {n:'Heartwing Ascension',p:2.20,w:2,im:()=>CELBURST,msg:'lets the Heartwing fully wake'},
+      {n:'Oath of the Heartwing',charge:1,p:2.6,brk:.15,w:2,im:()=>CELULT,cmsg:'her wings fill the sky — the Oath is coming!',msg:'unleashes the OATH OF THE HEARTWING'}
+    ]
+  };
+  if(typeof VS_TAUNT==='object')VS_TAUNT.cel='Celestine the Bondweaver. I taught a wild little spark how to give her magic a home. If you stand with my apprentice, you stand with me.';
 })();
 })();
 
