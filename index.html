@@ -4357,10 +4357,10 @@ const K=window.CELK=Object.assign({
   hp0:310,hpL:38,atk0:16,atkL:3.2,def0:13,defL:2.0,crit:.10,spd0:13,
   orb:.85,orbHits:2,orbG:18,
   lance:1.70,lanceG:20,
-  bondHeal:.18,bondAtk:.12,bondDef:.12,bondT:2,bondT60:3,bondCD:2,bondG:22,
-  seal:1.05,sealMarks:1,sealMarksAb:2,sealSlow:2,sealSlowAb:3,sealCD:3,sealG:20,markMax:3,markDmg:.12,slowMul:.75,
-  guard:.18,guardAb:.25,shCap:.35,guardCD:3,guardG:16,
-  ultHeal:.28,ultHealAb:.40,ultAtk:.18,ultDef:.18,ultCrit:.08,ultBuffT:3,ultPulse:2.40,ultCost:100,oathT:2,oathHeal:1.35,oathMark:1.25,
+  bondHeal:.18,bondAtk:.12,bondDef:.12,bondT:2,bondT60:3,bondCD:2,bondG:22,bondFree:1,bondSpark:.80,
+  seal:1.05,sealMarks:1,sealMarksAb:2,sealSlow:2,sealSlowAb:3,sealCD:3,sealG:20,markMax:3,markDmg:.20,slowMul:.75,
+  guard:.18,guardAb:.25,shCap:.35,guardCD:3,guardG:16,guardFree:1,guardHit:.50,
+  ultHeal:.28,ultHealAb:.40,ultAtk:.18,ultDef:.18,ultCrit:.08,ultBuffT:3,ultPulse:2.40,ultPulseN:1.80,ultCost:100,oathT:2,oathHeal:1.35,oathMark:1.25,
   abCost:100,abDmg:1.35,abHeal:1.40,abGuard:1.15,abCrit:.06,abSpd:3,
   hitG:10,loFrac:.30,b30heal:.06,spark:.35
 },window.CELKOVR||{});
@@ -4427,13 +4427,13 @@ const CMDS=()=>{
     bur
       ?['chs','Heart Lance',`staff beam ×${K.lance} (Burst) · +${K.lanceG} Heartbound · no CD`]
       :['chs','Heart Orb',`${K.orbHits} pink-gold orbs ×${K.orb} · +${K.orbG} Heartbound · no CD`],
-    ['chb','Heartbond',`heal ${Math.round(K.bondHeal*100)}% HP + ATK/DEF +${Math.round(K.bondAtk*100)}% for ${bt} actions${b>=60?' (bond 60: longer)':''} · +${K.bondG} Heartbound · CD ${K.bondCD}`],
+    ['chb','Heartbond',`${K.bondFree?'FREE action · ':''}heal ${Math.round(K.bondHeal*100)}% HP + ATK/DEF +${Math.round(K.bondAtk*100)}% for ${bt} actions${K.bondSpark?` + Heart-Spark ×${K.bondSpark}`:''}${b>=60?' (bond 60: longer)':''} · +${K.bondG} Heartbound · CD ${K.bondCD}`],
     ['cse','Binding Seal',`×${K.seal} + heart marks (follow-ups +${Math.round(K.markDmg*100)}% each, max ${K.markMax}) and a ${bur?K.sealSlowAb:K.sealSlow}-turn restrain${bur?' · Burst: wider / more marks':''} · +${K.sealG} Heartbound · CD ${K.sealCD}`],
-    ['cwg','Wing Guard',`barrier ${Math.round((bur?K.guardAb:K.guard)*100)}% of max HP (in 1v1 it covers her) · +${K.guardG} Heartbound · CD ${K.guardCD}`],
+    ['cwg','Wing Guard',`${K.guardFree?'FREE action · ':''}barrier ${Math.round((bur?K.guardAb:K.guard)*100)}% of max HP (in 1v1 it covers her)${K.guardHit?` + wing lash ×${K.guardHit}`:''} · +${K.guardG} Heartbound · CD ${K.guardCD}`],
     ['cab','Heartwing Ascension',`FREE Burst: spend ${K.abCost} Heartbound, leftover kept, once per fight. ${3}+ actions: heals and buffs ×${K.abHeal}, dmg ×${K.abDmg}, Heart Lance, expanded seals. The enemy does not get a turn from the awakening itself.`],
     ['ult','Oath of the Heartwing',bur
       ?`Burst Oath: party (self) heal ${Math.round(K.ultHealAb*100)}% + a piercing pulse ×${K.ultPulse} + a 1-hit ward. Buffs and a Heartbound window. ${K.ultCost} Heartbound`
-      :`heal ${Math.round(K.ultHeal*100)}% + ATK/CRIT/DEF buffs for ${K.ultBuffT} actions and a ${K.oathT}-action Heartbound window (heals and marks amplified) · ${K.ultCost} Heartbound`]
+      :`heal ${Math.round(K.ultHeal*100)}% + a piercing pulse ×${K.ultPulseN} + ATK/CRIT/DEF buffs for ${K.ultBuffT} actions and a ${K.oathT}-action Heartbound window (heals and marks amplified) · ${K.ultCost} Heartbound`]
   ];
 };
 HEROS.cel={n:'Celestine',t:'The Bondweaver',buffImg:()=>!HS||!HS.cel?null:(HS.cel.ab?pose('burst'):null),img:()=>HS&&HS.cel&&HS.cel.won?pose('win'):(HEROS.cel.buffImg()||pose('idle')),face:()=>pose('face'),gauge:'Heartbound',crit:K.crit,
@@ -4503,12 +4503,15 @@ async function celAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!celOk(k))return;HS
  }
  if(k=='chb'){
   T.cd.bond=K.bondCD;
+  if(K.bondFree)free=1;
   const dur=(bond()>=60?K.bondT60:K.bondT);
   T.atkB=K.bondAtk;T.defB=K.bondDef;T.buffT=Math.max(T.buffT||0,dur);
   sp(pose('cast'),'Heartbond');
   const h=heal(K.bondHeal);
+  let spark=0;
+  if(K.bondSpark&&E&&E.hp>0)spark=nHit(E,K.bondSpark*dmgMul(),{name:'Heart-Spark'});
   gain(K.bondG);syncCrit();
-  hsLog(`💗 Heartbond mends ${h} HP and steadies her for ${dur} actions.`,'h');
+  hsLog(`💗 Heartbond mends ${h} HP and steadies her for ${dur} actions.${spark?` Spark ${spark}.`:''}${K.bondFree?' Free action.':''}`,'h');
   try{speak('Celestine',pose('face'),'Anchor it. Power without a home is just a storm.')}catch(e){}
  }
  if(k=='cse'){
@@ -4524,13 +4527,16 @@ async function celAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!celOk(k))return;HS
  }
  if(k=='cwg'){
   T.cd.guard=K.guardCD;
+  if(K.guardFree)free=1;
   const s=s0();
   const add=Math.round(s.mhp*(AB()?K.guardAb:K.guard)*teacherMul());
   const cap=Math.round(s.mhp*K.shCap);
   HS.sh=Math.min(cap,(HS.sh||0)+add);
   sp(pose('cast'),'Wing Guard');
+  let lash=0;
+  if(K.guardHit&&E&&E.hp>0)lash=nHit(E,K.guardHit*dmgMul(),{name:'Wing Lash'});
   gain(K.guardG);
-  hsLog(`💗 Wing Guard — a barrier of ${add} holds over her.`,'h');
+  hsLog(`💗 Wing Guard — a barrier of ${add} holds over her.${lash?` Wing lash ${lash}.`:''}${K.guardFree?' Free action.':''}`,'h');
   try{speak('Celestine',pose('face'),'My wings are not only for flight.')}catch(e){}
  }
  if(k=='ult'){
@@ -4541,11 +4547,12 @@ async function celAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!celOk(k))return;HS
   sp(pose('ult'),'Oath of the Heartwing',1);
   const h=heal(AB()?K.ultHealAb:K.ultHeal);
   let pulse=0;
-  if(AB()&&E&&E.hp>0){
-   pulse=nHit(E,K.ultPulse*dmgMul(),{name:'Oath of the Heartwing',pierce:1});
-   T.ward=1;
+  if(E&&E.hp>0){
+   const pm=AB()?K.ultPulse:(K.ultPulseN||0);
+   if(pm)pulse=nHit(E,pm*dmgMul(),{name:'Oath of the Heartwing',pierce:1});
+   if(AB())T.ward=1;
   }
-  hsLog(`💗 <b>OATH OF THE HEARTWING</b> — mended ${h} HP.${pulse?` Pulse ${pulse}. A ward holds.`:' The Heartbound window is open.'}`,'h');
+  hsLog(`💗 <b>OATH OF THE HEARTWING</b> — mended ${h} HP.${pulse?` Pulse ${pulse}.`:''}${T.ward?' A ward holds.':' The Heartbound window is open.'}`,'h');
   try{speak('Celestine',pose('face'),'By the Heartbound I swore to keep: rise, and do not fall while I still stand.')}catch(e){}
  }
  maybeBond30(k);
