@@ -4557,7 +4557,8 @@ async function celAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!celOk(k))return;HS
  }
  maybeBond30(k);
  hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
- if(!free){tickCD();tickModes()}
+ if(free){HS.busy=0;hsUpd();return}
+ tickCD();tickModes();
  hsUpd();
  if(E.hp>0){
   await wait(900);await hsEnemy(0);
