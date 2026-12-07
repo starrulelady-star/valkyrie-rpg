@@ -4741,7 +4741,7 @@ const K=window.SBEK=Object.assign({
   sicSelf:.06,sicAlly:.08,sicEth:.12,
   jab:.80,jabHits:2,jabG:18,
   kick:1.20,kickCD:2,kickG:20,
-  gun:1.30,gunCD:3,gunG:22,
+  gun:1.55,gunCD:3,gunG:22,
   guard:.24,guardAb:.38,shCap:.50,guardCD:3,guardG:16,guardFree:1,guardHit:.90,
   flankAtk:.20,flankT:3,flankCD:3,flankG:16,flankFree:1,flankHit:.95,
   ultHits:3,ult:1.15,ultAb:1.50,ultCost:100,
@@ -4810,6 +4810,8 @@ function vsEthan(){return !!(HS&&(HS.foe=='eth'||(E&&((E.rv=='eth')||(E.n&&/Etha
 function ethAlly(){try{if(typeof ET!=='undefined'&&ET)return 1}catch(e){}try{if(typeof LEAD!=='undefined'&&LEAD=='eth')return 1}catch(e){}return 0}
 function sicAtk(){let m=1+K.sicSelf;if(ethAlly())m+=.04;return m}
 function cdVal(n){return Math.max(1,n-(bond()>=60?1:0))}
+function gunStunChance(){const n=(HS&&HS.sbe&&HS.sbe.gunHits)||0;if(n<3)return 1;return Math.max(.4,1-.1*(n-2))}
+window.sbeGunStunChance=gunStunChance;
 
 const CMDS=()=>{
   const bur=AB(), b=bond();
@@ -4819,7 +4821,7 @@ const CMDS=()=>{
       ?['sjp','Afterimage Jabs',`2 energy jabs ×${K.jab} (Burst ×${K.abDmg}) · +${K.jabG} Overdrive · no CD`]
       :['sjp','Cross Jab',`${K.jabHits} punches ×${K.jab} · +${K.jabG} Overdrive · no CD`],
     ['skk','High Kick',`×${K.kick} high kick · +${K.kickG} Overdrive · CD ${kcd}`],
-    ['ssg','Sidearm',`×${K.gun} sidearm shot · +${K.gunG} Overdrive · CD ${ncd}`],
+    ['ssg','Sidearm',`×${K.gun} sidearm shot · STUN ${Math.round(gunStunChance()*100)}% (100% for 3 shots, then −10% per shot, floor 40%) · +${K.gunG} Overdrive · CD ${ncd}`],
     ['sgd','Guard Stance',`${K.guardFree?'FREE action · ':''}barrier ${Math.round((bur?K.guardAb:K.guard)*100)}% of max HP + counter kick ×${K.guardHit} · +${K.guardG} Overdrive · CD ${gcd}`],
     ['sfl','Flank Watch',`${K.flankFree?'FREE action · ':''}ATK +${Math.round(K.flankAtk*100)}% for ${K.flankT} actions + dash hit ×${K.flankHit} · +${K.flankG} Overdrive · CD ${fcd}`],
     ['cab','Overdrive',`FREE Burst once per fight: spend ${K.abCost} Overdrive (leftover kept). Also ready at ≤${Math.round(K.loFrac*100)}% HP, or at Field Bond 90 with ${K.abBondG} Overdrive. +${K.abSpd} SPD, damage ×${K.abDmg}, glowing blue eyes. The enemy does not get a turn from the awakening itself.`],
@@ -4892,12 +4894,28 @@ async function sbeAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!sbeOk(k))return;HS
  if(k=='ssg'){
   T.cd.gun=cdVal(K.gunCD);
   sp(pose('gun'),'Sidearm');
-  nHit(E,K.gun*mul,{name:'Sidearm',pierce:1});
+  const live=E&&E.hp>0;
+  const ch=gunStunChance();
+  const d=nHit(E,K.gun*mul,{name:'Sidearm',pierce:1});
   gain(K.gunG);
-  hsLog('Sbella fires a single, clean Sidearm shot.','h');
-  try{speak('Sbella',pose('face'),'One shot. That\'s all I need.')}catch(e){}
- }
- if(k=='sgd'){
+  if(live&&d>0)T.gunHits=(T.gunHits||0)+1;
+  let note='';
+  if(live&&d>0&&E&&E.hp>0){
+    if(E.stun){
+      note=' The foe is already stunned.';
+    }else if(Math.random()>=ch){
+      try{hsPop('hsPic','RESIST','#c9a8ff')}catch(e){}
+      note=' The foe resists the stun ('+Math.round(ch*100)+'%).';
+    }else{
+      E.stun=1;E.charging=0;E.chg=0;
+      try{hsPop('hsPic','STUNNED','#ffd36a')}catch(e){}
+      note=' — STUNNED (skips its next action, '+Math.round(ch*100)+'%)!';
+    }
+  }
+  try{rebuildCmds()}catch(e){}
+  hsLog('⚡ Sidearm — a precise shot'+(d? ', '+d+' damage':'')+'.'+note,'h');
+  try{speak('Sbella',pose('face'),'One shot. Hold still.')}catch(e){}
+ } if(k=='sgd'){
   T.cd.guard=cdVal(K.guardCD);
   if(K.guardFree)free=1;
   const s=s0();
@@ -4956,7 +4974,7 @@ const _u=hsUpd;hsUpd=function(){const r=_u.apply(this,arguments);if(HS&&HS.id=='
  const st=$('hsSt');if(st)st.textContent=[T.swim?'👙 Swimsuit':'🥋 Tactical',`⚡ Field Bond ${bond()}`,T.ab?`⚡ OVERDRIVE ${T.abT}`:'',T.buffT?`⚡ Flank ${T.buffT}`:'',T.abU?'':'⚡ Burst ready at 100 (or low HP)',HS.sh?`🛡 Barrier ${HS.sh}`:'',`Overdrive ${HS.g}`].filter(Boolean).join(' · ')}
  return r};
 
-const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='sbe'){HS.g=0;const out=HS.sum?1:SALT;HS.sbe={ab:0,abU:0,abT:0,won:0,atkB:0,defB:0,critB:0,buffT:0,cd:{kick:0,gun:0,guard:0,flank:0},out:out,swim:out>0,campU:0};HS.sbeA=0;HS.sh=HS.sh||0;syncCrit();rebuildCmds();hsUpd();
+const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='sbe'){HS.g=0;const out=HS.sum?1:SALT;HS.sbe={ab:0,abU:0,abT:0,won:0,atkB:0,defB:0,critB:0,buffT:0,cd:{kick:0,gun:0,guard:0,flank:0},out:out,swim:out>0,campU:0,gunHits:0};HS.sbeA=0;HS.sh=HS.sh||0;syncCrit();rebuildCmds();hsUpd();
   try{hsLog(`⚡ Second in Command — her discipline holds (+${Math.round(K.sicSelf*100)}% ATK).${ethAlly()?` Ethan is on the field; his flank is covered (+${Math.round(K.sicEth*100)}% ATK/DEF intended).`:''}`,'s')}catch(e){}
   if(HS.vs&&vsEthan()){
     try{
