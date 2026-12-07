@@ -110,7 +110,7 @@ button:hover:not(:disabled){background:linear-gradient(#3b56a0,#1d2a55);transfor
 <div class="screen" id="gallery"><div class="ghead"><button id="galBack">◀ Back</button><h1>🖼 Gallery</h1><span></span></div><small>Main Game ⇄ Summer Event · tap a card to enlarge</small><div id="galBody" style="width:100%;display:flex;flex-direction:column;align-items:center"></div></div><div id="galZoom"></div><div class="screen" id="camp"><h1 style="font-size:30px">⛺ Camp</h1><div class="panel"><b>💞 Bond with Ethan: <span id="bondT"></span></b><div id="bondM"><div id="bondB"></div></div><small id="bondP"></small></div><div class="campB"><button class="big" id="cTalk">💬 Talk to Ethan</button><button class="big" id="cStat">📊 Status</button><button class="big" id="cGal">🖼 Gallery</button><button class="big" id="cGo">▶ Continue</button></div><div class="panel" id="campP" style="display:none"></div></div><div class="screen" id="inter"><h1 id="iTitle">Victory!</h1><img class="art" id="iArt" src="img/alt.jpg" style="max-height:38vh"><div class="panel" id="iText"></div><button class="big" id="nextBtn">⛺ To Camp ▶</button></div>
 <div class="screen" id="win"><h1 id="winH">The Dawn is Saved!</h1><img class="art" src="img/bow.jpg"><div class="panel"><span id="winP">Her dark mirror shatters into starlight. Sigrún's frost-light spreads across the land.</span><div id="winStats"></div></div><button class="big" id="again1">↻ Play Again</button></div>
 <div class="screen" id="over"><h1 style="color:#f66">Defeated...</h1><div class="panel">Sigrún's light flickers out... but Valkyries always rise again.</div><button class="big" id="again2">↻ Try Again</button></div>
-<div id="stScr"><div class="sth"><b>📊 Status</b><button class="stTab" data-st="sig">🛡 Sigrún</button><button class="stTab" data-st="eth">🎯 Ethan</button><button class="stTab" data-st="her">⚔ Heroines</button><button id="stClose">✕</button></div><div id="stBody"></div></div><div class="screen" id="hpick"><h1 style="font-size:28px;margin-top:30px">⚔ Heroines</h1><small id="hpIntro">Pick a heroine first. <b style="color:#7fe0ff">🏖 Summer Event</b> is the main path — or take the short Ember Dragon road.</small><div id="hsMode" style="display:none;width:100%;max-width:420px;margin:6px 0;padding:10px;border-radius:14px;border:2px solid #4ac0e0;background:#0a1f33;box-sizing:border-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img id="hsModeImg" style="width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 20%;border:2px solid #c9a24a"><div><b id="hsModeName" style="color:#ffe08a;font-size:17px"></b><br><small id="hsModeSub" style="color:#bcd">Choose a path</small></div></div><div id="hsModeInfo"></div><div id="hsModePick" style="display:flex;flex-direction:column;gap:8px"><button id="hsModeSum" style="padding:12px;border-radius:12px;border:2px solid #4ac0e0;background:#0e2a3a;color:#dff;font-size:16px;text-align:left">🏖 Summer Event<small style="display:block;color:#9de;font-size:12px;margin-top:2px">Main path · beach festival → Dark Valkyrie · continues from your progress</small></button><button id="hsModeShort" style="padding:12px;border-radius:12px;border:1px solid #2d3a66;background:#121a33;color:#bcd;font-size:15px;text-align:left">🐉 Short road<small style="display:block;color:#89a;font-size:12px;margin-top:2px">Frost Wolf → … → Ember Dragon (4 fights)</small></button><button id="hsModeVs" style="padding:12px;border-radius:12px;border:2px solid #c98a4a;background:#2a1a0e;color:#ffe0b0;font-size:16px;text-align:left">⚔ VS Heroine<small style="display:block;color:#dcb;font-size:12px;margin-top:2px">1v1 exhibition · full kit · no festival progress</small></button><button id="hsModeBack" class="big">◀ Back to heroines</button></div><div id="hsModeVsPanel" style="display:none"><b style="color:#ffc070">⚔ VS — pick opponent</b><div id="vsRow" style="display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px"></div><div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><small style="color:#bcd">Lv</small><button data-vslv="7" class="vsLv">7</button><button data-vslv="8" class="vsLv">8</button><button data-vslv="9" class="vsLv">9</button><button data-vslv="10" class="vsLv kon">10</button></div><small id="vsHint" style="color:#9ab"></small><button id="hsModeVsGo" class="big" style="margin-top:8px" disabled>▶ Fight</button><button id="hsModeVsBack" class="big">◀ Back</button></div><div id="hsModeSumStages" style="display:none"><b style="color:#7fe0ff">🏖 Summer — pick chapter</b><div id="sumRow"></div><small id="sumHint"></small><button id="hsModeGo" class="big" style="margin-top:8px" disabled>▶ Start Summer</button><button id="hsModeSumReset" style="margin-top:6px;padding:8px;border-radius:12px;border:1px solid #a44;background:#2a1218;color:#fca;font-size:13px;width:100%">↺ Reset this girl's Summer progress</button><button id="hsModeBack2" class="big">◀ Back</button></div></div><div id="hpList" class="hpc"><button id="hpDak"><img src="img/dakota.jpg"><b>🤠 Dakota Silverspur</b><small>Twin-Blade Gunslinger · Ammo, crits, Outlaw Star burst form</small></button><button id="hpNoi"><img src="img/noire.jpg"><b>🗡 Noire Ashblade</b><small>Twin-Katana Berserker · stronger as HP falls, lifesteal ultimate</small></button><button id="hpSky"><img src="img/skye.jpg"><b>⚡ Skye Vantor</b><small>Summer Speedster · Boost gauge, double actions, Sonic Valkyrie burst form</small></button><button id="hpSer"><img src="img/ser.jpg"><b>✨ Seraphine Vale</b><small>Holy Brawler · gold gauntlets, Faith gauge, Saint of the Tides burst form</small></button><button id="hpSig"><img src="img/sum_sigrun_select.jpg"><b>🪽 Sigrún</b><small>Valkyrie of Sword &amp; Shield · Aegis Guard &amp; ⚜ Retribution, Valor gauge, Ice Form burst</small></button><button id="hpHan"><img src="img/hana.jpg"><b>🌸 Hana Shirasagi</b><small>Sakura Swordswoman · iaido crits, Petals gauge, White Heron Bloom burst form</small></button><button id="hpMor"><img src="img/sum_morgana.jpg"><b>🌊 Morgana Tide</b><small>Tide Caller / Leviathan Binder · Depth gauge, Riptide, Leviathan Ascendant burst</small></button><button id="hpAur"><img src="img/sum_aurelia_select.jpg"><b>👑 Aurelia Crownsteel</b><small>Summer King of Knights · Mana / Pledge / Avalon · EXCALIBUR · King of Knights burst</small></button><button id="hpElo"><img src="img/sum_elowen_select.jpg"><b>🕊 Elowen Brightveil</b><small>Bridal-knight · Vow / Lace Barrier / Veil Waltz · Bridal Oath · White Procession burst</small></button><button id="hpCae"><img src="img/cae_idle.jpg"><b>☀ Caelia Solenne</b><small>Festival-stranded goddess · holy spells, Grace / Bloom, Jasmine Sanctuary · Heaven Unbound burst</small></button><button id="hpRos"><img src="img/ros_sum.jpg"><b>💗 Roselia Amorette</b><small>Matchmaking heart angel · holy spells, Heartmarks, swimsuit ⇄ armor · Celestial Heart burst</small></button><button id="hpFeth"><img src="img/feth_idle.jpg"><b>⏳ Future Ethan</b><small>Guest fighter · Temporal Operative · Time Fracture / Sync · Mission Override · Timeline Collapse</small></button><button id="hpKvex"><img src="img/kvex_idle.jpg"><b>🔥 Kaelyn Vex</b><small>Ash-Timeline Duelist · fire blade, Solar Burn / Ember · Suit ⇄ Swimsuit · Timeline Burn</small></button><button id="hpMna"><img src="img/mana_idle.jpg"><b>✨ Mana the Arcane</b><small>Magical Artillery / Hybrid Support · Emerald Resonance · Arcane Burst · Cataclysm Spell · Armor ⇄ Swimsuit</small></button><button id="hpNoc"><img src="img/noc_idle.jpg"><b>🩸 Noctira</b><small>Crimson Lance · High-ATK Physical Spear DPS / Hybrid Breaker · Cape of the Fallen · Crimson Awakening · Armor ⇄ Swimsuit</small></button><button id="hpIso"><img src="img/iso_idle.jpg"><b>🔷 Isolde Clairenne</b><small>Knight of the Sapphire Crown · Royal Greatsword / Stance Knight · Three Oaths · Coronation of the Dawn · Armor ⇄ Swimsuit</small></button><button id="hpStl"><img src="img/stl_idle.jpg"><b>⭐ Stellara</b><small>Starforged Blade · Star-Seal Sword DPS · Onyx ⇄ Dawnlight · Starforged Eclipse · Armor ⇄ Swimsuit</small></button><button id="hpEbn"><img src="img/ebn_idle.jpg?v=9381946f"><b>⛓ Ebonwing</b><small>The Self-Crowned · Chain-Whip Anti-Hero · Rage ⇄ Sovereign · Crimson Mandate · Armor ⇄ Swimsuit</small></button><button id="hpNyx"><img src="img/nyx_idle.jpg?v=7d761b83"><b>🦋 Nyxara</b><small>The Last Butterfly · Dual-Sword Rift Duelist · Vein Traces · Crimson Chrysalis · Armor ⇄ Swimsuit ⇄ Alt</small></button><button id="hpKav"><img src="img/kav_idle.jpg?v=0f22077f"><b>❄ Kael Voss</b><small>The Frozen Circuit · Cyber-Frost Knight · Overclock · Absolute Zero</small></button><button id="hpCir"><img src="img/cir_idle.jpg?v=d7cff95a"><b>💠 Kael-7</b><small>Circuit · Pure Cyber Apostate · Full Integration</small></button><button id="hpCel"><img src="img/cel_idle.jpg?v=8af9fd99"><b>💗 Celestine</b><small>The Bondweaver · Heartbound Mage / Support · Heartwing Ascension · Armor ⇄ Swimsuit</small></button><button id="hpEth"><img src="img/eth_portrait.jpg"><b>🎯 Ethan Vance</b><small>Guest fighter · White Horizon rifle knight · Resolve / barrier / counters · Survival Mode burst</small></button></div><button id="hpDakAlt" onclick="setDakAlt(!DALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a2030;color:#ffe08a;font-size:15px">🎨 Dakota outfit ⇄</button><button id="hpEloAlt" onclick="eloNextAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8c0ff;background:#22182e;color:#ffe8f0;font-size:15px">🎨 Elowen outfit ⇄</button><button id="hpAurAlt" onclick="setAurAlt(!AALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a1830;color:#ffe08a;font-size:15px">🎨 Aurelia outfit ⇄</button><button id="hpNoiAlt" onclick="setNoAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">🎨 Noire outfit ⇄</button><button id="hpNoiSer" onclick="setNoSer(!NSER)" style="margin:0 0 6px;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">💢 Serious Mode ⇄</button><button id="hpMnaAlt" onclick="setMnaAlt(!MALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #5eecc0;background:#102820;color:#c8ffe8;font-size:15px">🎨 Mana outfit: Armor ⇄</button><button id="hpNocAlt" onclick="setNocAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e23b4a;background:#2a1018;color:#ffd0d6;font-size:15px">🎨 Noctira outfit: Armor ⇄</button><button id="hpIsoAlt" onclick="setIsoAlt(!IALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #3c7ee0;background:#102038;color:#d4e6ff;font-size:15px">🎨 Isolde outfit: Armor ⇄</button><button id="hpStlKit" onclick="setStlKit(!SDAWN)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">⚔ Stellara kit: Onyx ⇄</button><button id="hpStlAlt" onclick="setStlAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">🎨 Stellara outfit: Armor ⇄</button><button id="hpEbnEdict" onclick="setEbnEdict(({'base':'rage','rage':'sov','sov':'base'})[EDICT]||'rage')" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">⛓ Ebonwing edict: Base Edict ⇄</button><button id="hpEbnAlt" onclick="setEbnAlt(!EALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Ebonwing outfit: Armor ⇄</button><button id="hpNyxAlt" onclick="cycleNyxOut()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Nyxara outfit: Armor ⇄</button><button id="hpCelAlt" onclick="setCelAlt(!CALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8a0c0;background:#2a1020;color:#ffe0f0;font-size:15px">🎨 Celestine outfit: Armor ⇄</button><button class="big" id="hpBack">◀ Back</button></div><div class="screen" id="hsolo"><div class="esTop" style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:4px;flex-wrap:wrap"><button id="hsQuit" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">◀ Title</button><div style="display:flex;gap:4px;align-items:center"><button id="btlSpdBtn" title="Battle speed" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#7fe0ff;font-size:13px">▶1x</button><button id="btlSkipBtn" title="Skip cut-in FX" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:12px;opacity:.75">Skip FX</button></div><button id="hsStatB" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">📊 Status</button></div><div id="hsFoes"></div><div id="hsPicWrap"><div id="hsPic"></div><div id="hsBqBadge" title="Bouquet Drain">💐</div></div><div class="name" id="hsName"></div><div style="width:100%"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HP</span><span id="hsEhpT"></span></div><div class="esb"><i id="hsEhpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div id="hsEst"></div></div><div id="hsHero"><img id="hsImg"><div class="esI"><b></b> <span id="hsLv"></span><div class="lbl"><span>HP</span><span id="hsHpT"></span></div><div class="esb"><i id="hsHpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div class="lbl"><span>Ammo</span><span id="hsAmL" style="color:#ffb347"></span></div><div class="lbl"><span id="hsGN"></span><span id="hsGT"></span></div><div class="esb gseg"><i id="hsGB" style="background:#ffd27a"></i></div><div id="hsSt"></div></div></div><div id="hsPasW"><div id="hsPas" class="pasBar"></div><div id="hsPasTip"></div></div><button id="hsOSF" style="display:none"></button><div id="hsCmds"></div><div id="hsLog"></div></div><script>
+<div id="stScr"><div class="sth"><b>📊 Status</b><button class="stTab" data-st="sig">🛡 Sigrún</button><button class="stTab" data-st="eth">🎯 Ethan</button><button class="stTab" data-st="her">⚔ Heroines</button><button id="stClose">✕</button></div><div id="stBody"></div></div><div class="screen" id="hpick"><h1 style="font-size:28px;margin-top:30px">⚔ Heroines</h1><small id="hpIntro">Pick a heroine first. <b style="color:#7fe0ff">🏖 Summer Event</b> is the main path — or take the short Ember Dragon road.</small><div id="hsMode" style="display:none;width:100%;max-width:420px;margin:6px 0;padding:10px;border-radius:14px;border:2px solid #4ac0e0;background:#0a1f33;box-sizing:border-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img id="hsModeImg" style="width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 20%;border:2px solid #c9a24a"><div><b id="hsModeName" style="color:#ffe08a;font-size:17px"></b><br><small id="hsModeSub" style="color:#bcd">Choose a path</small></div></div><div id="hsModeInfo"></div><div id="hsModePick" style="display:flex;flex-direction:column;gap:8px"><button id="hsModeSum" style="padding:12px;border-radius:12px;border:2px solid #4ac0e0;background:#0e2a3a;color:#dff;font-size:16px;text-align:left">🏖 Summer Event<small style="display:block;color:#9de;font-size:12px;margin-top:2px">Main path · beach festival → Dark Valkyrie · continues from your progress</small></button><button id="hsModeShort" style="padding:12px;border-radius:12px;border:1px solid #2d3a66;background:#121a33;color:#bcd;font-size:15px;text-align:left">🐉 Short road<small style="display:block;color:#89a;font-size:12px;margin-top:2px">Frost Wolf → … → Ember Dragon (4 fights)</small></button><button id="hsModeVs" style="padding:12px;border-radius:12px;border:2px solid #c98a4a;background:#2a1a0e;color:#ffe0b0;font-size:16px;text-align:left">⚔ VS Heroine<small style="display:block;color:#dcb;font-size:12px;margin-top:2px">1v1 exhibition · full kit · no festival progress</small></button><button id="hsModeBack" class="big">◀ Back to heroines</button></div><div id="hsModeVsPanel" style="display:none"><b style="color:#ffc070">⚔ VS — pick opponent</b><div id="vsRow" style="display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px"></div><div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><small style="color:#bcd">Lv</small><button data-vslv="7" class="vsLv">7</button><button data-vslv="8" class="vsLv">8</button><button data-vslv="9" class="vsLv">9</button><button data-vslv="10" class="vsLv kon">10</button></div><small id="vsHint" style="color:#9ab"></small><button id="hsModeVsGo" class="big" style="margin-top:8px" disabled>▶ Fight</button><button id="hsModeVsBack" class="big">◀ Back</button></div><div id="hsModeSumStages" style="display:none"><b style="color:#7fe0ff">🏖 Summer — pick chapter</b><div id="sumRow"></div><small id="sumHint"></small><button id="hsModeGo" class="big" style="margin-top:8px" disabled>▶ Start Summer</button><button id="hsModeSumReset" style="margin-top:6px;padding:8px;border-radius:12px;border:1px solid #a44;background:#2a1218;color:#fca;font-size:13px;width:100%">↺ Reset this girl's Summer progress</button><button id="hsModeBack2" class="big">◀ Back</button></div></div><div id="hpList" class="hpc"><button id="hpDak"><img src="img/dakota.jpg"><b>🤠 Dakota Silverspur</b><small>Twin-Blade Gunslinger · Ammo, crits, Outlaw Star burst form</small></button><button id="hpNoi"><img src="img/noire.jpg"><b>🗡 Noire Ashblade</b><small>Twin-Katana Berserker · stronger as HP falls, lifesteal ultimate</small></button><button id="hpSky"><img src="img/skye.jpg"><b>⚡ Skye Vantor</b><small>Summer Speedster · Boost gauge, double actions, Sonic Valkyrie burst form</small></button><button id="hpSer"><img src="img/ser.jpg"><b>✨ Seraphine Vale</b><small>Holy Brawler · gold gauntlets, Faith gauge, Saint of the Tides burst form</small></button><button id="hpSig"><img src="img/sum_sigrun_select.jpg"><b>🪽 Sigrún</b><small>Valkyrie of Sword &amp; Shield · Aegis Guard &amp; ⚜ Retribution, Valor gauge, Ice Form burst</small></button><button id="hpHan"><img src="img/hana.jpg"><b>🌸 Hana Shirasagi</b><small>Sakura Swordswoman · iaido crits, Petals gauge, White Heron Bloom burst form</small></button><button id="hpMor"><img src="img/sum_morgana.jpg"><b>🌊 Morgana Tide</b><small>Tide Caller / Leviathan Binder · Depth gauge, Riptide, Leviathan Ascendant burst</small></button><button id="hpAur"><img src="img/sum_aurelia_select.jpg"><b>👑 Aurelia Crownsteel</b><small>Summer King of Knights · Mana / Pledge / Avalon · EXCALIBUR · King of Knights burst</small></button><button id="hpElo"><img src="img/sum_elowen_select.jpg"><b>🕊 Elowen Brightveil</b><small>Bridal-knight · Vow / Lace Barrier / Veil Waltz · Bridal Oath · White Procession burst</small></button><button id="hpCae"><img src="img/cae_idle.jpg"><b>☀ Caelia Solenne</b><small>Festival-stranded goddess · holy spells, Grace / Bloom, Jasmine Sanctuary · Heaven Unbound burst</small></button><button id="hpRos"><img src="img/ros_sum.jpg"><b>💗 Roselia Amorette</b><small>Matchmaking heart angel · holy spells, Heartmarks, swimsuit ⇄ armor · Celestial Heart burst</small></button><button id="hpFeth"><img src="img/feth_idle.jpg"><b>⏳ Future Ethan</b><small>Guest fighter · Temporal Operative · Time Fracture / Sync · Mission Override · Timeline Collapse</small></button><button id="hpKvex"><img src="img/kvex_idle.jpg"><b>🔥 Kaelyn Vex</b><small>Ash-Timeline Duelist · fire blade, Solar Burn / Ember · Suit ⇄ Swimsuit · Timeline Burn</small></button><button id="hpMna"><img src="img/mana_idle.jpg"><b>✨ Mana the Arcane</b><small>Magical Artillery / Hybrid Support · Emerald Resonance · Arcane Burst · Cataclysm Spell · Armor ⇄ Swimsuit</small></button><button id="hpNoc"><img src="img/noc_idle.jpg"><b>🩸 Noctira</b><small>Crimson Lance · High-ATK Physical Spear DPS / Hybrid Breaker · Cape of the Fallen · Crimson Awakening · Armor ⇄ Swimsuit</small></button><button id="hpIso"><img src="img/iso_idle.jpg"><b>🔷 Isolde Clairenne</b><small>Knight of the Sapphire Crown · Royal Greatsword / Stance Knight · Three Oaths · Coronation of the Dawn · Armor ⇄ Swimsuit</small></button><button id="hpStl"><img src="img/stl_idle.jpg"><b>⭐ Stellara</b><small>Starforged Blade · Star-Seal Sword DPS · Onyx ⇄ Dawnlight · Starforged Eclipse · Armor ⇄ Swimsuit</small></button><button id="hpEbn"><img src="img/ebn_idle.jpg?v=9381946f"><b>⛓ Ebonwing</b><small>The Self-Crowned · Chain-Whip Anti-Hero · Rage ⇄ Sovereign · Crimson Mandate · Armor ⇄ Swimsuit</small></button><button id="hpNyx"><img src="img/nyx_idle.jpg?v=7d761b83"><b>🦋 Nyxara</b><small>The Last Butterfly · Dual-Sword Rift Duelist · Vein Traces · Crimson Chrysalis · Armor ⇄ Swimsuit ⇄ Alt</small></button><button id="hpKav"><img src="img/kav_idle.jpg?v=0f22077f"><b>❄ Kael Voss</b><small>The Frozen Circuit · Cyber-Frost Knight · Overclock · Absolute Zero</small></button><button id="hpCir"><img src="img/cir_idle.jpg?v=d7cff95a"><b>💠 Kael-7</b><small>Circuit · Pure Cyber Apostate · Full Integration</small></button><button id="hpCel"><img src="img/cel_idle.jpg?v=8af9fd99"><b>💗 Celestine</b><small>The Bondweaver · Heartbound Mage / Support · Heartwing Ascension · Armor ⇄ Swimsuit</small></button><button id="hpSbe"><img src="img/sbe_idle.jpg?v=c4ea1bcc"><b>⚡ Sbella</b><small>Field Lieutenant · CQC / Sidearm · Overdrive · Tactical ⇄ Swimsuit</small></button><button id="hpEth"><img src="img/eth_portrait.jpg"><b>🎯 Ethan Vance</b><small>Guest fighter · White Horizon rifle knight · Resolve / barrier / counters · Survival Mode burst</small></button></div><button id="hpDakAlt" onclick="setDakAlt(!DALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a2030;color:#ffe08a;font-size:15px">🎨 Dakota outfit ⇄</button><button id="hpEloAlt" onclick="eloNextAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8c0ff;background:#22182e;color:#ffe8f0;font-size:15px">🎨 Elowen outfit ⇄</button><button id="hpAurAlt" onclick="setAurAlt(!AALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a1830;color:#ffe08a;font-size:15px">🎨 Aurelia outfit ⇄</button><button id="hpNoiAlt" onclick="setNoAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">🎨 Noire outfit ⇄</button><button id="hpNoiSer" onclick="setNoSer(!NSER)" style="margin:0 0 6px;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">💢 Serious Mode ⇄</button><button id="hpMnaAlt" onclick="setMnaAlt(!MALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #5eecc0;background:#102820;color:#c8ffe8;font-size:15px">🎨 Mana outfit: Armor ⇄</button><button id="hpNocAlt" onclick="setNocAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e23b4a;background:#2a1018;color:#ffd0d6;font-size:15px">🎨 Noctira outfit: Armor ⇄</button><button id="hpIsoAlt" onclick="setIsoAlt(!IALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #3c7ee0;background:#102038;color:#d4e6ff;font-size:15px">🎨 Isolde outfit: Armor ⇄</button><button id="hpStlKit" onclick="setStlKit(!SDAWN)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">⚔ Stellara kit: Onyx ⇄</button><button id="hpStlAlt" onclick="setStlAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">🎨 Stellara outfit: Armor ⇄</button><button id="hpEbnEdict" onclick="setEbnEdict(({'base':'rage','rage':'sov','sov':'base'})[EDICT]||'rage')" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">⛓ Ebonwing edict: Base Edict ⇄</button><button id="hpEbnAlt" onclick="setEbnAlt(!EALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Ebonwing outfit: Armor ⇄</button><button id="hpNyxAlt" onclick="cycleNyxOut()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Nyxara outfit: Armor ⇄</button><button id="hpCelAlt" onclick="setCelAlt(!CALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8a0c0;background:#2a1020;color:#ffe0f0;font-size:15px">🎨 Celestine outfit: Armor ⇄</button><button id="hpSbeAlt" onclick="setSbeAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #4ec8ff;background:#0a1a33;color:#d8f4ff;font-size:15px">🎨 Sbella outfit: Tactical ⇄</button><button class="big" id="hpBack">◀ Back</button></div><div class="screen" id="hsolo"><div class="esTop" style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:4px;flex-wrap:wrap"><button id="hsQuit" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">◀ Title</button><div style="display:flex;gap:4px;align-items:center"><button id="btlSpdBtn" title="Battle speed" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#7fe0ff;font-size:13px">▶1x</button><button id="btlSkipBtn" title="Skip cut-in FX" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:12px;opacity:.75">Skip FX</button></div><button id="hsStatB" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">📊 Status</button></div><div id="hsFoes"></div><div id="hsPicWrap"><div id="hsPic"></div><div id="hsBqBadge" title="Bouquet Drain">💐</div></div><div class="name" id="hsName"></div><div style="width:100%"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HP</span><span id="hsEhpT"></span></div><div class="esb"><i id="hsEhpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div id="hsEst"></div></div><div id="hsHero"><img id="hsImg"><div class="esI"><b></b> <span id="hsLv"></span><div class="lbl"><span>HP</span><span id="hsHpT"></span></div><div class="esb"><i id="hsHpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div class="lbl"><span>Ammo</span><span id="hsAmL" style="color:#ffb347"></span></div><div class="lbl"><span id="hsGN"></span><span id="hsGT"></span></div><div class="esb gseg"><i id="hsGB" style="background:#ffd27a"></i></div><div id="hsSt"></div></div></div><div id="hsPasW"><div id="hsPas" class="pasBar"></div><div id="hsPasTip"></div></div><button id="hsOSF" style="display:none"></button><div id="hsCmds"></div><div id="hsLog"></div></div><script>
 try{document.querySelector('.jsw').style.display='none'}catch(e){}
 // touch: fire click on touchend (no 300ms delay / works in webviews); preventDefault avoids double click
 document.addEventListener('touchend',e=>{const b=e.target.closest&&e.target.closest('button,.acard,.ev');if(b&&!b.disabled&&e.cancelable){e.preventDefault();b.click()}},{passive:false});
@@ -549,6 +549,17 @@ const GAL=[
  {n:'Summer — Oath of the Heartwing',img:()=>CELSULT,el:'heartbound',r:'E',u:'Swimsuit Ult — wings fully spread, pink-gold light flood, same bikini, no hat or head wings.',st:{Look:'Wings open, light flood, back wings only'},ab:[['Oath of the Heartwing','The Heartbound oath on the sand']]},
  {n:'Summer — Heart Lance',img:()=>CELSLANCE,el:'heartbound',r:'L',u:'Swimsuit Burst basic — Heart Lance, a staff beam on the beach, same bikini, no hat or head wings.',st:{Look:'Staff beam, back wings only'},ab:[['Heart Lance','Burst, still in the swimsuit']]},
  {n:'Summer — Heartwing Ascension',img:()=>CELSBURST,el:'heartbound',r:'R',u:'Swimsuit Burst idle — energy wings and heart crystals, still the bikini, no plate armor, no hat or head wings.',st:{Look:'Energy wings, heart crystals, bikini, no helmet'},ab:[['Heartwing Ascension','A summer Burst, not the armor']]}]],
+ ['⚡ Sbella',[
+ {n:'Sbella',img:()=>SBEIDLE,el:'overdrive',r:'L',u:'Title → ⚔ Heroines → ⚡ Sbella.',st:{HP:'280 + 34/Lv (Lv10 620)',ATK:'17 + 4.0/Lv (Lv10 57, +6% SIC ≈ 60)',DEF:'10 + 2.0/Lv (Lv10 30)',Crit:'12% (×2)',Gauge:'Overdrive (500)'},ab:[['Field Lieutenant','Ethan\'s second-in-command. She ran his left flank long before the war had a name.'],['Second in Command','+6% ATK to herself in a 1v1; more for allies, especially Ethan']]},
+ {n:'Sbella — Portrait',img:()=>SBEFACE,el:'overdrive',r:'R',u:'Battle portrait — used for status, introductions, and Burst speech.',st:{Role:'Field Lieutenant',Look:'Auburn ponytail, blunt bangs, blue eyes, black leather tactical'},ab:[['Battle portrait','The lieutenant, not the summer set']]},
+ {n:'Cross Jab / High Kick / Sidearm',img:()=>SBEPUNCH,el:'overdrive',r:'R',u:'The damaging mid-kit. Cross Jab is her no-CD basic (two punches). High Kick and Sidearm cost a turn and hit harder.',st:{Jab:'2 × ×0.80',Kick:'×1.20, CD 2',Sidearm:'×1.30, CD 3'},ab:[['Frontline CQC','Fists first, then the sidearm when the line needs a hole']]},
+ {n:'Guard Stance / Flank Watch',img:()=>SBEGUARD,el:'overdrive',r:'E',u:'True free actions. Guard raises a barrier and counters. Flank Watch lifts ATK and dashes. The enemy does not get a turn.',st:{Guard:'barrier 16% + counter ×0.50, CD 3, FREE',Flank:'ATK +10% for 2 actions + dash ×0.55, CD 3, FREE'},ab:[['Celestine lesson','Free means free — she can act again']]},
+ {n:'Afterimage Rush',img:()=>SBEULT,el:'overdrive',r:'L',u:'Ultimate at 100 Overdrive. Two energy-augmented strikes.',st:{Damage:'2 × ×1.00 (Burst: ×1.15, then Burst ×1.25)'},ab:[['Afterimage Rush','A punch and a kick that leave blue afterimages']]},
+ {n:'Overdrive',img:()=>SBEBURSTIN,el:'overdrive',r:'L',u:'Free Burst at 100 Overdrive, once per fight. Also ready at 30% HP, or at Field Bond 90 with 50 Overdrive. Leftover gauge is kept.',st:{Duration:'3 actions +1 per extra 100% banked',Damage:'×1.25',SPD:'+3'},ab:[['Blue Energy','Bright blue lines along the tactical gear, glowing blue eyes. The enemy does not get a turn when she awakens.']]},
+ {n:'Victory / Bond',img:()=>SBEWIN,el:'overdrive',r:'R',u:'Victory pose and the campfire portrait with Ethan.',st:{Victory:'sbe_win',Bond:'sbe_bond — Sbella with Ethan'},ab:[['Campfire','She takes first watch. She does not say why.']]},
+ {n:'Summer — Swimsuit (purple lace)',img:()=>SBESIDLE,el:'overdrive',r:'L',u:'Cosmetic swimsuit for the gallery, Hero Select, and the Summer Event. Martin locked the purple set as her swimsuit. The Summer Event forces this look.',st:{Look:'Purple lace two-piece',Path:'Hero Select outfit button, and the Summer Event forces this look'},ab:[['Purple is the swimsuit','Pink, white, and gold sets stay in the gallery']]},
+ {n:'Summer — Combat',img:()=>SBESPUNCH,el:'overdrive',r:'E',u:'Purple-set punches, kicks, and sidearm plates used in the swimsuit kit.',st:{Punch:'sbe_spunch',Kick:'sbe_skick',Sidearm:'sbe_sgun'},ab:[['Lighter outfit mode','Grappling and melee already in the purple set']]},
+ {n:'Gallery — other summer sets',img:()=>SBEGPINK,el:'overdrive',r:'E',u:'Not the combat swimsuit. Pink athletic, white strapless, and gold/pink armored variants.',st:{Pink:'sbe_gal_pink',White:'sbe_gal_white',Gold:'sbe_gal_gold'},ab:[['Gallery only','Held back from the live kit unless Martin wants them wired']]}]],
  ['🎯 Ethan',[
  {n:'Ethan "Sureshot" Vance',img:()=>ETHI,el:'gun',r:'R',u:'Joins after the duel; leads in Ethan-led campaign mode, and is a playable heroine.',st:{HP:'110 + 22/Lv',ATK:'12 + 4/Lv (campaign ally)',DEF:'5 + 2/Lv',MP:'30 + 6/Lv (campaign ally)',Crit:'35% (×2)',Ammo:'5'},ab:[['Overwatch','Counter-shot ×1.2 when the enemy moves (1 ammo)'],['Cover','½ damage, 35% dodge for a turn'],['Reload','Refill 5 rounds, +6 MP']]},
  {n:'Ethan — White Horizon Armor',img:()=>ETHHZ,el:'guard',r:'L',u:'Title → ⚔ Heroines → 🎯 Ethan Vance (playable).',st:{HP:'200 + 24/Lv',ATK:'18 + 4/Lv',DEF:'8 + 1.6/Lv',Crit:'15% (×2)',Ammo:'5'},ab:[['Horizon Mend','All his hits heal 25% of damage dealt'],['White Barrier','Barrier up to 40% max HP']]},
@@ -3033,7 +3044,7 @@ const bk=$('hpStlKit');if(bk)bk.onclick=()=>setStlKit(!SDAWN);
 try{stlAltUI()}catch(e){}})();
 
 
-/*VSFIX: VS opponents for later heroines (cae/ros/kvex/mna/noc/iso/stl/ebn/nyx/kav/cir/cel — later girls also self-register in their modules)*/
+/*VSFIX: VS opponents for later heroines (cae/ros/kvex/mna/noc/iso/stl/ebn/nyx/kav/cir/cel/sbe — later girls also self-register in their modules)*/
 (function(){
   if(typeof VS_IDS==='undefined'||typeof VS_FOE==='undefined')return;
   const alt=k=>!!window[k];
@@ -4714,6 +4725,339 @@ celAltUI();
     ]
   };
   if(typeof VS_TAUNT==='object')VS_TAUNT.cel='Celestine the Bondweaver. I taught a wild little spark how to give her magic a home. If you stand with my apprentice, you stand with me.';
+})();
+})();
+
+/*SBELLA — Ethan's second-in-command / field lieutenant. Code id is 'sbe'. Gauge is Overdrive. Does not alter the Crownsteel heroine, Noire, Nyxara, or the Fractured Timeline ft_nyx boss.*/
+const SBEFACE="img/sbe_face.jpg?v=a4f340da",SBEIDLE="img/sbe_idle.jpg?v=c4ea1bcc",SBEPUNCH="img/sbe_punch.jpg?v=7dfc17fb",SBEKICK="img/sbe_kick.jpg?v=c93d62c8",SBEGUN="img/sbe_gun.jpg?v=5d552d7b",SBEGUARD="img/sbe_guard.jpg?v=fd5d84cb",SBEFLANK="img/sbe_flank.jpg?v=da287738",SBEULT="img/sbe_ult.jpg?v=da079729",SBEBURST="img/sbe_burst.jpg?v=cd0898bd",SBEBURSTIN="img/sbe_burstin.jpg?v=cd0898bd",SBEBFACE="img/sbe_bface.jpg?v=d33c7ec0",SBEWIN="img/sbe_win.jpg?v=c7a82060",SBEBOND="img/sbe_bond.jpg?v=14360041";
+const SBESFACE="img/sbe_sface.jpg?v=2413f82f",SBESIDLE="img/sbe_sidle.jpg?v=697a3224",SBESPUNCH="img/sbe_spunch.jpg?v=092e14ab",SBESKICK="img/sbe_skick.jpg?v=23586d1d",SBESGUN="img/sbe_sgun.jpg?v=f5c707fd",SBESGUARD="img/sbe_sguard.jpg?v=2fd1d8d7",SBESFLANK="img/sbe_sflank.jpg?v=4cbd51e0",SBESULT="img/sbe_sult.jpg?v=952aa56e",SBESBURST="img/sbe_sburst.jpg?v=ffc04098",SBESWIN="img/sbe_swin.jpg?v=f898bfb3";
+const SBEGPINK="img/sbe_gal_pink.jpg?v=6e437ac5",SBEGWHITE="img/sbe_gal_white.jpg?v=89900fe8",SBEGGOLD="img/sbe_gal_gold.jpg?v=16d0df60";
+window.SBEIMG={face:SBEFACE,idle:SBEIDLE,punch:SBEPUNCH,kick:SBEKICK,gun:SBEGUN,guard:SBEGUARD,flank:SBEFLANK,ult:SBEULT,burst:SBEBURST,burstin:SBEBURSTIN,bface:SBEBFACE,win:SBEWIN,bond:SBEBOND,sface:SBESFACE,sidle:SBESIDLE,spunch:SBESPUNCH,skick:SBESKICK,sgun:SBESGUN,sguard:SBESGUARD,sflank:SBESFLANK,sult:SBESULT,sburst:SBESBURST,swin:SBESWIN,galPink:SBEGPINK,galWhite:SBEGWHITE,galGold:SBEGGOLD};
+GEL.overdrive=GEL.overdrive||['#4ec8ff','#0a1a33','⚡ Overdrive'];
+(function(){
+const K=window.SBEK=Object.assign({
+  hp0:280,hpL:34,atk0:17,atkL:4.0,def0:10,defL:2.0,crit:.12,spd0:14,
+  sicSelf:.06,sicAlly:.08,sicEth:.12,
+  jab:.80,jabHits:2,jabG:18,
+  kick:1.20,kickCD:2,kickG:20,
+  gun:1.30,gunCD:3,gunG:22,
+  guard:.16,guardAb:.22,shCap:.35,guardCD:3,guardG:16,guardFree:1,guardHit:.50,
+  flankAtk:.10,flankT:2,flankCD:3,flankG:16,flankFree:1,flankHit:.55,
+  ultHits:2,ult:1.00,ultAb:1.15,ultCost:100,
+  abCost:100,abBondG:50,abDmg:1.25,abSpd:3,abCrit:.06,loFrac:.30,
+  hitG:10,bond0:40,bondWin:8,bondEth:14
+},window.SBEKOVR||{});
+
+let SALT=0;
+try{SALT=localStorage.getItem('vrpg_sbe_alt')==='1'?1:0}catch(e){SALT=0}
+window.SALT=SALT;
+window.setSbeAlt=function(v){SALT=v?1:0;window.SALT=SALT;try{localStorage.setItem('vrpg_sbe_alt',String(SALT))}catch(e){}if(HS&&HS.id=='sbe'&&HS.sbe){HS.sbe.out=HS.sum?1:SALT;HS.sbe.swim=!!HS.sbe.out}sbeAltUI();if(HS)hsUpd();if($('stScr')&&$('stScr').classList.contains('on'))renderStatus()};
+function sbeAltUI(){const b=$('hpSbeAlt');if(b)b.textContent=`🎨 Sbella outfit: ${SALT?'Swimsuit':'Tactical'} ⇄`;const im=document.querySelector('#hpSbe img');if(im)im.src=SALT?SBESIDLE:SBEIDLE;if(typeof HPPEND!=='undefined'&&HPPEND=='sbe'){const m=$('hsModeImg');if(m)m.src=SALT?SBESFACE:SBEFACE}}
+window.sbeAltUI=sbeAltUI;
+
+function bond(){try{const raw=localStorage.getItem('vrpg_sbe_eth_bond');if(raw===null||raw===''){localStorage.setItem('vrpg_sbe_eth_bond',String(K.bond0));return K.bond0}return Math.max(0,Math.min(100,parseInt(raw,10)||0))}catch(e){return K.bond0}}
+function setBond(n){n=Math.max(0,Math.min(100,n|0));try{localStorage.setItem('vrpg_sbe_eth_bond',String(n))}catch(e){}return n}
+function addBond(d,why){const a=bond(),b=setBond(a+d);if(b>a){try{hsLog(`⚡ Field Bond with Ethan ${a} → <b>${b}</b>${why?' — '+why:''}`,'s')}catch(e){}}return b}
+window.sbeBond=bond;window.sbeSetBond=setBond;window.sbeAddBond=addBond;
+
+function AB(){return !!(HS&&HS.sbe&&HS.sbe.ab)}
+function swim(){if(HS&&HS.sbe)return !!HS.sbe.swim; if(HS&&HS.sum&&HS.id=='sbe')return 1; return !!SALT}
+function pose(kind){
+  const bur=AB(), sw=swim();
+  if(kind=='bond')return SBEBOND;
+  if(kind=='face'){
+    if(bur&&!sw)return SBEBFACE;
+    return sw?SBESFACE:SBEFACE;
+  }
+  if(bur){
+    if(kind=='idle'||kind=='burst'||kind=='win')return sw?SBESBURST:SBEBURST;
+    if(kind=='burstin')return sw?SBESBURST:SBEBURSTIN;
+    if(kind=='punch'||kind=='slash'||kind=='flank')return sw?SBESPUNCH:SBEPUNCH;
+    if(kind=='kick')return sw?SBESKICK:SBEKICK;
+    if(kind=='gun')return sw?SBESGUN:SBEGUN;
+    if(kind=='guard')return sw?SBESGUARD:SBEGUARD;
+    if(kind=='ult')return sw?SBESULT:SBEBURST;
+    return sw?SBESBURST:SBEBURST;
+  }
+  if(sw){
+    if(kind=='idle')return SBESIDLE;
+    if(kind=='punch'||kind=='slash')return SBESPUNCH;
+    if(kind=='kick')return SBESKICK;
+    if(kind=='gun')return SBESGUN;
+    if(kind=='guard')return SBESGUARD;
+    if(kind=='flank')return SBESFLANK;
+    if(kind=='ult')return SBESULT;
+    if(kind=='win')return SBESWIN;
+    if(kind=='burst'||kind=='burstin')return SBESBURST;
+    return SBESIDLE;
+  }
+  if(kind=='idle')return SBEIDLE;
+  if(kind=='punch'||kind=='slash')return SBEPUNCH;
+  if(kind=='kick')return SBEKICK;
+  if(kind=='gun')return SBEGUN;
+  if(kind=='guard')return SBEGUARD;
+  if(kind=='flank')return SBEFLANK;
+  if(kind=='ult')return SBEULT;
+  if(kind=='burst')return SBEBURST;
+  if(kind=='burstin')return SBEBURSTIN;
+  if(kind=='win')return SBEWIN;
+  return SBEIDLE;
+}
+window.sbePose=pose;
+function ethFace(){try{if(typeof ETHF!=='undefined')return ETHF}catch(e){}try{if(typeof ETHI!=='undefined')return ETHI}catch(e){}return SBEBOND}
+function vsEthan(){return !!(HS&&(HS.foe=='eth'||(E&&((E.rv=='eth')||(E.n&&/Ethan/.test(String(E.n)))))))}
+function ethAlly(){try{if(typeof ET!=='undefined'&&ET)return 1}catch(e){}try{if(typeof LEAD!=='undefined'&&LEAD=='eth')return 1}catch(e){}return 0}
+function sicAtk(){let m=1+K.sicSelf;if(ethAlly())m+=.04;return m}
+function cdVal(n){return Math.max(1,n-(bond()>=60?1:0))}
+
+const CMDS=()=>{
+  const bur=AB(), b=bond();
+  const gcd=cdVal(K.guardCD), fcd=cdVal(K.flankCD), kcd=cdVal(K.kickCD), ncd=cdVal(K.gunCD);
+  return [
+    bur
+      ?['sjp','Afterimage Jabs',`2 energy jabs ×${K.jab} (Burst ×${K.abDmg}) · +${K.jabG} Overdrive · no CD`]
+      :['sjp','Cross Jab',`${K.jabHits} punches ×${K.jab} · +${K.jabG} Overdrive · no CD`],
+    ['skk','High Kick',`×${K.kick} high kick · +${K.kickG} Overdrive · CD ${kcd}`],
+    ['ssg','Sidearm',`×${K.gun} sidearm shot · +${K.gunG} Overdrive · CD ${ncd}`],
+    ['sgd','Guard Stance',`${K.guardFree?'FREE action · ':''}barrier ${Math.round((bur?K.guardAb:K.guard)*100)}% of max HP + counter kick ×${K.guardHit} · +${K.guardG} Overdrive · CD ${gcd}`],
+    ['sfl','Flank Watch',`${K.flankFree?'FREE action · ':''}ATK +${Math.round(K.flankAtk*100)}% for ${K.flankT} actions + dash hit ×${K.flankHit} · +${K.flankG} Overdrive · CD ${fcd}`],
+    ['cab','Overdrive',`FREE Burst once per fight: spend ${K.abCost} Overdrive (leftover kept). Also ready at ≤${Math.round(K.loFrac*100)}% HP, or at Field Bond 90 with ${K.abBondG} Overdrive. +${K.abSpd} SPD, damage ×${K.abDmg}, glowing blue eyes. The enemy does not get a turn from the awakening itself.`],
+    ['ult','Afterimage Rush',bur
+      ?`Burst Rush: ${K.ultHits} energy strikes ×${K.ultAb} (×${K.abDmg} Burst). ${K.ultCost} Overdrive`
+      :`${K.ultHits} energy-augmented strikes ×${K.ult} · ${K.ultCost} Overdrive`]
+  ];
+};
+HEROS.sbe={n:'Sbella',t:'Field Lieutenant',buffImg:()=>!HS||!HS.sbe?null:(HS.sbe.ab?pose('burst'):null),img:()=>HS&&HS.sbe&&HS.sbe.won?pose('win'):(HEROS.sbe.buffImg()||pose('idle')),face:()=>pose('face'),gauge:'Overdrive',crit:K.crit,
+ intro:[['Sbella',()=>pose('face'),"Sbella. I ran his left flank before any of this started. You keep up, I'll keep you alive."],
+  ['Sbella',()=>pose('face'),"Orders first. Feelings later. ...That was a joke. Mostly."]],
+ cmds:CMDS()};
+function rebuildCmds(){
+  const D=HEROS.sbe; if(!D)return;
+  D.cmds=CMDS();
+  const box=$('hsCmds'); if(!box||!HS||HS.id!='sbe')return;
+  box.innerHTML=D.cmds.map(([k,n,d])=>`<button data-hs="${k}">${n}<small>${d}</small></button>`).join('');
+  box.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
+}
+CRIT_KIT.sbe={cc:0,cm:2.0};
+const _st=hsStats;hsStats=function(){if(HS&&HS.id=='sbe'){const L=HS.lvl,T=HS.sbe;const spdB=(T&&T.ab?K.abSpd:0);const defB=(T&&T.defB)?(1+T.defB):1;const atkB=(T&&T.atkB)?(1+T.atkB):1;return {mhp:K.hp0+K.hpL*L,atk:Math.round((K.atk0+K.atkL*L)*sicAtk()*atkB),def:Math.round((K.def0+K.defL*L)*defB),spd:K.spd0+L+spdB}}return _st.apply(this,arguments)};
+const s0=()=>hsStats();
+const gain=n=>{HS.g=Math.min(GMAX,HS.g+Math.round(n))};
+function dmgMul(){const T=HS.sbe||{};let m=1;if(T.ab)m*=K.abDmg;return m}
+function syncCrit(){const T=HS&&HS.sbe;if(!T)return;HEROS.sbe.crit=K.crit+(T.critB||0)+(T.ab?K.abCrit:0)}
+function nHit(f,m,o){if(!f||f.hp<=0)return 0;const cur=E;if(f&&f!==E)E=f;const r=hsHit(m,Object.assign({col:'#4ec8ff'},o||{}));if(f&&f!==cur)E=cur;return r}
+function burstReady(){const T=HS&&HS.sbe;if(!T||T.abU||T.ab)return false;if(HS.g>=K.abCost)return true;const s=s0();if(HS.hp<=s.mhp*K.loFrac)return true;if(bond()>=90&&HS.g>=K.abBondG)return true;return false}
+window.sbeOk=k=>{const T=HS&&HS.sbe;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
+ if(k=='skk')return T.cd.kick<=0;
+ if(k=='ssg')return T.cd.gun<=0;
+ if(k=='sgd')return T.cd.guard<=0;
+ if(k=='sfl')return T.cd.flank<=0;
+ if(k=='cab')return burstReady();
+ if(k=='ult')return HS.g>=K.ultCost;return true};
+const tickCD=()=>{const T=HS.sbe;['kick','gun','guard','flank'].forEach(k=>{if(T.cd[k]>0)T.cd[k]--})};
+const tickModes=()=>{const T=HS.sbe;
+ if(T.buffT>0&&--T.buffT<=0){T.atkB=0;syncCrit();hsLog('⚡ Flank Watch fades. She is still watching.','s')}
+ if(T.ab&&--T.abT<=0){T.ab=0;syncCrit();rebuildCmds();hsLog('⚡ Overdrive settles — the blue lines dim.','s');try{speak('Sbella',pose('face'),'Back to the work. The glow was just a tool.')}catch(e){}}
+};
+
+async function sbeAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!sbeOk(k))return;HS.busy=1;const T=HS.sbe;let free=0;HS.sbeA++;
+ const sp=(im,t,f)=>{try{adSplash(im,t,f)}catch(e){}};
+ const mul=dmgMul();
+ if(k=='cab'){
+  const dur=(typeof hsBurstT==='function')?hsBurstT():(3+Math.max(0,Math.floor(HS.g/100)-1));
+  T.ab=1;T.abU=1;T.abT=Math.max(3,dur);
+  const spent=Math.min(HS.g,K.abCost);HS.g=Math.max(0,HS.g-spent);
+  syncCrit();rebuildCmds();free=1;
+  sp(pose('burstin'),'Overdrive',1);
+  hsLog(`⚡ <b>OVERDRIVE</b> — ${T.abT} actions. Blue energy along the gear. Leftover Overdrive ${HS.g}.`,'h');
+  try{speak('Sbella',pose('face'),'Overdrive. Eyes up.')}catch(e){}
+  await wait(450);try{await splashWait()}catch(e){}
+  hsUpd();HS.busy=0;hsUpd();return;
+ }
+ if(k=='sjp'){
+  sp(pose('punch'),AB()?'Afterimage Jabs':'Cross Jab');
+  for(let i=0;i<K.jabHits;i++)if(E&&E.hp>0)nHit(E,K.jab*mul,{name:AB()?'Afterimage Jab':'Cross Jab'});
+  gain(K.jabG);
+  hsLog(AB()?'Sbella cuts in with energy-afterimage jabs.':'Sbella lands a Cross Jab.','h');
+  try{speak('Sbella',pose('face'),'On your six. I\'ve got this.')}catch(e){}
+ }
+ if(k=='skk'){
+  T.cd.kick=cdVal(K.kickCD);
+  sp(pose('kick'),'High Kick');
+  nHit(E,K.kick*mul,{name:'High Kick'});
+  gain(K.kickG);
+  hsLog('Sbella drives a High Kick.','h');
+  try{speak('Sbella',pose('face'),'Stay down.')}catch(e){}
+ }
+ if(k=='ssg'){
+  T.cd.gun=cdVal(K.gunCD);
+  sp(pose('gun'),'Sidearm');
+  nHit(E,K.gun*mul,{name:'Sidearm',pierce:1});
+  gain(K.gunG);
+  hsLog('Sbella fires a single, clean Sidearm shot.','h');
+  try{speak('Sbella',pose('face'),'One shot. That\'s all I need.')}catch(e){}
+ }
+ if(k=='sgd'){
+  T.cd.guard=cdVal(K.guardCD);
+  if(K.guardFree)free=1;
+  const s=s0();
+  const add=Math.round(s.mhp*(AB()?K.guardAb:K.guard));
+  const cap=Math.round(s.mhp*K.shCap);
+  HS.sh=Math.min(cap,(HS.sh||0)+add);
+  sp(pose('guard'),'Guard Stance');
+  let lash=0;
+  if(K.guardHit&&E&&E.hp>0)lash=nHit(E,K.guardHit*mul,{name:'Guard Counter'});
+  gain(K.guardG);
+  hsLog(`⚡ Guard Stance — a barrier of ${add} holds.${lash?` Counter ${lash}.`:''}${K.guardFree?' Free action.':''}`,'h');
+  try{speak('Sbella',pose('face'),'Not through me.')}catch(e){}
+ }
+ if(k=='sfl'){
+  T.cd.flank=cdVal(K.flankCD);
+  if(K.flankFree)free=1;
+  T.atkB=K.flankAtk;T.buffT=Math.max(T.buffT||0,K.flankT);
+  syncCrit();
+  sp(pose('flank'),'Flank Watch');
+  let dash=0;
+  if(K.flankHit&&E&&E.hp>0)dash=nHit(E,K.flankHit*mul,{name:'Flank Dash'});
+  gain(K.flankG);
+  hsLog(`⚡ Flank Watch — ATK up for ${K.flankT} actions.${dash?` Dash ${dash}.`:''}${K.flankFree?' Free action.':''}`,'h');
+  try{speak('Sbella',pose('face'),'I already knew where you\'d swing.')}catch(e){}
+ }
+ if(k=='ult'){
+  HS.g=Math.max(0,HS.g-K.ultCost);
+  sp(pose('ult'),'Afterimage Rush',1);
+  const pm=AB()?K.ultAb:K.ult;
+  let total=0;
+  for(let i=0;i<K.ultHits;i++)if(E&&E.hp>0)total+=nHit(E,pm*mul,{name:'Afterimage Rush'});
+  hsLog(`⚡ <b>AFTERIMAGE RUSH</b> — energy-augmented strikes${total?`, ${total} damage`:''}.`,'h');
+  try{speak('Sbella',pose('face'),'This is for the squad. For him.')}catch(e){}
+ }
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ if(free){HS.busy=0;hsUpd();return}
+ tickCD();tickModes();
+ hsUpd();
+ if(E.hp>0){
+  await wait(900);await hsEnemy(0);
+ }
+ HS.busy=0;hsUpd();
+}
+window.sbeAct=sbeAct;
+
+const _act=hsAct;hsAct=function(k){
+  if(HS&&HS.id=='sbe')return sbeAct(k);
+  return _act.apply(this,arguments);
+};
+
+const _u=hsUpd;hsUpd=function(){const r=_u.apply(this,arguments);if(HS&&HS.id=='sbe'&&HS.sbe&&E){const T=HS.sbe;syncCrit();HEROS.sbe.cmds=CMDS();
+ document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs;b.disabled=!sbeOk(k)});
+ const D=HEROS.sbe;if(D){D.cmds=CMDS();document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const c=D.cmds.find(x=>x[0]==b.dataset.hs);if(c){const sm=b.querySelector('small');if(sm)sm.textContent=c[2];else b.innerHTML=c[1]+'<small>'+c[2]+'</small>'}})}
+ const im=$('hsImg');if(im){const src=HEROS.sbe.img();if(im.src!==src)im.src=src}
+ const st=$('hsSt');if(st)st.textContent=[T.swim?'👙 Swimsuit':'🥋 Tactical',`⚡ Field Bond ${bond()}`,T.ab?`⚡ OVERDRIVE ${T.abT}`:'',T.buffT?`⚡ Flank ${T.buffT}`:'',T.abU?'':'⚡ Burst ready at 100 (or low HP)',HS.sh?`🛡 Barrier ${HS.sh}`:'',`Overdrive ${HS.g}`].filter(Boolean).join(' · ')}
+ return r};
+
+const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='sbe'){HS.g=0;const out=HS.sum?1:SALT;HS.sbe={ab:0,abU:0,abT:0,won:0,atkB:0,defB:0,critB:0,buffT:0,cd:{kick:0,gun:0,guard:0,flank:0},out:out,swim:out>0,campU:0};HS.sbeA=0;HS.sh=HS.sh||0;syncCrit();rebuildCmds();hsUpd();
+  try{hsLog(`⚡ Second in Command — her discipline holds (+${Math.round(K.sicSelf*100)}% ATK).${ethAlly()?` Ethan is on the field; his flank is covered (+${Math.round(K.sicEth*100)}% ATK/DEF intended).`:''}`,'s')}catch(e){}
+  if(HS.vs&&vsEthan()){
+    try{
+      speak('Sbella',pose('face'),'A drill, then. Don\'t go easy on me just because I still cover your left.');
+      speak('Ethan',ethFace(),'Wouldn\'t dream of it, Lieutenant. Try to keep up.');
+    }catch(e){}
+  }
+}
+return r};
+
+const SBE_CAMP=[
+  {g:40,t:'First watch',L:[
+    ['Narrator',()=>SBEBOND,'The fire is low. Ethan cleans the Horizon Breaker. Sbella takes the perimeter without being asked.'],
+    ['Sbella',()=>pose('face'),'You still hold the rifle like you did on the ridge. I\'ve got first watch. Get some sleep, Ethan.'],
+    ['Narrator',()=>SBEBOND,'She looks at him a second longer than a lieutenant should, then turns back to the dark as if she were only checking the line.'],
+    ['Ethan',()=>ethFace(),'You always did take first watch. Wake me if the wind shifts.']
+  ]},
+  {g:60,t:'The leftover coffee',L:[
+    ['Narrator',()=>SBEBOND,'Morning, almost. Ethan reaches for the pot. There is already a cup poured, left close to his kit, no note.'],
+    ['Sbella',()=>pose('face'),'I can time your reloads in my sleep. Don\'t make me prove it. The coffee\'s just... efficient.'],
+    ['Ethan',()=>ethFace(),'Efficient. Right. Thanks, Lieutenant.'],
+    ['Narrator',()=>SBEBOND,'She is already looking at the map when he says her name like a thank-you. The corner of her mouth almost gives her away.']
+  ]},
+  {g:90,t:'The job',L:[
+    ['Narrator',()=>SBEBOND,'The fire pops. Everyone else is asleep. Sbella sits where she can see both the trees and him.'],
+    ['Sbella',()=>pose('face'),'If you fall, I don\'t. That\'s the job. That\'s all it is.'],
+    ['Narrator',()=>SBEBOND,'It is not all it is, and she knows it. She does not say the rest. He does not ask her to.'],
+    ['Ethan',()=>ethFace(),'Then I\'d better not fall. I like the way you run a flank, Sbella.']
+  ]}
+];
+function maybeSbeCamp(kind){
+  if(!(HS&&HS.id=='sbe'&&HS.sbe))return;
+  const b=bond();
+  const T=HS.sbe;
+  const scene=SBE_CAMP.filter(s=>b>=s.g).pop();
+  if(!scene||T.campU)return;
+  T.campU=1;
+  try{
+    const line=scene.L.find(x=>x[0]==='Sbella');
+    if(line)speak('Sbella',pose('face'),String(line[2]));
+  }catch(e){}
+}
+window.sbeCampScenes=SBE_CAMP;
+
+const _w=hsWin;hsWin=function(){
+  if(HS&&HS.id=='sbe'&&HS.sbe){
+    HS.sbe.won=1;
+    addBond(vsEthan()?K.bondEth:K.bondWin, vsEthan()?'a drill with Ethan':'a fight survived');
+    try{speak('Sbella',pose('face'),'Report later. I\'m fine. ...He\'s fine too, if that\'s what you were going to ask.')}catch(e){}
+    maybeSbeCamp('win');
+  }
+  return _w.apply(this,arguments);
+};
+
+PASS.sbe={play:"Cross Jab is her no-CD basic (two punches). High Kick and Sidearm are her turn-costing damage tools. Guard Stance and Flank Watch are true free actions — they deal a little damage and leave a barrier or an ATK lift, and the enemy does not get a turn. Bank 100 Overdrive for Afterimage Rush, or spend it on a free Overdrive Burst (once per fight, leftover kept). Overdrive also comes online at 30% HP, or at Field Bond 90 with 50 Overdrive. Second in Command is always on.",
+ p:[{i:"⚡",n:"Second in Command",k:"always",t:"A standing +6% ATK to herself (lieutenant's discipline), so the passive is not empty in a 1v1. Nearby allies receive +8% ATK/DEF; Ethan, if he is actually on the field with her, receives +12%."},
+    {i:"⚡",n:"Field Bond with Ethan",k:"bond",t:"Starts at 40 — they already served together. The meter rises when she wins (more if the drill is against Ethan). 60: her cooldowns are 1 shorter. 90: Overdrive can be started at 50 gauge."},
+    {i:"⚡",n:"Overdrive (Blue Energy)",k:"once",t:`Spend ${K.abCost} Overdrive to enter Burst once per fight (leftover kept): damage ×${K.abDmg}, +${K.abSpd} SPD, glowing blue eyes and energy along the gear. Also available at ≤${Math.round(K.loFrac*100)}% HP, or at Field Bond 90 with ${K.abBondG} Overdrive. Free action — the enemy does not get a turn from the awakening itself.`,used:()=>HS&&HS.sbe&&HS.sbe.abU}]};
+
+if(typeof VS_TALK==='object'){
+  VS_TALK['sbe:eth']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Sbella vs Ethan Vance'],['Sbella',()=>pose('face'),"A drill, then. Don't go easy on me just because I still cover your left."],['Ethan',F.img(),"Wouldn't dream of it, Lieutenant. Try to keep up."]];
+  VS_TALK['eth:sbe']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Ethan Vance vs Sbella'],['Sbella',F.img(),"A drill, then. Don't go easy on me just because I still cover your left."],['Ethan',()=>D.face(),"Wouldn't dream of it, Lieutenant. Try to keep up."]];
+  VS_TALK['sbe:dk']=(D,F)=>[['Narrator',F.img(),`⚔ VS — Sbella vs ${F.n}`],[F.n,F.img(),"A lieutenant with a sidearm. How quaint."],['Sbella',()=>pose('face'),"Quaint keeps people alive. Come on, then."],['Narrator',F.img(),`🖤 ${F.n} — ${VS_DK_TIER[VS_DK_T].n} tier. ${F.tip}`]];
+  VS_TALK['sbe:cel']=(D,F)=>[['Narrator',F.img(),'⚔ VS — Sbella vs Celestine'],['Celestine',F.img(),"You watch him the way I watch my student. Carefully."],['Sbella',()=>pose('face'),"I watch a flank. That's the job. That's all it is."]];
+}
+
+const _sr=stHeroRaw;stHeroRaw=function(id){if(id!='sbe')return _sr.apply(this,arguments);const D=HEROS.sbe,live=HS&&HS.id=='sbe'&&STCTX=='hsolo',L=live?HS.lvl:3,mh=K.hp0+K.hpL*L,at=Math.round((K.atk0+K.atkL*L)*sicAtk()),df=Math.round(K.def0+K.defL*L),T=live?HS.sbe:null,spd=K.spd0+L+(T&&T.ab?K.abSpd:0);
+const camp=SBE_CAMP.map(s=>`<b>Campfire — ${s.t}</b> (Bond ${s.g}+): ${s.L.filter(x=>x[0]==='Sbella'||x[0]==='Narrator').map(x=>x[0]+' — '+x[2]).join(' / ')}`).join('<br><br>');
+return `<div class="stSec"><h4>📈 Stats${live?' (live)':''}</h4><table><tr><th>HP</th><td>${K.hp0} + ${K.hpL}/Lv  →  Lv10 ${K.hp0+K.hpL*10}</td></tr><tr><th>ATK</th><td>${at} (${K.atk0} + ${K.atkL}/Lv, incl. Second in Command)</td></tr><tr><th>DEF</th><td>${df} (${K.def0} + ${K.defL}/Lv)</td></tr><tr><th>SPD</th><td>${spd}</td></tr><tr><th>Crit</th><td>${Math.round(K.crit*100)}% (×2)</td></tr><tr><th>Passive</th><td>${PASS.sbe.p.map(x=>x.n+': '+x.t).join('<br>')}</td></tr><tr><th>Overdrive</th><td>+${K.jabG} Cross Jab, +${K.kickG} High Kick, +${K.gunG} Sidearm, +${K.guardG} Guard, +${K.flankG} Flank Watch, +${K.hitG} when hit · 100 → Afterimage Rush or Overdrive</td></tr><tr><th>Field Bond with Ethan</th><td>${bond()} / 100 (starts at ${K.bond0}; 60 shortens cooldowns, 90 opens Overdrive at ${K.abBondG} gauge)</td></tr>${T?`<tr><th>Now</th><td>${[T.ab?`⚡ OVERDRIVE ${T.abT}`:'',T.buffT?`⚡ Flank ${T.buffT}`:'',HS.sh?`🛡 Barrier ${HS.sh}`:''].filter(Boolean).join(' · ')||'—'}</td></tr>`:''}<tr><th>Story</th><td>Sbella is Ethan's second-in-command and field lieutenant in the Valkyrie support unit. She served as his right hand long before the main events — squad coordination, recon, and close-quarters support while he led the larger operations. Their partnership is trust and efficiency; she anticipates his orders before he gives them. She has a small, carefully hidden crush on him. It shows in the way she watches him when she thinks no one is looking, the extra care she puts into covering his flank, and the rare soft smiles she only allows herself around him. She never acts on it and keeps things strictly professional on the surface. In combat she is precise and aggressive. Off the field she is quietly attentive, especially toward Ethan.</td></tr><tr><th>Campfire with Ethan</th><td>${camp}</td></tr></table></div>`};
+
+const b=$('hpSbe');if(b)b.onclick=()=>hsModeOpen('sbe');
+sbeAltUI();
+
+(function(){
+  if(typeof VS_IDS==='undefined'||typeof VS_FOE==='undefined')return;
+  if(!VS_IDS.includes('sbe')){
+    const iCel=VS_IDS.indexOf('cel');
+    const iDk=VS_IDS.indexOf('dk');
+    const at=iCel>=0?iCel+1:(iDk>=0?iDk:VS_IDS.length);
+    VS_IDS.splice(at,0,'sbe');
+  }
+  VS_FOE.sbe={
+    n:'Sbella',k:'vsbe',rv:'sbe',
+    img:()=>SBEIDLE,
+    img2:()=>SBEBURST,
+    hp:940,atk:58,def:16,boss:1,asc:.5,
+    ascN:'OVERDRIVE',ascE:'⚡',
+    ascS:'⚡ OVERDRIVE (×1.25, blue energy, afterimage strikes)',
+    tip:"Sbella, Ethan's field lieutenant. Cross Jab chips in close; High Kick and Sidearm hit harder; Guard Stance and Flank Watch are her free tools. Afterimage Rush is a charged burst of energy strikes — break it (15% of her HP). At ≤50% HP: OVERDRIVE.",
+    moves:[
+      {n:'Cross Jab',p:.80,hits:2,w:5,im:()=>SBEPUNCH,msg:'steps in with a Cross Jab'},
+      {n:'High Kick',p:1.20,w:3,im:()=>SBEKICK,msg:'drives a High Kick'},
+      {n:'Sidearm',p:1.30,w:3,im:()=>SBEGUN,msg:'fires a Sidearm shot'},
+      {n:'Afterimage Rush',charge:1,p:2.0,brk:.15,w:2,im:()=>SBEULT,cmsg:'blue afterimages gather — the Rush is coming!',msg:'unleashes AFTERIMAGE RUSH'}
+    ],
+    moves2:[
+      {n:'Afterimage Jabs',p:.90,hits:2,w:5,im:()=>SBEPUNCH,msg:'cuts in with energy jabs'},
+      {n:'High Kick',p:1.40,w:3,im:()=>SBEKICK,msg:'drives an energy High Kick'},
+      {n:'Overdrive',p:2.20,w:2,im:()=>SBEBURST,msg:'lets Overdrive fully wake'},
+      {n:'Afterimage Rush',charge:1,p:2.4,brk:.15,w:2,im:()=>SBEBURST,cmsg:'the blue lines blaze — the Rush is coming!',msg:'unleashes AFTERIMAGE RUSH'}
+    ]
+  };
+  if(typeof VS_TAUNT==='object')VS_TAUNT.sbe="Sbella. I ran his left flank before any of this started. You keep up, I'll keep you alive.";
 })();
 })();
 
