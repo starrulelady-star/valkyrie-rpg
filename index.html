@@ -5082,4 +5082,91 @@ sbeAltUI();
 })();
 })();
 
+
+/*VS ETHAN — Ethan Vance and Future Ethan as VS opponents. Existing art only. Does not alter ft_nyx, Crownsteel, Noire, or Nyxara.*/
+(function(){
+  if(typeof VS_IDS==='undefined'||typeof VS_FOE==='undefined')return;
+  const place=(id)=>{
+    if(VS_IDS.includes(id))return;
+    const iSbe=VS_IDS.indexOf('sbe');
+    const iDk=VS_IDS.indexOf('dk');
+    const at=iSbe>=0?iSbe+1:(iDk>=0?iDk:VS_IDS.length);
+    VS_IDS.splice(at,0,id);
+  };
+  place('eth');
+  if(!VS_IDS.includes('feth')){
+    const iEth=VS_IDS.indexOf('eth');
+    const iDk=VS_IDS.indexOf('dk');
+    const at=iEth>=0?iEth+1:(iDk>=0?iDk:VS_IDS.length);
+    VS_IDS.splice(at,0,'feth');
+  }
+  VS_FOE.eth={
+    n:'Ethan Vance',k:'veth',rv:'eth',
+    img:()=>ETH2HS,
+    img2:()=>ETH2BA,
+    hp:1680,atk:78,def:14,boss:1,asc:.5,
+    ascN:'SURVIVAL MODE',ascE:'⚪',
+    ascS:'⚪ SURVIVAL MODE (drops the rifle, claws and counters)',
+    tip:'Ethan Vance, White Horizon rifle knight. Horizon Shot and Aegis Round are his rifle. Dawnwall raises a barrier and mends him. Whitewing Intercept braces for the next hit. At ≤50% HP: SURVIVAL MODE.',
+    moves:[
+      {n:'Horizon Shot',p:1.15,w:5,im:()=>ETH2HS,msg:'fires a Horizon Shot'},
+      {n:'Horizon Aegis Round',p:1.35,w:3,im:()=>ETH2AR,msg:'fires a Horizon Aegis Round'},
+      {n:'Dawnwall',cover:.35,heal:.08,w:1,im:()=>ETH2DW,msg:'raises Dawnwall'},
+      {n:'Whitewing Intercept',guard:1,w:1,im:()=>ETH2WI,msg:'sets a Whitewing Intercept'}
+    ],
+    moves2:[
+      {n:'Whitefang Riposte',p:.85,hits:2,w:5,im:()=>ETH2WF,msg:'rips in with Whitefang'},
+      {n:'Unbroken Pulse',p:1.40,w:3,im:()=>ETH2UP,msg:'releases an Unbroken Pulse'},
+      {n:"Survivor's Oath",p:1.80,w:2,im:()=>ETH2SO,msg:"lunges on a Survivor's Oath"},
+      {n:'Survival Guard',cover:.30,w:2,im:()=>ETH2SG,msg:'braces in Survival Guard'}
+    ]
+  };
+  VS_FOE.feth={
+    n:'Future Ethan',k:'vfeth',rv:'feth',
+    img:()=>FETHIDLE,
+    img2:()=>FETHMO,
+    hp:1760,atk:84,def:12,boss:1,asc:.5,
+    ascN:'MISSION OVERRIDE',ascE:'🔴',
+    ascS:'🔴 MISSION OVERRIDE (faster cuts, ignores part of your guard)',
+    tip:'Future Ethan, Temporal Operative. Temporal Sever is three quick slashes. Dead End Protocol and Rewind Cut hit harder. Phase Step slips the next blow. Timeline Collapse is a charged finisher — break it (15% of his HP). At ≤50% HP: MISSION OVERRIDE.',
+    moves:[
+      {n:'Temporal Sever',p:.48,hits:3,w:5,im:()=>FETHSEV,msg:'cuts a slice of time — Temporal Sever'},
+      {n:'Dead End Protocol',p:1.35,w:3,im:()=>FETHDE,msg:'marks the end — Dead End Protocol'},
+      {n:'Rewind Cut',p:1.20,w:3,im:()=>FETHRW,msg:'dashes through a Rewind Cut'},
+      {n:'Phase Step',guard:1,w:1,im:()=>FETHPH,msg:'phases aside'},
+      {n:'Timeline Collapse',charge:1,p:2.40,brk:.15,w:2,im:()=>FETHULT,cmsg:'the timeline frays — Timeline Collapse is coming!',msg:'unleashes TIMELINE COLLAPSE'}
+    ],
+    moves2:[
+      {n:'Temporal Sever',p:.58,hits:3,w:5,im:()=>FETHSEV,msg:'cuts faster — Temporal Sever'},
+      {n:'Dead End Protocol',p:1.55,w:3,im:()=>FETHDE,msg:'closes the Dead End'},
+      {n:'Mission Override',p:1.70,w:2,im:()=>FETHMO,msg:'commits to Mission Override'},
+      {n:'Timeline Collapse',charge:1,p:2.60,brk:.15,w:2,im:()=>FETHULT,cmsg:'red lightning gathers — Timeline Collapse is coming!',msg:'unleashes TIMELINE COLLAPSE'}
+    ]
+  };
+  if(typeof VS_TAUNT==='object'){
+    VS_TAUNT.eth='Staff Sergeant Ethan Vance. Rifle up. Show me you can take the shot and stay standing.';
+    VS_TAUNT.feth="I'm not the man you know. I'm the one who finished the job. Stay out of the cut, or keep up.";
+  }
+  if(typeof VS_TALK==='object'){
+    const line=(pid,fid,foeName,foeImg,foeLine,heroLine)=> (D,F)=>[
+      ['Narrator',F.img(),`⚔ VS — ${D.n} vs ${F.n}`],
+      [foeName,foeImg(),foeLine],
+      [D.n,D.face(),heroLine]
+    ];
+    VS_TALK['sig:eth']=line('sig','eth','Ethan Vance',()=>ETH2HS,"Shield up, Sigrún. I'll test the wall, not the festival.",'Then test it. My shield has held worse than a rifle.');
+    VS_TALK['eth:sig']=line('eth','sig','Sigrún',()=>SIGSEL,'Ethan. You trained for this. Don\'t hold back for old times.','I won\'t. One clean shot, then we see who is still standing.');
+    VS_TALK['sbe:eth']=line('sbe','eth','Ethan Vance',()=>ETH2HS,'Lieutenant. You know my tells. Use them.','I do. And I still won\'t make this easy, sir.');
+    VS_TALK['cel:eth']=line('cel','eth','Ethan Vance',()=>ETH2HS,'Bondweaver. Let\'s see if a bond stops a bullet.','A bond holds people. It can hold a shot too.');
+    VS_TALK['noi:eth']=line('noi','eth','Ethan Vance',()=>ETH2HS,'Ashblade. No speeches. Just the shot.','Good. I hate speeches.');
+    VS_TALK['nyx:eth']=line('nyx','eth','Ethan Vance',()=>ETH2HS,'Nyxara. I know what you did to other worlds. Not this one.','Then aim carefully, rifleman. I have ended you before.');
+    VS_TALK['sig:feth']=line('sig','feth','Future Ethan',()=>FETHIDLE,'Valkyrie. I came back from a future that already lost. Don\'t make me cut this one too.','Then stand with us, or stand in front of my shield.');
+    VS_TALK['sbe:feth']=line('sbe','feth','Future Ethan',()=>FETHIDLE,'You wear his face. You don\'t move like him.','Then I\'ll treat you like the threat you are.');
+    VS_TALK['cel:feth']=line('cel','feth','Future Ethan',()=>FETHIDLE,'Bonds break in my timeline. Let\'s see if yours holds.','It will. I tie them myself.');
+    VS_TALK['noi:feth']=line('noi','feth','Future Ethan',()=>FETHIDLE,'Ashblade. Try to keep up with a cut that already happened.','Then stop talking from tomorrow and fight.');
+    VS_TALK['nyx:feth']=line('nyx','feth','Future Ethan',()=>FETHIDLE,'You fed on the world where I won. Starve.','Delicious. Come and take it back.');
+    VS_TALK['eth:feth']=line('eth','feth','Future Ethan',()=>FETHIDLE,'You are what I become if I fail. I won\'t.','Prove it. One timeline leaves this field.');
+    VS_TALK['feth:eth']=line('feth','eth','Ethan Vance',()=>ETH2HS,'I remember being you. You still think the rifle is enough.','It was enough then. It will be enough now.');
+  }
+})();
+
 </script></body></html>
