@@ -4574,6 +4574,7 @@ async function celAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!celOk(k))return;HS
  if(E.hp>0){
   await wait(900);await hsEnemy(0);
  }
+ if(HS.hp<=0)return hsLose();
  HS.busy=0;hsUpd();
 }
 window.celAct=celAct;
@@ -4729,10 +4730,10 @@ celAltUI();
 })();
 
 /*SBELLA — Ethan's second-in-command / field lieutenant. Code id is 'sbe'. Gauge is Overdrive. Does not alter the Crownsteel heroine, Noire, Nyxara, or the Fractured Timeline ft_nyx boss.*/
-const SBEFACE="img/sbe_face.jpg?v=a4f340da",SBEIDLE="img/sbe_idle.jpg?v=c4ea1bcc",SBEPUNCH="img/sbe_punch.jpg?v=7dfc17fb",SBEKICK="img/sbe_kick.jpg?v=c93d62c8",SBEGUN="img/sbe_gun.jpg?v=5d552d7b",SBEGUARD="img/sbe_guard.jpg?v=fd5d84cb",SBEFLANK="img/sbe_flank.jpg?v=da287738",SBEULT="img/sbe_ult.jpg?v=da079729",SBEBURST="img/sbe_burst.jpg?v=cd0898bd",SBEBURSTIN="img/sbe_burstin.jpg?v=cd0898bd",SBEBFACE="img/sbe_bface.jpg?v=d33c7ec0",SBEWIN="img/sbe_win.jpg?v=c7a82060",SBEBOND="img/sbe_bond.jpg?v=14360041";
-const SBESFACE="img/sbe_sface.jpg?v=2413f82f",SBESIDLE="img/sbe_sidle.jpg?v=697a3224",SBESPUNCH="img/sbe_spunch.jpg?v=092e14ab",SBESKICK="img/sbe_skick.jpg?v=23586d1d",SBESGUN="img/sbe_sgun.jpg?v=f5c707fd",SBESGUARD="img/sbe_sguard.jpg?v=2fd1d8d7",SBESFLANK="img/sbe_sflank.jpg?v=4cbd51e0",SBESULT="img/sbe_sult.jpg?v=952aa56e",SBESBURST="img/sbe_sburst.jpg?v=ffc04098",SBESWIN="img/sbe_swin.jpg?v=f898bfb3";
+const SBEFACE="img/sbe_face.jpg?v=a4f340da",SBEIDLE="img/sbe_idle.jpg?v=c4ea1bcc",SBEPUNCH="img/sbe_punch.jpg?v=7dfc17fb",SBEKICK="img/sbe_kick.jpg?v=c93d62c8",SBEGUN="img/sbe_gun.jpg?v=5d552d7b",SBEGUARD="img/sbe_guard.jpg?v=fd5d84cb",SBEFLANK="img/sbe_flank.jpg?v=da287738",SBEULT="img/sbe_ult.jpg?v=da079729",SBEBULT="img/sbe_bult.jpg?v=89980791",SBEBURST="img/sbe_burst.jpg?v=cd0898bd",SBEBURSTIN="img/sbe_burstin.jpg?v=cd0898bd",SBEBFACE="img/sbe_bface.jpg?v=d33c7ec0",SBEWIN="img/sbe_win.jpg?v=c7a82060",SBEBOND="img/sbe_bond.jpg?v=14360041";
+const SBESFACE="img/sbe_sface.jpg?v=2413f82f",SBESIDLE="img/sbe_sidle.jpg?v=697a3224",SBESPUNCH="img/sbe_spunch.jpg?v=092e14ab",SBESKICK="img/sbe_skick.jpg?v=23586d1d",SBESGUN="img/sbe_sgun.jpg?v=f5c707fd",SBESGUARD="img/sbe_sguard.jpg?v=2fd1d8d7",SBESFLANK="img/sbe_sflank.jpg?v=4cbd51e0",SBESULT="img/sbe_sult.jpg?v=952aa56e",SBESBULT="img/sbe_sbult.jpg?v=fabb11b6",SBESBURST="img/sbe_sburst.jpg?v=ffc04098",SBESWIN="img/sbe_swin.jpg?v=f898bfb3";
 const SBEGPINK="img/sbe_gal_pink.jpg?v=6e437ac5",SBEGWHITE="img/sbe_gal_white.jpg?v=89900fe8",SBEGGOLD="img/sbe_gal_gold.jpg?v=16d0df60";
-window.SBEIMG={face:SBEFACE,idle:SBEIDLE,punch:SBEPUNCH,kick:SBEKICK,gun:SBEGUN,guard:SBEGUARD,flank:SBEFLANK,ult:SBEULT,burst:SBEBURST,burstin:SBEBURSTIN,bface:SBEBFACE,win:SBEWIN,bond:SBEBOND,sface:SBESFACE,sidle:SBESIDLE,spunch:SBESPUNCH,skick:SBESKICK,sgun:SBESGUN,sguard:SBESGUARD,sflank:SBESFLANK,sult:SBESULT,sburst:SBESBURST,swin:SBESWIN,galPink:SBEGPINK,galWhite:SBEGWHITE,galGold:SBEGGOLD};
+window.SBEIMG={face:SBEFACE,idle:SBEIDLE,punch:SBEPUNCH,kick:SBEKICK,gun:SBEGUN,guard:SBEGUARD,flank:SBEFLANK,ult:SBEULT,bult:SBEBULT,burst:SBEBURST,burstin:SBEBURSTIN,bface:SBEBFACE,win:SBEWIN,bond:SBEBOND,sface:SBESFACE,sidle:SBESIDLE,spunch:SBESPUNCH,skick:SBESKICK,sgun:SBESGUN,sguard:SBESGUARD,sflank:SBESFLANK,sult:SBESULT,sbult:SBESBULT,sburst:SBESBURST,swin:SBESWIN,galPink:SBEGPINK,galWhite:SBEGWHITE,galGold:SBEGGOLD};
 GEL.overdrive=GEL.overdrive||['#4ec8ff','#0a1a33','⚡ Overdrive'];
 (function(){
 const K=window.SBEK=Object.assign({
@@ -4776,7 +4777,7 @@ function pose(kind){
     if(kind=='kick')return sw?SBESKICK:SBEKICK;
     if(kind=='gun')return sw?SBESGUN:SBEGUN;
     if(kind=='guard')return sw?SBESGUARD:SBEGUARD;
-    if(kind=='ult')return sw?SBESULT:SBEBURST;
+    if(kind=='ult')return sw?SBESBULT:SBEBULT;
     return sw?SBESBURST:SBEBURST;
   }
   if(sw){
@@ -4938,6 +4939,7 @@ async function sbeAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!sbeOk(k))return;HS
  if(E.hp>0){
   await wait(900);await hsEnemy(0);
  }
+ if(HS.hp<=0)return hsLose();
  HS.busy=0;hsUpd();
 }
 window.sbeAct=sbeAct;
