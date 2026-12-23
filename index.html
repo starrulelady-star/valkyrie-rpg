@@ -3554,6 +3554,7 @@ try{ebnAltUI()}catch(e){}
 /*NYXARA (The Last Butterfly / Dual-Sword Rift Duelist). Code id is 'nyx'. Gauge is Veinlight. Does not alter any other heroine or the Fractured Timeline Violet Sovereign boss.*/
 const NYXFACE="img/nyx_face.jpg?v=0723bb57",NYXIDLE="img/nyx_idle.jpg?v=7d761b83",NYXSLASH="img/nyx_slash.jpg?v=a8455d8d",NYXRIFT="img/nyx_rift.jpg?v=6e3eee7b",NYXCROSS="img/nyx_cross.jpg?v=14d01ff5",NYXULT="img/nyx_ult.jpg?v=fc69f24b",NYXBURST="img/nyx_burst.jpg?v=6ba9de76",NYXBURSTIN="img/nyx_burstin.jpg?v=b08023b8",NYXBSLASH="img/nyx_bslash.jpg?v=09d5774a",NYXBRIFT="img/nyx_brift.jpg?v=90200f7c",NYXBULT="img/nyx_bult.jpg?v=3d4997a3",NYXWIN="img/nyx_win.jpg?v=75eed29b",NYXHAT="img/nyx_hat.jpg?v=12073eba",NYXLEAP="img/nyx_leap.jpg?v=2b0d5c5c";
 const NYXSUM="img/nyx_sum.jpg?v=1987f57b",NYXSFACE="img/nyx_sface.jpg?v=4e55d7d3",NYXSSLASH="img/nyx_sslash.jpg?v=c8be19e0",NYXSRIFT="img/nyx_srift.jpg?v=c6672a7e",NYXSCROSS="img/nyx_scross.jpg?v=d676b944",NYXSLEAP="img/nyx_sleap.jpg?v=f464ab6f",NYXSULT="img/nyx_sult.jpg?v=cd57be3c",NYXSBURST="img/nyx_sburst.jpg?v=91d995f4";
+const NYXBFACE="img/nyx_bface.jpg?v=cd492641",NYXBWIN="img/nyx_bwin.jpg?v=7013f074",NYXSBFACE="img/nyx_sbface.jpg?v=484ccacf",NYXSBBURSTIN="img/nyx_sbburstin.jpg?v=6b62f3f9",NYXSBSLASH="img/nyx_sbslash.jpg?v=44c9984b",NYXSBCROSS="img/nyx_sbcross.jpg?v=dd77e419",NYXSBRIFT="img/nyx_sbrift.jpg?v=9bd498c9",NYXSBULT="img/nyx_sbult.jpg?v=abd97ddd",NYXSBLEAP="img/nyx_sbleap.jpg?v=a545d701",NYXSBWIN="img/nyx_sbwin.jpg?v=099566d3",NYXASBFACE="img/nyx_asbface.jpg?v=05b55bbd",NYXASBBURSTIN="img/nyx_asbburstin.jpg?v=12f03430",NYXASBSLASH="img/nyx_asbslash.jpg?v=a381d84c",NYXASBCROSS="img/nyx_asbcross.jpg?v=a51cbcab",NYXASBRIFT="img/nyx_asbrift.jpg?v=1f1f57ed",NYXASBULT="img/nyx_asbult.jpg?v=950af343",NYXASBLEAP="img/nyx_asbleap.jpg?v=e39a79fd",NYXASBWIN="img/nyx_asbwin.jpg?v=b5ae0a90";
 const NYXASUM="img/nyx_asum.jpg?v=703c9b01",NYXASFACE="img/nyx_asface.jpg?v=cdf8b118",NYXASSLASH="img/nyx_asslash.jpg?v=68ffbb20",NYXASRIFT="img/nyx_asrift.jpg?v=8051ef70",NYXASCROSS="img/nyx_ascross.jpg?v=d1de36b6",NYXASLEAP="img/nyx_asleap.jpg?v=703c12b9",NYXASULT="img/nyx_asult.jpg?v=9fd7c1fa",NYXASBURST="img/nyx_asburst.jpg?v=fd52a9da";
 window.NYXIMG={face:NYXFACE,idle:NYXIDLE,slash:NYXSLASH,rift:NYXRIFT,cross:NYXCROSS,ult:NYXULT,burst:NYXBURST,burstin:NYXBURSTIN,bslash:NYXBSLASH,brift:NYXBRIFT,bult:NYXBULT,win:NYXWIN,hat:NYXHAT,leap:NYXLEAP};
 window.NYXSIMG={face:NYXSFACE,idle:NYXSUM,slash:NYXSSLASH,rift:NYXSRIFT,cross:NYXSCROSS,ult:NYXSULT,burst:NYXSBURST,leap:NYXSLEAP};
@@ -3584,8 +3585,23 @@ function pose(kind){
   const out=nyxOut(),ab=AB();
   if(out===1||out===2){
     const S=out===2?window.NYXASIMG:window.NYXSIMG;
+    if(ab){
+      const SB_=out===2?{FACE:NYXASBFACE,WIN:NYXASBWIN,BURSTIN:NYXASBBURSTIN,SLASH:NYXASBSLASH,CROSS:NYXASBCROSS,RIFT:NYXASBRIFT,ULT:NYXASBULT,LEAP:NYXASBLEAP}:{FACE:NYXSBFACE,WIN:NYXSBWIN,BURSTIN:NYXSBBURSTIN,SLASH:NYXSBSLASH,CROSS:NYXSBCROSS,RIFT:NYXSBRIFT,ULT:NYXSBULT,LEAP:NYXSBLEAP};
+      const B=(n,fb)=>SB_[n]||fb;
+      if(kind=='face')return B('FACE',S.face);
+      if(kind=='win')return B('WIN',S.burst);
+      if(kind=='burstin')return B('BURSTIN',S.burst);
+      if(kind=='idle'||kind=='burst')return S.burst;
+      if(kind=='slash'||kind=='bslash')return B('SLASH',S.slash);
+      if(kind=='cross')return B('CROSS',S.cross);
+      if(kind=='rift'||kind=='brift')return B('RIFT',S.rift);
+      if(kind=='ult'||kind=='bult')return B('ULT',S.ult);
+      if(kind=='leap')return B('LEAP',S.leap);
+      if(kind=='hat')return NYXHAT;
+      return S.burst;
+    }
     if(kind=='face')return S.face;
-    if(kind=='idle'||kind=='win')return ab?S.burst:S.idle;
+    if(kind=='idle'||kind=='win')return S.idle;
     if(kind=='burst'||kind=='burstin')return S.burst;
     if(kind=='slash'||kind=='bslash')return S.slash;
     if(kind=='cross')return S.cross;
@@ -3596,8 +3612,9 @@ function pose(kind){
     return S.idle;
   }
   if(ab){
-    if(kind=='face')return NYXFACE;
-    if(kind=='idle'||kind=='burst'||kind=='win')return NYXBURST;
+    if(kind=='face')return NYXBFACE||NYXFACE;
+    if(kind=='win')return NYXBWIN||NYXBURST;
+    if(kind=='idle'||kind=='burst')return NYXBURST;
     if(kind=='burstin')return NYXBURSTIN;
     if(kind=='slash'||kind=='cross'||kind=='bslash')return NYXBSLASH;
     if(kind=='rift'||kind=='brift')return NYXBRIFT;
