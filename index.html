@@ -2516,6 +2516,7 @@ const b=$('hpNoc');if(b)b.onclick=()=>hsModeOpen('noc');try{nocAltUI()}catch(e){
 
 /*ISOLDE CLAIRENNE (Knight of the Sapphire Crown / Royal Greatsword / Stance Knight). Code id is 'iso'. Gauge is Crest. Does not alter any other heroine.*/
 const ISOFACE="img/iso_face.jpg",ISOIDLE="img/iso_idle.jpg",ISOPLATE="img/iso_plate.jpg",ISOLIGHT="img/iso_light.jpg",ISOSLASH="img/iso_slash.jpg",ISOBANNER="img/iso_banner.jpg",ISODRIVE="img/iso_drive.jpg",ISOULT="img/iso_ult.jpg",ISOBURST="img/iso_burst.jpg",ISOBURSTIN="img/iso_burstin.jpg",ISOBSLASH="img/iso_bslash.jpg",ISOBULT="img/iso_bult.jpg",ISOWIN="img/iso_win.jpg";
+const ISOBFACE="img/iso_bface.jpg",ISOBBANNER="img/iso_bbanner.jpg",ISOBWIN="img/iso_bwin.jpg",ISOSBFACEB="img/iso_sbface.jpg",ISOSBBURSTIN="img/iso_sbburstin.jpg",ISOSBSLASH="img/iso_sbslash.jpg",ISOSBBANNER="img/iso_sbbanner.jpg",ISOSBULT="img/iso_sbult.jpg",ISOSBWIN="img/iso_sbwin.jpg";
 const ISOSFACE="img/iso_sface.jpg",ISOSUM="img/iso_sum.jpg",ISOSSLASH="img/iso_sslash.jpg",ISOSBANNER="img/iso_sbanner.jpg",ISOSULT="img/iso_sult.jpg",ISOSBURST="img/iso_sburst.jpg";
 window.ISOIMG={face:ISOFACE,idle:ISOIDLE,plate:ISOPLATE,light:ISOLIGHT,slash:ISOSLASH,banner:ISOBANNER,drive:ISODRIVE,ult:ISOULT,burst:ISOBURST,burstin:ISOBURSTIN,bslash:ISOBSLASH,bult:ISOBULT,win:ISOWIN};
 window.ISOSIMG={face:ISOSFACE,idle:ISOSUM,slash:ISOSSLASH,banner:ISOSBANNER,ult:ISOSULT,burst:ISOSBURST,sum:ISOSUM};
@@ -2553,11 +2554,13 @@ const kit=()=>HS&&HS.iso&&HS.iso.kit?HS.iso.kit:'oath';
 function pose(kind){
   const swim=swimOn(),ab=AB(),k=kit();
   if(swim&&ab){
-    if(kind=='idle'||kind=='burst'||kind=='burstin'||kind=='win'||kind=='plate'||kind=='light')return ISOSBURST;
-    if(kind=='slash'||kind=='drive'||kind=='bslash')return ISOSSLASH;
-    if(kind=='banner')return ISOSBANNER;
-    if(kind=='ult'||kind=='bult')return ISOSULT;
-    if(kind=='face')return ISOSFACE;
+    if(kind=='burstin')return ISOSBBURSTIN||ISOSBURST;
+    if(kind=='win')return ISOSBWIN||ISOSBURST;
+    if(kind=='idle'||kind=='burst'||kind=='plate'||kind=='light')return ISOSBURST;
+    if(kind=='slash'||kind=='drive'||kind=='bslash')return ISOSBSLASH||ISOSSLASH;
+    if(kind=='banner')return ISOSBBANNER||ISOSBANNER;
+    if(kind=='ult'||kind=='bult')return ISOSBULT||ISOSULT;
+    if(kind=='face')return ISOSBFACEB||ISOSFACE;
   }
   if(swim){
     if(kind=='idle'||kind=='win'||kind=='plate'||kind=='light')return ISOSUM;
@@ -2568,12 +2571,13 @@ function pose(kind){
     if(kind=='burst'||kind=='burstin')return ISOSBURST;
   }
   if(ab){
-    if(kind=='idle'||kind=='burst'||kind=='win'||kind=='plate'||kind=='light')return ISOBURST;
+    if(kind=='win')return ISOBWIN||ISOBURST;
+    if(kind=='idle'||kind=='burst'||kind=='plate'||kind=='light')return ISOBURST;
     if(kind=='burstin')return ISOBURSTIN;
     if(kind=='slash'||kind=='drive'||kind=='bslash')return ISOBSLASH;
-    if(kind=='banner')return ISOBANNER;
+    if(kind=='banner')return ISOBBANNER||ISOBANNER;
     if(kind=='ult'||kind=='bult')return ISOBULT;
-    if(kind=='face')return ISOFACE;
+    if(kind=='face')return ISOBFACE||ISOFACE;
   }
   if(kind=='face')return ISOFACE;
   if(kind=='idle')return k=='plate'?ISOPLATE:k=='light'?ISOLIGHT:ISOIDLE;
