@@ -3554,7 +3554,7 @@ try{ebnAltUI()}catch(e){}
 /*NYXARA (The Last Butterfly / Dual-Sword Rift Duelist). Code id is 'nyx'. Gauge is Veinlight. Does not alter any other heroine or the Fractured Timeline Violet Sovereign boss.*/
 const NYXFACE="img/nyx_face.jpg?v=0723bb57",NYXIDLE="img/nyx_idle.jpg?v=7d761b83",NYXSLASH="img/nyx_slash.jpg?v=a8455d8d",NYXRIFT="img/nyx_rift.jpg?v=6e3eee7b",NYXCROSS="img/nyx_cross.jpg?v=14d01ff5",NYXULT="img/nyx_ult.jpg?v=fc69f24b",NYXBURST="img/nyx_burst.jpg?v=6ba9de76",NYXBURSTIN="img/nyx_burstin.jpg?v=b08023b8",NYXBSLASH="img/nyx_bslash.jpg?v=09d5774a",NYXBRIFT="img/nyx_brift.jpg?v=90200f7c",NYXBULT="img/nyx_bult.jpg?v=3d4997a3",NYXWIN="img/nyx_win.jpg?v=75eed29b",NYXHAT="img/nyx_hat.jpg?v=12073eba",NYXLEAP="img/nyx_leap.jpg?v=2b0d5c5c";
 const NYXSUM="img/nyx_sum.jpg?v=1987f57b",NYXSFACE="img/nyx_sface.jpg?v=4e55d7d3",NYXSSLASH="img/nyx_sslash.jpg?v=c8be19e0",NYXSRIFT="img/nyx_srift.jpg?v=c6672a7e",NYXSCROSS="img/nyx_scross.jpg?v=d676b944",NYXSLEAP="img/nyx_sleap.jpg?v=f464ab6f",NYXSULT="img/nyx_sult.jpg?v=cd57be3c",NYXSBURST="img/nyx_sburst.jpg?v=91d995f4";
-const NYXBFACE="img/nyx_bface.jpg?v=cd492641",NYXBWIN="img/nyx_bwin.jpg?v=7013f074",NYXSBFACE="img/nyx_sbface.jpg?v=484ccacf",NYXSBBURSTIN="img/nyx_sbburstin.jpg?v=6b62f3f9",NYXSBSLASH="img/nyx_sbslash.jpg?v=44c9984b",NYXSBCROSS="img/nyx_sbcross.jpg?v=dd77e419",NYXSBRIFT="img/nyx_sbrift.jpg?v=9bd498c9",NYXSBULT="img/nyx_sbult.jpg?v=abd97ddd",NYXSBLEAP="img/nyx_sbleap.jpg?v=a545d701",NYXSBWIN="img/nyx_sbwin.jpg?v=099566d3",NYXASBFACE="img/nyx_asbface.jpg?v=05b55bbd",NYXASBBURSTIN="img/nyx_asbburstin.jpg?v=12f03430",NYXASBSLASH="img/nyx_asbslash.jpg?v=a381d84c",NYXASBCROSS="img/nyx_asbcross.jpg?v=a51cbcab",NYXASBRIFT="img/nyx_asbrift.jpg?v=1f1f57ed",NYXASBULT="img/nyx_asbult.jpg?v=950af343",NYXASBLEAP="img/nyx_asbleap.jpg?v=e39a79fd",NYXASBWIN="img/nyx_asbwin.jpg?v=b5ae0a90";
+const NYXBFACE="img/nyx_bface.jpg?v=cd492641",NYXBWIN="img/nyx_bwin.jpg?v=7013f074",NYXSBFACE="img/nyx_sbface.jpg?v=484ccacf",NYXSBBURSTIN="img/nyx_sbburstin.jpg?v=6b62f3f9",NYXSBSLASH="img/nyx_sbslash.jpg?v=44c9984b",NYXSBCROSS="img/nyx_sbcross.jpg?v=dd77e419",NYXSBRIFT="img/nyx_sbrift.jpg?v=9bd498c9",NYXSBULT="img/nyx_sbult.jpg?v=abd97ddd",NYXSBLEAP="img/nyx_sbleap.jpg?v=a545d701",NYXSBWIN="img/nyx_sbwin.jpg?v=099566d3",NYXASBFACE="img/nyx_asbface.jpg?v=05b55bbd",NYXASBBURSTIN="img/nyx_asbburstin.jpg?v=12f03430",NYXASBSLASH="img/nyx_asbslash.jpg?v=a381d84c",NYXASBCROSS="img/nyx_asbcross.jpg?v=a51cbcab",NYXASBRIFT="img/nyx_asbrift.jpg?v=1f1f57ed",NYXASBULT="img/nyx_asbult.jpg?v=950af343",NYXASBLEAP="img/nyx_asbleap.jpg?v=e39a79fd",NYXASBWIN="img/nyx_asbwin.jpg?v=b5ae0a90",NYXBLEAP="img/nyx_bleap.jpg?v=d2b86a92";
 const NYXASUM="img/nyx_asum.jpg?v=703c9b01",NYXASFACE="img/nyx_asface.jpg?v=cdf8b118",NYXASSLASH="img/nyx_asslash.jpg?v=68ffbb20",NYXASRIFT="img/nyx_asrift.jpg?v=8051ef70",NYXASCROSS="img/nyx_ascross.jpg?v=d1de36b6",NYXASLEAP="img/nyx_asleap.jpg?v=703c12b9",NYXASULT="img/nyx_asult.jpg?v=9fd7c1fa",NYXASBURST="img/nyx_asburst.jpg?v=fd52a9da";
 window.NYXIMG={face:NYXFACE,idle:NYXIDLE,slash:NYXSLASH,rift:NYXRIFT,cross:NYXCROSS,ult:NYXULT,burst:NYXBURST,burstin:NYXBURSTIN,bslash:NYXBSLASH,brift:NYXBRIFT,bult:NYXBULT,win:NYXWIN,hat:NYXHAT,leap:NYXLEAP};
 window.NYXSIMG={face:NYXSFACE,idle:NYXSUM,slash:NYXSSLASH,rift:NYXSRIFT,cross:NYXSCROSS,ult:NYXSULT,burst:NYXSBURST,leap:NYXSLEAP};
@@ -3619,6 +3619,7 @@ function pose(kind){
     if(kind=='slash'||kind=='cross'||kind=='bslash')return NYXBSLASH;
     if(kind=='rift'||kind=='brift')return NYXBRIFT;
     if(kind=='ult'||kind=='bult')return NYXBULT;
+    if(kind=='leap')return NYXBLEAP||NYXLEAP;
   }
   if(kind=='face')return NYXFACE;
   if(kind=='idle')return NYXIDLE;
@@ -4157,7 +4158,7 @@ const b=$('hpKav');if(b)b.onclick=()=>hsModeOpen('kav');
 })();
 /*KAEL-7 "CIRCUIT" VOSS (Pure Cyber Apostate). Code id is 'cir'. Gauge is Coreflux. Rival of Kael Voss. Does not alter any other heroine or the Fractured Timeline ft_nyx boss.*/
 const CIRFACE="img/cir_face.jpg?v=eff99be5",CIRIDLE="img/cir_idle.jpg?v=d7cff95a",CIRSLASH="img/cir_slash.jpg?v=7c9f2fc9",CIRLUNGE="img/cir_lunge.jpg?v=7c9f2fc9",CIRLEAP="img/cir_leap.jpg?v=15ae43d4",CIRULT="img/cir_ult.jpg?v=15ae43d4",CIRBURST="img/cir_burst.jpg?v=028220f9",CIRBURSTIN="img/cir_burstin.jpg?v=028220f9",CIRWIN="img/cir_win.jpg?v=d7cff95a";
-const CIRBFACE="img/cir_bface.jpg?v=0658c174",CIRBSLASH="img/cir_bslash.jpg?v=73e51640",CIRBULT="img/cir_bult.jpg?v=0e22d870",CIRBWIN="img/cir_bwin.jpg?v=1f9ba97e";
+const CIRBFACE="img/cir_bface.jpg?v=0658c174",CIRBSLASH="img/cir_bslash.jpg?v=73e51640",CIRBULT="img/cir_bult.jpg?v=0e22d870",CIRBWIN="img/cir_bwin.jpg?v=1f9ba97e",CIRBLUNGE="img/cir_blunge.jpg?v=dfc9581d";
 window.CIRIMG={face:CIRFACE,idle:CIRIDLE,slash:CIRSLASH,lunge:CIRLUNGE,leap:CIRLEAP,ult:CIRULT,burst:CIRBURST,burstin:CIRBURSTIN,win:CIRWIN};
 GEL.coreflux=GEL.coreflux||['#5ce1ff','#061018','💠 Coreflux'];
 (function(){
@@ -4178,7 +4179,8 @@ function pose(kind){
     if(kind=='win')return CIRBWIN||CIRBURST;
     if(kind=='idle'||kind=='burst')return CIRBURST;
     if(kind=='burstin')return CIRBURSTIN;
-    if(kind=='slash'||kind=='lunge')return CIRBSLASH||CIRSLASH;
+    if(kind=='slash')return CIRBSLASH||CIRSLASH;
+    if(kind=='lunge')return CIRBLUNGE||CIRBSLASH||CIRSLASH;
     if(kind=='ult'||kind=='leap')return CIRBULT||CIRULT;
     return CIRBURST;
   }
@@ -4400,7 +4402,7 @@ const b=$('hpCir');if(b)b.onclick=()=>hsModeOpen('cir');
 /*CELESTINE THE BONDWEAVER (Celestine Heartwing / Celestial Arcane Teacher). Code id is 'cel'. Gauge is Heartbound. Mana's master and mentor. Does not alter the existing Crownsteel heroine, Noire, or the Fractured Timeline ft_nyx boss.*/
 const CELFACE="img/cel_face.jpg?v=8af9fd99",CELIDLE="img/cel_idle.jpg?v=8af9fd99",CELSLASH="img/cel_slash.jpg?v=8af9fd99",CELCAST="img/cel_cast.jpg?v=8af9fd99",CELULT="img/cel_ult.jpg?v=7a95f0c1",CELBURST="img/cel_burst.jpg?v=d33fa7d9",CELBURSTIN="img/cel_burstin.jpg?v=d14a20d2",CELWIN="img/cel_win.jpg?v=f8d8547b",CELLANCE="img/cel_lance.jpg?v=7a95f0c1";
 const CELSFACE="img/cel_sface.jpg?v=683a7f51",CELSIDLE="img/cel_sidle.jpg?v=43d28bc3",CELSCAST="img/cel_scast.jpg?v=94c8f35f",CELSULT="img/cel_sult.jpg?v=fbd3b6cd",CELSWIN="img/cel_swin.jpg?v=8090693e",CELSBURST="img/cel_sburst.jpg?v=329cce65",CELSSLASH="img/cel_sslash.jpg?v=d218cd67",CELSLANCE="img/cel_slance.jpg?v=3fc10e76";
-const CELBFACE="img/cel_bface.jpg?v=f32182e0",CELBCAST="img/cel_bcast.jpg?v=a4e29548",CELBULT="img/cel_bult.jpg?v=ec98636b",CELBWIN="img/cel_bwin.jpg?v=51a3f5f7",CELSBFACE="img/cel_sbface.jpg?v=aa98e482",CELSBBURSTIN="img/cel_sbburstin.jpg?v=a22dd19f",CELSBSLASH="img/cel_sbslash.jpg?v=65a937f1",CELSBLANCE="img/cel_sblance.jpg?v=9a805371",CELSBCAST="img/cel_sbcast.jpg?v=5d8ac206",CELSBULT="img/cel_sbult.jpg?v=6f36c9f5",CELSBWIN="img/cel_sbwin.jpg?v=40567dc7";
+const CELBFACE="img/cel_bface.jpg?v=f32182e0",CELBCAST="img/cel_bcast.jpg?v=a4e29548",CELBULT="img/cel_bult.jpg?v=ec98636b",CELBWIN="img/cel_bwin.jpg?v=51a3f5f7",CELSBFACE="img/cel_sbface.jpg?v=aa98e482",CELSBBURSTIN="img/cel_sbburstin.jpg?v=a22dd19f",CELSBSLASH="img/cel_sbslash.jpg?v=65a937f1",CELSBLANCE="img/cel_sblance.jpg?v=9a805371",CELSBCAST="img/cel_sbcast.jpg?v=5d8ac206",CELSBULT="img/cel_sbult.jpg?v=6f36c9f5",CELSBWIN="img/cel_sbwin.jpg?v=40567dc7",CELBLANCE="img/cel_blance.jpg?v=e676a4cf",CELBSLASH="img/cel_bslash.jpg?v=a8d033e7";
 window.CELIMG={face:CELFACE,idle:CELIDLE,slash:CELSLASH,cast:CELCAST,ult:CELULT,burst:CELBURST,burstin:CELBURSTIN,win:CELWIN,lance:CELLANCE,sface:CELSFACE,sidle:CELSIDLE,scast:CELSCAST,sult:CELSULT,swin:CELSWIN,sburst:CELSBURST,sslash:CELSSLASH,slance:CELSLANCE};
 GEL.heartbound=GEL.heartbound||['#ffb0d8','#2a1020','💗 Heartbound'];
 (function(){
@@ -4440,8 +4442,8 @@ function pose(kind){
     if(kind=='idle'||kind=='burst')return bur&&!sw?CELBURST:(sw?CELSBURST:CELBURST);
     if(kind=='win')return sw?(CELSBWIN||CELSBURST):(CELBWIN||CELBURST);
     if(kind=='burstin')return sw?(CELSBBURSTIN||CELSBURST):CELBURSTIN;
-    if(kind=='slash')return sw?(CELSBSLASH||CELSSLASH):CELSLASH;
-    if(kind=='lance')return sw?(CELSBLANCE||CELSLANCE):CELLANCE;
+    if(kind=='slash')return sw?(CELSBSLASH||CELSSLASH):(CELBSLASH||CELSLASH);
+    if(kind=='lance')return sw?(CELSBLANCE||CELSLANCE):(CELBLANCE||CELLANCE);
     if(kind=='cast'||kind=='seal'||kind=='guard')return sw?(CELSBCAST||CELSCAST):(CELBCAST||CELCAST);
     if(kind=='ult')return sw?(CELSBULT||CELSULT):(CELBULT||CELULT);
     return CELBURST;
