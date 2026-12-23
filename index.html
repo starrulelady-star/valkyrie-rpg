@@ -3907,6 +3907,7 @@ nyxAltUI();
 
 /*KAEL VOSS (The Frozen Circuit / Ice-Crystal Hybrid Cyber-Frost Knight). Code id is 'kav'. Gauge is Rimevolt. Does not alter any other heroine or the Fractured Timeline ft_nyx boss.*/
 const KAVFACE="img/kav_face.jpg?v=334840d5",KAVIDLE="img/kav_idle.jpg?v=0f22077f",KAVSLASH="img/kav_slash.jpg?v=5751cd03",KAVLUNGE="img/kav_lunge.jpg?v=1b50bc3d",KAVLEAP="img/kav_leap.jpg?v=b7a3d3a2",KAVULT="img/kav_ult.jpg?v=0afdbbdd",KAVBURST="img/kav_burst.jpg?v=f54ec219",KAVBURSTIN="img/kav_burstin.jpg?v=8adb9711",KAVOVER="img/kav_over.jpg?v=639c98c3",KAVWIN="img/kav_win.jpg?v=f54ec219";
+const KAVBFACE="img/kav_bface.jpg?v=1228406d",KAVBSLASH="img/kav_bslash.jpg?v=2c73aa0f",KAVBLUNGE="img/kav_blunge.jpg?v=fe3069ec",KAVBULT="img/kav_bult.jpg?v=63b424af",KAVBWIN="img/kav_bwin.jpg?v=522ccc48";
 window.KAVIMG={face:KAVFACE,idle:KAVIDLE,slash:KAVSLASH,lunge:KAVLUNGE,leap:KAVLEAP,ult:KAVULT,burst:KAVBURST,burstin:KAVBURSTIN,over:KAVOVER,win:KAVWIN};
 GEL.rimevolt=GEL.rimevolt||['#7fe0ff','#082038','❄ Rimevolt'];
 (function(){
@@ -3924,12 +3925,13 @@ function AZ(){return !!(HS&&HS.kav&&HS.kav.az)}
 function OC(){return !!(HS&&HS.kav&&HS.kav.oc)}
 function pose(kind){
   if(AZ()){
-    if(kind=='face')return KAVFACE;
-    if(kind=='idle'||kind=='burst'||kind=='win')return KAVBURST;
+    if(kind=='face')return KAVBFACE||KAVFACE;
+    if(kind=='win')return KAVBWIN||KAVBURST;
+    if(kind=='idle'||kind=='burst')return KAVBURST;
     if(kind=='burstin')return KAVBURSTIN;
-    if(kind=='slash')return KAVSLASH;
-    if(kind=='lunge')return KAVLUNGE;
-    if(kind=='ult'||kind=='leap')return KAVULT;
+    if(kind=='slash')return KAVBSLASH||KAVSLASH;
+    if(kind=='lunge')return KAVBLUNGE||KAVLUNGE;
+    if(kind=='ult'||kind=='leap')return KAVBULT||KAVULT;
     if(kind=='over')return KAVOVER;
     return KAVBURST;
   }
