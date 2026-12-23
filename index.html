@@ -2260,7 +2260,7 @@ const b=$('hpMna');if(b)b.onclick=()=>hsModeOpen('mna');try{mnaAltUI()}catch(e){
 /*NOCTIRA (Crimson Lance / High-ATK Physical Spear DPS / Hybrid Breaker). Code id is 'noc'. Gauge is Crimson. Does not alter any other heroine.*/
 const NOCFACE="img/noc_face.jpg",NOCIDLE="img/noc_idle.jpg",NOCTHRUST="img/noc_thrust.jpg",NOCSWEEP="img/noc_sweep.jpg",NOCCHARGE="img/noc_charge.jpg",NOCULT="img/noc_ult.jpg",NOCBURST="img/noc_burst.jpg",NOCBURSTIN="img/noc_burstin.jpg",NOCBTHRUST="img/noc_bthrust.jpg",NOCBSWEEP="img/noc_bsweep.jpg",NOCBULT="img/noc_bult.jpg",NOCWIN="img/noc_win.jpg";
 const NOCSFACE="img/noc_sface.jpg",NOCSUM="img/noc_sum.jpg",NOCSTHRUST="img/noc_sthrust.jpg",NOCSSWEEP="img/noc_ssweep.jpg",NOCSULT="img/noc_sult.jpg",NOCSBURST="img/noc_sburst.jpg";
-const NOCBFACE="img/noc_bface.jpg",NOCBWIN="img/noc_bwin.jpg",NOCSBFACE="img/noc_sbface.jpg",NOCSBBURSTIN="img/noc_sbburstin.jpg",NOCSBTHRUST="img/noc_sbthrust.jpg",NOCSBSWEEP="img/noc_sbsweep.jpg",NOCSBULT="img/noc_sbult.jpg";
+const NOCBFACE="img/noc_bface.jpg",NOCBWIN="img/noc_bwin.jpg",NOCSBFACE="img/noc_sbface.jpg",NOCSBBURSTIN="img/noc_sbburstin.jpg",NOCSBTHRUST="img/noc_sbthrust.jpg",NOCSBSWEEP="img/noc_sbsweep.jpg",NOCSBULT="img/noc_sbult.jpg",NOCSBWIN="img/noc_sbwin.jpg";
 window.NOCIMG={face:NOCFACE,idle:NOCIDLE,thrust:NOCTHRUST,sweep:NOCSWEEP,charge:NOCCHARGE,ult:NOCULT,burst:NOCBURST,burstin:NOCBURSTIN,bthrust:NOCBTHRUST,bsweep:NOCBSWEEP,bult:NOCBULT,win:NOCWIN};
 window.NOCSIMG={face:NOCSFACE,idle:NOCSUM,thrust:NOCSTHRUST,sweep:NOCSSWEEP,ult:NOCSULT,burst:NOCSBURST,sum:NOCSUM};
 GEL.crimson=GEL.crimson||['#e23b4a','#3a1018','🩸 Crimson'];
@@ -2294,7 +2294,7 @@ function pose(kind){
   if(swim&&ab){
     if(kind=='face')return NOCSBFACE||NOCSFACE;
     if(kind=='burstin')return NOCSBBURSTIN||NOCSBURST;
-    if(kind=='win')return NOCSBURST;
+    if(kind=='win')return NOCSBWIN||NOCSBURST;
     if(kind=='idle'||kind=='burst')return NOCSBURST;
     if(kind=='thrust'||kind=='charge'||kind=='bthrust')return NOCSBTHRUST||NOCSTHRUST;
     if(kind=='sweep'||kind=='bsweep')return NOCSBSWEEP||NOCSSWEEP;
