@@ -4157,6 +4157,7 @@ const b=$('hpKav');if(b)b.onclick=()=>hsModeOpen('kav');
 })();
 /*KAEL-7 "CIRCUIT" VOSS (Pure Cyber Apostate). Code id is 'cir'. Gauge is Coreflux. Rival of Kael Voss. Does not alter any other heroine or the Fractured Timeline ft_nyx boss.*/
 const CIRFACE="img/cir_face.jpg?v=eff99be5",CIRIDLE="img/cir_idle.jpg?v=d7cff95a",CIRSLASH="img/cir_slash.jpg?v=7c9f2fc9",CIRLUNGE="img/cir_lunge.jpg?v=7c9f2fc9",CIRLEAP="img/cir_leap.jpg?v=15ae43d4",CIRULT="img/cir_ult.jpg?v=15ae43d4",CIRBURST="img/cir_burst.jpg?v=028220f9",CIRBURSTIN="img/cir_burstin.jpg?v=028220f9",CIRWIN="img/cir_win.jpg?v=d7cff95a";
+const CIRBFACE="img/cir_bface.jpg?v=0658c174",CIRBSLASH="img/cir_bslash.jpg?v=73e51640",CIRBULT="img/cir_bult.jpg?v=0e22d870",CIRBWIN="img/cir_bwin.jpg?v=1f9ba97e";
 window.CIRIMG={face:CIRFACE,idle:CIRIDLE,slash:CIRSLASH,lunge:CIRLUNGE,leap:CIRLEAP,ult:CIRULT,burst:CIRBURST,burstin:CIRBURSTIN,win:CIRWIN};
 GEL.coreflux=GEL.coreflux||['#5ce1ff','#061018','💠 Coreflux'];
 (function(){
@@ -4173,11 +4174,12 @@ const K=window.CIRK=Object.assign({
 function AB(){return !!(HS&&HS.cir&&HS.cir.ab)}
 function pose(kind){
   if(AB()){
-    if(kind=='face')return CIRFACE;
-    if(kind=='idle'||kind=='burst'||kind=='win')return CIRBURST;
+    if(kind=='face')return CIRBFACE||CIRFACE;
+    if(kind=='win')return CIRBWIN||CIRBURST;
+    if(kind=='idle'||kind=='burst')return CIRBURST;
     if(kind=='burstin')return CIRBURSTIN;
-    if(kind=='slash'||kind=='lunge')return CIRSLASH;
-    if(kind=='ult'||kind=='leap')return CIRULT;
+    if(kind=='slash'||kind=='lunge')return CIRBSLASH||CIRSLASH;
+    if(kind=='ult'||kind=='leap')return CIRBULT||CIRULT;
     return CIRBURST;
   }
   if(kind=='face')return CIRFACE;
