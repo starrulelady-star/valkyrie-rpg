@@ -2140,7 +2140,7 @@ let MALT=(()=>{try{return localStorage.getItem('vrpg_mna_alt')=='1'}catch(e){ret
 window.setMnaAlt=function(v){MALT=!!v;window.MALT=MALT;try{localStorage.setItem('vrpg_mna_alt',MALT?'1':'0')}catch(e){}if(HS&&HS.id=='mna'&&HS.mn)HS.mn.swim=MALT;mnaAltUI();if(HS)hsUpd();if($('stScr')&&$('stScr').classList.contains('on'))renderStatus()};
 function mnaAltUI(){const b=$('hpMnaAlt');if(b)b.textContent=`🎨 Mana outfit: ${MALT?'Swimsuit':'Armor'} ⇄`;const im=document.querySelector('#hpMna img');if(im)im.src=MALT?MNASIDLE:MNAIDLE;if(typeof HPPEND!=='undefined'&&HPPEND=='mna'){const m=$('hsModeImg');if(m)m.src=MALT?MNASFACE:MNAFACE}}
 window.mnaAltUI=mnaAltUI;
-const swimOn=()=>HS&&HS.id=='mna'&&HS.mn?!!HS.mn.swim:!!MALT;
+const swimOn=()=>HS&&HS.id=='mna'&&HS.mn?!!HS.mn.swim:!!MALT||!!(HS&&HS.sum&&HS.id=='mna');
 const IMG=window.MNAIMG;const mi=k=>{if(swimOn()){const s=window.MNASIMG&&window.MNASIMG[k];if(s)return s}return IMG[k]||''};
 const AB=()=>!!(HS&&HS.mn&&HS.mn.ab);
 const CMDS=()=>[['mst','Emerald Bolt / Staff Strike',`hybrid: staff ×${AB()?K.abSt:K.st} (physical) + ${AB()?K.abBoltN:K.boltN} Emerald Bolt${(AB()?K.abBoltN:K.boltN)>1?'s':''} ×${AB()?K.abBolt:K.bolt} (pierce, ignore DEF) · +1 💎 Resonance · +${K.basicG} Arcane${AB()?' · 💎 empowered staff shots':''}`],
@@ -2175,7 +2175,7 @@ const strikeP=(f,m,o)=>{
   const r=hsHit(m,Object.assign({col:'#c9a24a'},o||{}));
   if(f&&f!==cur) E=cur; return r;
 };
-const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='mna'){HS.g=0;HS.mn={res:0,ab:0,abU:0,abT:0,circ:0,won:0,swim:!!MALT,swU:0,cd:{ln:0,fe:0,ci:0},st:{res:0,ab:-1,ult:0,stun:0,heal:0,dot:0}};HS.mnaA=0;(HS.foes||[E]).forEach(f=>{f.mdot=0;f.mslow=0});hsUpd()}return r};
+const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='mna'){HS.g=0;HS.mn={res:0,ab:0,abU:0,abT:0,circ:0,won:0,swim:!!HS.sum||!!MALT,swU:0,cd:{ln:0,fe:0,ci:0},st:{res:0,ab:-1,ult:0,stun:0,heal:0,dot:0}};HS.mnaA=0;(HS.foes||[E]).forEach(f=>{f.mdot=0;f.mslow=0});hsUpd()}return r};
 window.mnaOk=k=>{const T=HS&&HS.mn;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
  if(k=='mln')return T.cd.ln<=0;if(k=='mfe')return T.cd.fe<=0;if(k=='mci')return T.cd.ci<=0;
  if(k=='msw')return !T.swU;if(k=='mab')return !T.abU&&!T.ab&&HS.g>=K.abCost;if(k=='ult')return HS.g>=K.ultCost;return true};
