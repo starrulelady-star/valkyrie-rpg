@@ -2791,6 +2791,7 @@ const b=$('hpIso');if(b)b.onclick=()=>hsModeOpen('iso');try{isoAltUI()}catch(e){
 
 /*STELLARA (Starforged Blade / Star-Seal Sword DPS). Code id is 'stl'. Gauge is Starlight. Does not alter any other heroine.*/
 const STLFACE="img/stl_face.jpg",STLIDLE="img/stl_idle.jpg",STLDAWN="img/stl_dawn.jpg",STLSLASH="img/stl_slash.jpg",STLFLARE="img/stl_flare.jpg",STLREND="img/stl_rend.jpg",STLULT="img/stl_ult.jpg",STLBURST="img/stl_burst.jpg",STLBURSTIN="img/stl_burstin.jpg",STLBSLASH="img/stl_bslash.jpg",STLBULT="img/stl_bult.jpg",STLWIN="img/stl_win.jpg";
+const STLBFACE="img/stl_bface.jpg",STLBWIN="img/stl_bwin.jpg",STLSBFACE="img/stl_sbface.jpg",STLSBBURSTIN="img/stl_sbburstin.jpg",STLSBSLASH="img/stl_sbslash.jpg",STLSBFLARE="img/stl_sbflare.jpg",STLSBULT="img/stl_sbult.jpg",STLSBWIN="img/stl_sbwin.jpg";
 const STLSFACE="img/stl_sface.jpg",STLSUM="img/stl_sum.jpg",STLSSLASH="img/stl_sslash.jpg",STLSFLARE="img/stl_sflare.jpg",STLSULT="img/stl_sult.jpg",STLSBURST="img/stl_sburst.jpg";
 window.STLIMG={face:STLFACE,idle:STLIDLE,dawn:STLDAWN,slash:STLSLASH,flare:STLFLARE,rend:STLREND,ult:STLULT,burst:STLBURST,burstin:STLBURSTIN,bslash:STLBSLASH,bult:STLBULT,win:STLWIN};
 window.STLSIMG={face:STLSFACE,idle:STLSUM,slash:STLSSLASH,flare:STLSFLARE,ult:STLSULT,burst:STLSBURST,sum:STLSUM};
@@ -2826,10 +2827,13 @@ const DAWN=()=>!!(HS&&HS.st&&HS.st.dawn);
 function pose(kind){
   const swim=swimOn(),ab=AB(),dawn=DAWN();
   if(swim&&ab){
-    if(kind=='idle'||kind=='burst'||kind=='burstin'||kind=='win'||kind=='dawn')return STLSBURST;
-    if(kind=='slash'||kind=='bslash')return STLSSLASH;
-    if(kind=='flare'||kind=='rend')return STLSFLARE;
-    if(kind=='ult'||kind=='bult')return STLSULT;
+    if(kind=='burstin')return STLSBBURSTIN||STLSBURST;
+    if(kind=='win')return STLSBWIN||STLSBURST;
+    if(kind=='idle'||kind=='burst'||kind=='dawn')return STLSBURST;
+    if(kind=='slash'||kind=='bslash')return STLSBSLASH||STLSSLASH;
+    if(kind=='flare'||kind=='rend')return STLSBFLARE||STLSFLARE;
+    if(kind=='ult'||kind=='bult')return STLSBULT||STLSULT;
+    if(kind=='face')return STLSBFACE||STLSFACE;
   }
   if(swim){
     if(kind=='idle'||kind=='win'||kind=='dawn')return STLSUM;
@@ -2840,11 +2844,12 @@ function pose(kind){
     if(kind=='burst'||kind=='burstin')return STLSBURST;
   }
   if(ab){
-    if(kind=='idle'||kind=='burst'||kind=='win'||kind=='dawn')return STLBURST;
+    if(kind=='win')return STLBWIN||STLBURST;
+    if(kind=='idle'||kind=='burst'||kind=='dawn')return STLBURST;
     if(kind=='burstin')return STLBURSTIN;
     if(kind=='slash'||kind=='bslash'||kind=='flare'||kind=='rend')return STLBSLASH;
     if(kind=='ult'||kind=='bult')return STLBULT;
-    if(kind=='face')return STLFACE;
+    if(kind=='face')return STLBFACE||STLFACE;
   }
   if(kind=='face')return STLFACE;
   if(kind=='idle')return dawn?STLDAWN:STLIDLE;
@@ -3033,7 +3038,7 @@ const _u=hsUpd;hsUpd=function(){const r=_u.apply(this,arguments);if(HS&&HS.id=='
  }return r};
 
 const _hb=hsBattle;hsBattle=function(){const r=_hb.apply(this,arguments);if(HS&&HS.id=='stl'){HS.g=0;HS.st={ab:0,abU:0,abT:0,dawn:!!SDAWN,won:0,swim:!!HS.sum||!!SALT,swU:0,kitU:0,bar:0,cd:{fc:0,ar:0},st:{}};HS.stlA=0;(HS.foes||[E]).forEach(f=>{f.sseal=0;f.slock=0;f.sshred=0});HEROS.stl.crit=K.crit+(SDAWN?K.dawnCrit:0);rebuildCmds();hsUpd()}return r};
-const _w=hsWin;hsWin=function(){if(HS&&HS.id=='stl'&&HS.st)HS.st.won=1;return _w.apply(this,arguments)};
+const _w=hsWin;hsWin=function(){const _s=HS&&HS.id=='stl'?HS.st:null;if(_s)_s.won=1;const _r=_w.apply(this,arguments);if(_s&&HS&&HS.id=='stl')HS.st=_s;return _r};
 
 PASS.stl={play:"Build ⭐ Star Seals with Goldslash, keep them for Starflare Cut, and spend them on Astra Rend. Switch mid-fight between Onyx Kit (heavier guard, barriers, Rend heals) and Dawnlight Kit (faster seals, more crit and skill damage). Bank 100 Starlight for Starfall or spend it on a free Starforged Eclipse (once per fight, leftover kept, plants 5 seals).",
  p:[{i:"⭐",n:"Constellation Armor",k:"on",t:`Onyx Kit takes ×${K.onyxTaken} damage and gains a small barrier when a seal is planted (3% max HP, cap ${Math.round(K.barCap*100)}%). Dawnlight Kit takes ×${K.dawnTaken}, gains +${K.dawnSpd} SPD and +${Math.round(K.dawnCrit*100)}% crit, plants 2 seals on Goldslash, and skills deal ×${K.dawnSkill}. Mid-fight kit switch is free, once per turn.`},
