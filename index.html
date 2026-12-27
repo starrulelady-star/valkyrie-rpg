@@ -3885,7 +3885,11 @@ const _coreF=hsEnemyCore;hsEnemyCore=async function(){if(!(E&&(E.k=='vnyx'||E.rv
  lists.forEach(L=>L.forEach(m=>{if(m.n=='Afterimage')m.w=0}));
  if(E.nyxVeil==='used')E.nyxVeil=0;
  // Free pre-cast: before a charged release, or when she is at half HP, and only if no veil is up.
- if(!E.nyxVeil&&!E.stun&&!E.brkd&&(E.charging||(E.mhp&&E.hp<=E.mhp*.5))){
+ // VS Heroine only: the free half-HP Afterimage arms once per fight (fresh foe object each battle/rematch). Pre-charge Afterimage is unchanged.
+ const vsOnce=!!(HS&&HS.vs&&!HS.ft&&HS.foe=='nyx');
+ const halfOk=E.mhp&&E.hp<=E.mhp*.5&&!(vsOnce&&E.nyxHalfAf);
+ if(!E.nyxVeil&&!E.stun&&!E.brkd&&(E.charging||halfOk)){
+  if(vsOnce&&!E.charging&&halfOk)E.nyxHalfAf=1;
   E.nyxVeil=1;
   hsLog('🦋 Afterimage — Nyxara steps through a rift and leaves only a shimmer.','e');
  }
