@@ -4123,6 +4123,7 @@ async function kavAct(k){if(!HS||HS.busy||E.hp<=0||HS.hp<=0||!kavOk(k))return;HS
   hsLog(`❄ <b>ABSOLUTE ZERO</b> — ${T.azT} actions. Lockdown cut for ${d||0}. The foe is FROZEN. Leftover Rimevolt ${HS.g}.`,'h');
   try{speak('Kael Voss',pose('face'),'Be still. The frost has already decided.')}catch(e){}
   await wait(450);try{await splashWait()}catch(e){}
+  hsFoeCheck();if((HS.foes||[E]).every(f=>f&&f.hp<=0))return hsWin();
   hsUpd();HS.busy=0;hsUpd();return;
  }
  if(k=='kvs'){
@@ -5344,7 +5345,7 @@ window.LUMIMG=I;
 GEL.verdant=GEL.verdant||['#7dffb0','#0a3a22','🌠 Verdant Star'];
 const K=window.LUMK={hp0:390,hpL:44,atk0:31,atkL:4.5,def0:9,defL:1.7,spd0:17,crit:.14,
  thr:1.75,thrG:18,lng:2.10,lngG:24,lngCD:3,lngSpd:4,lngDodge:.25,sf:.85,sfHits:3,sfG:28,sfCD:4,mark:.15,markT:2,stepG:15,stepCD:4,
- ult:1.20,ultHits:3,fin:2.80,finMark:.60,ultCost:100,dodgeG:12,tempoCrit:.05,tempoMax:3,
+ ult:1.20,ultHits:3,fin:2.80,finMark:.60,ultCost:100,dodgeG:12,tempoCrit:.05,tempoMax:3,stepHeal:.12,dodgeHeal:.06,
  abCost:100,abDmg:1.55,abTaken:.60,abSpd:6,abCrit:.12,rgCost:40,rgT:3,rgDmg:1.35,rgSpd:4,rgCrit:.08,rgTaken:1.15};
 const NAMES=['Armor','Swimsuit 1','Swimsuit 2'],PRE=['','s','s2'];
 let LALT=0;try{LALT=(parseInt(localStorage.getItem('vrpg_lum_alt'),10)||0)%3}catch(e){}
@@ -5367,7 +5368,7 @@ const CMDS=()=>{const T=mine()?HS.lum:null,c=T?T.cd:{},left=k=>c[k]>0?' · ready
  ['lth','Starlance Thrust',`×${K.thr} thrust · +${K.thrG} Verdant Star · no CD`],
  ['llg','Comet Lunge',`×${K.lng} dash · +${K.lngSpd} SPD and ${Math.round(K.lngDodge*100)}% dodge for 1 action · +${K.lngG} · CD ${cd(K.lngCD)}${left('lunge')}`],
  ['lsf','Verdant Starfall',`${K.sfHits} × ×${K.sf} star magic · Star Mark (${K.markT} actions, +15% damage taken) · +${K.sfG} · CD ${cd(K.sfCD)}${left('fall')}`],
- ['lst','Starstep',`FREE · next hit is auto-dodged · +${K.stepG} · CD ${cd(K.stepCD)}${left('step')}`],
+ ['lst','Starstep',`FREE · next hit is auto-dodged · heals ${Math.round(K.stepHeal*100)}% HP · +${K.stepG} · CD ${cd(K.stepCD)}${left('step')}`],
  ['ult','Astral Spiral',`${K.ultHits} × ×${K.ult} + ×${K.fin} piercing finale (+×${K.finMark} vs Star Mark) · ${K.ultCost} Verdant Star`],
  ['cab','Starlance Ascension',`FREE Burst once per fight · ${K.abCost} Verdant Star · 3 actions (+1 per extra 100) · damage ×${K.abDmg}, taken ×${K.abTaken}, +${K.abSpd} SPD, +${Math.round(K.abCrit*100)}% crit, CDs −1`],
  ['lrg','Star Rage',`FREE stance · ${K.rgCost} Verdant Star · ${K.rgT} actions · damage ×${K.rgDmg}, +${K.rgSpd} SPD, +${Math.round(K.rgCrit*100)}% crit, taken ×${K.rgTaken} · not during Ascension`],
@@ -5388,7 +5389,8 @@ window.lumDodge=function(m){const T=HS.lum;if(!T||m.sure)return false;let how=''
  if(T.step){T.step=0;how='Starstep'}else if(T.lungeT&&Math.random()<K.lngDodge)how='Comet Lunge';
  if(!how)return false;
  gain(K.dodgeG);T.tempo=Math.min(K.tempoMax,T.tempo+1);T.dodges++;syncCrit();
- hsPop('hsHero','DODGE','#9fffc4');hsLog(`🌠 ${how}! Lumina is gone before ${m.n} lands — Comet Tempo +${K.dodgeG} Verdant Star, +${T.tempo*5}% crit.`,'h');hsUpd();return true};
+ hsPop('hsHero','DODGE','#9fffc4');const dh=lumHeal(K.dodgeHeal);hsLog(`🌠 ${how}! Lumina is gone before ${m.n} lands — Comet Tempo +${K.dodgeG} Verdant Star, +${T.tempo*5}% crit${dh?`, heals ${dh}`:''}.`,'h');hsUpd();return true};
+const lumHeal=f=>{if(!HS||HS.id!='lum'||HS.hp<=0)return 0;const m=hsStats().mhp,h=Math.min(m-HS.hp,Math.round(m*f));if(h>0){HS.hp+=h;setTimeout(()=>hsPop('hsHero','+'+h,'#7f7'),350)}return h};
 function ok(k){const T=mine()&&HS.lum;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
  if(k=='llg')return T.cd.lunge<=0;
  if(k=='lsf')return T.cd.fall<=0;
@@ -5418,7 +5420,7 @@ async function lumAct(k){if(!ok(k))return;HS.busy=1;const T=HS.lum;let free=0,ma
   hsLog(`🎨 Lumina changes into ${NAMES[T.out]}.`,'s');
  } else if(k=='lst'){
   T.step=1;T.cd.step=cd(K.stepCD);gain(K.stepG);free=1;
-  splash('idle','Starstep');hsLog('🌠 Starstep — the next hit will miss. Free action.','h');
+  splash('idle','Starstep');const sh=lumHeal(K.stepHeal);hsLog(`🌠 Starstep — the next hit will miss. Free action.${sh?` Heals ${sh} HP.`:''}`,'h');
  } else if(k=='lth'){
   splash('thrust','Starlance Thrust');const d=nHit(K.thr,{name:'Starlance Thrust'});gain(K.thrG);
   hsLog(`Lumina drives the Starlance home: <b>${d}</b>.`,'h');
@@ -5469,7 +5471,7 @@ const _nx=hsNext;hsNext=function(){if(mine()&&HS.lum){HS.lum.ab=0;HS.lum.rg=0;HS
 const _w=hsWin;hsWin=function(){if(mine()&&HS.lum){HS.lum.won=1;say('Gone before you could answer.')}return _w.apply(this,arguments)};
 
 PASS.lum={play:"Starlance Thrust builds Verdant Star with no cooldown. Comet Lunge hits hard and may dodge the reply. Verdant Starfall plants Star Mark, and Astral Spiral hits a marked foe hardest. Starstep, Star Rage, Change Outfit and Starlance Ascension are free actions. Ascension and Star Rage never stack.",
- p:[{i:"🌠",n:"Comet Tempo",k:"always",t:"Each dodge grants +12 Verdant Star and +5% crit (stacks to 3)."}]};
+ p:[{i:"🌠",n:"Comet Tempo",k:"always",t:"Each dodge grants +12 Verdant Star, +5% crit (stacks to 3) and heals 6% HP. Starstep heals 12% HP."}]};
 
 const S=(name,who,text)=>['Lumina the Starlance',()=>pose('face'),text];
 window.LUM_TALK=[
