@@ -86,7 +86,7 @@ button:hover:not(:disabled){background:linear-gradient(#3b56a0,#1d2a55);transfor
 .pchip.used::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;background:#ff2b2b;transform:rotate(-6deg);box-shadow:0 0 3px #f00}
 #hsPasTip{font-size:11px;color:#cde;text-align:center;min-height:0;margin-top:3px}
 #hsPasTip:empty{display:none}
-</style></head><body>
+</style><script>window.R57_ALT_HAVE=["sig_bface_alt_a.jpg", "sig_bface_alt_b.jpg", "sig_bwin_alt_a.jpg", "sig_bwin_alt_b.jpg", "sum_sigrun_aegis_block_alt_a.jpg", "sum_sigrun_aegis_block_alt_b.jpg", "sum_sigrun_aegis_repel_alt_a.jpg", "sum_sigrun_aegis_repel_alt_b.jpg", "sum_sigrun_ice_aegis_block_alt_a.jpg", "sum_sigrun_ice_aegis_block_alt_b.jpg", "sum_sigrun_ice_aegis_repel_alt_a.jpg", "sum_sigrun_ice_aegis_repel_alt_b.jpg", "sum_sigrun_ice_alt_a.jpg", "sum_sigrun_ice_alt_b.jpg", "sum_sigrun_ice_judgment_alt_a.jpg", "sum_sigrun_ice_judgment_alt_b.jpg", "sum_sigrun_ice_lance_alt_a.jpg", "sum_sigrun_ice_lance_alt_b.jpg", "sum_sigrun_ice_slash_alt_a.jpg", "sum_sigrun_ice_slash_alt_b.jpg", "sum_sigrun_ice_splash_alt_a.jpg", "sum_sigrun_ice_splash_alt_b.jpg", "sum_sigrun_judgment_alt_a.jpg", "sum_sigrun_judgment_alt_b.jpg", "sum_sigrun_lance_alt_a.jpg", "sum_sigrun_lance_alt_b.jpg", "sum_sigrun_slash_alt_a.jpg", "sum_sigrun_slash_alt_b.jpg"];</script></head><body>
 <div id="fx"></div><div id="say"><img id="sayI" src="img/face.jpg" alt="Sigrún"><div><b id="sayN">Sigrún</b><span id="sayT"></span></div></div><div id="tfx"><span id="tfxT"></span></div>
 <noscript><div id="jswarn" style="display:block">⚠ JavaScript is disabled or blocked here (e.g. a chat/file preview). Please open this file in a real browser (Safari/Chrome: “Open in browser” or download and open) to play.</div></noscript><div id="jswarn" class="jsw">⚠ If the buttons do nothing, this preview is blocking scripts — open the file in Safari/Chrome instead.</div>
 <div class="screen on" id="title"><button id="tStat" style="position:absolute;top:8px;right:8px;z-index:5;padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:rgba(27,36,64,.92);color:#ffe08a;font-size:14px">📊 Status</button><h1>Valkyrie of the Frozen Dawn</h1><img class="art" src="img/title.jpg" alt="Valkyrie"><p style="max-width:520px">Sigrún, crimson-haired Valkyrie of the north, must cut through four foes to stop the Ember Dragon from melting the world.</p><div id="leadSel" style="display:none"><button id="lsS" class="kon"></button><button id="lsE"></button></div><button class="big" id="startBtn">⚔ Normal Mode</button><small style="display:block;max-width:360px;margin:-4px auto 8px;color:#bcd;font-size:12px">All transformations.</small><button class="big" id="hardBtn" style="border-color:#f55;background:linear-gradient(#5a1a24,#24080e)">💀 Hard Mode</button><small style="display:block;max-width:360px;margin:-4px auto 8px;color:#f99;font-size:12px">Hard: enemies +30% HP, +20% ATK (you start with 5 potions, 3 ethers). Forms: Guardian → Winged Guardian, Ascend (sword or bow stance), Dark Mode, and a locked VSM.</small><button class="big" id="hsBtn" style="border-color:#ffd27a;background:linear-gradient(#4a3010,#1a0f04)">⚔ Heroines</button><button class="big" id="evBtn" style="border-color:#f9c;background:linear-gradient(#4a2040,#1a0818)">🌹 Event Battles</button><button class="big" id="galBtn" style="border-color:#9ef;background:linear-gradient(#1a3050,#0a1424)">🖼 Gallery</button><small>Keys: 1 Attack · 2 Guard · 3 Magic · 4 Bow · 5 Items · 6 Transform (R/B/A/V · bows H/S/C · defense G/D) · Enter = continue</small></div>
@@ -1039,7 +1039,7 @@ function openEvents(){$('evList').innerHTML=EVENTS.map((e,i)=>`<div class="ev" d
 function startEvent(i){mkEthan();EVENT=true;HARD=false;PICK=[];P=[];KAT=KSEL?KOUT:null;H={lvl:6,mhp:245,hp:245,mmp:80,mp:80,atk:36,mag:52,guard:0,charge:0,mode:null,mt:0,kc:0};ENEMIES=[EVENTS[i]];stage=0;potions=4;ethers=3;turns=0;startBattle()}
 function toAllySel(h){EVENT=false;KAT=null;HARD=h;PICK=[];renderAllySel();spellUI();show('allysel');scrollTo(0,0)}
 const $=id=>document.getElementById(id);
-let sayTO;function speak(name,img,s){$('sayN').textContent=name;$('sayI').src=img;$('sayT').textContent='“'+s+'”';$('say').classList.add('on');clearTimeout(sayTO);sayTO=setTimeout(()=>$('say').classList.remove('on'),2600)}
+let sayTO;function speak(name,img,s){$('sayN').textContent=name;$('sayI').src=(window.r57AltSrc?r57AltSrc(img):img);$('sayT').textContent='“'+s+'”';$('say').classList.add('on');clearTimeout(sayTO);sayTO=setTimeout(()=>$('say').classList.remove('on'),2600)}
 async function convo(lines){for(const [who,s] of lines){who=='dark'?speak('Dark Valkyrie',DFACE,s):who=='ethan'?speak('Ethan',ETHF,s):speak('Sigrún',FACE,s);await wait(2400)}}
 function say(k){const L=LINES[k];if(!L)return;$('sayN').textContent='Sigrún';$('sayI').src=FACE;const s=Array.isArray(L)?L[rnd(0,L.length-1)]:L;$('sayT').textContent='“'+s+'”';$('say').classList.add('on');clearTimeout(sayTO);sayTO=setTimeout(()=>$('say').classList.remove('on'),2600)}
 const LINES={introBoss:'Ember Dragon! By the light of the north, this ends now!',intro0:'A frost wolf? Your winter is nothing next to mine.',intro1:'So you\'re the warlord. Let\'s see that axe of yours.',intro2:'A knight sworn to shadow... I\'ll cut through the dark.',intro3:'Ember Dragon! By the light of the north, this ends now!',
@@ -1694,7 +1694,7 @@ function nIF(mv){if(!mv||!HS||!(HS.vm||HS.ae))return null;const T=HS.vm?(NALT?{a
 function hsBurstVar(im){if(!hsBurstImg())return null;const id=HS.id;if(id=='sig'&&HS.ice){const Q={[SIGAB]:XSGAB,[SIGAR]:XSGAR,[SUMSA.iholy]:XSGIL};return Q[im]||([SUMSA.islash,SUMSA.ijudg].includes(im)?im:XSGSP)}if(id=='mor'&&HS.la)return {[SUMMORBITE]:XMOBI,[SUMMORD]:XMODV,[SUMMORG]:XMOGL,[SUMMORHT]:XMOHT,[SUMMORJ]:XMOJ,[SUMMORVEIL]:XMOVL}[im]||null;if(id=='elo'&&HS.wp){const W=[{rc:XELRC,ww:XELWW,lg:XELLG,bo:XELBO,ev:XELEV,bq:XELBQ},{rc:XEPRC,ww:XEPWW,lg:XEPLG,bo:XEPBO,ev:XEPEV,bq:XEPBQ},{rc:XETRC,ww:XETWW,lg:XETLG,bo:XETBO,ev:XETEV,bq:XETBQ}][EALT]||{};const Q={};for(const k in W){const b=eM(k);if(b)Q[b]=(W[k])?W[k]:({rc:XELRC,ww:XELWW,lg:XELLG,bo:XELBO,ev:XELEV,bq:XELBQ})[k]}return Q[im]||null;}if(id=='dak'&&HS.os&&DALT){const B={};for(const k in DAKALTMB)if(DAKALTM[k]&&DAKALTMB[k])B[DAKALTM[k]]=DAKALTMB[k];return B[im]||(Object.values(DAKALTM).includes(im)?im:null);}if(id=='dak'&&HS.os)return {[AQD]:XDQD,[AFAN]:XDFN,[ASPW]:XDSW,[AHN]:XDHN,[ASN]:XDSN}[im]||null;if(id=='sky'&&HS.sv)return {[SKYL]:XSKL,[SKYD]:XSKD,[AMACH]:XSKM,[SKYB]:XSKB,[ASB]:XSKSB,[BSSL]:XSKSL,[BSOD]:XSKOD}[im]||null;if(id=='ser'&&HS.st)return {[SERP]:XSRP,[ASBAR]:XSRB,[SERW]:XSRW,[ASCT]:XSRC,[AHEAV]:XSRH,[SERG]:XSRG,[AJUD]:XSRJ}[im]||null;if(id=='han'&&HS.hb)return {[HANP]:XHNP,[HANF]:XHNF,[HANM]:XHNM,[HANS]:XHNS,[HANU]:XHNU,[HANFH]:XHNFH}[im]||null;if(id=='aur'&&HS.kok){const A=AALT;return {[aI('cs')]:A?XAUACS:XAUCS,[aI('mb')]:A?XAUAMB:XAUMB,[aI('av')]:A?XAUAAV:XAUAV,[aI('pr')]:A?XAUAPR:XAUPR,[aI('ex')]:aI('ex'),[aI('cal')]:aI('cal')}[im]||null;}if(id=='noi'&&(HS.vm||HS.ae)){im=unP(im);if(!NALT){const Q=HS.vm?{[AWLZ]:XNWZV,[NORQO]:XNRQV}:{[AWLZ]:XNWZE,[NORQO]:XNRQE};if(Q[im])return Q[im]}if(im==ASEV||im==NOASV)return ap((HS.vm?(NALT?XNASVV:XNSVV):(NALT?XNASVE:XNSVE)))||null;const mv=(im==ACV||im==NOCVO)?'cv':(!im||im==NOADI||im==NOAA)?'a':(im==NOBM||im==NOABM)?'b':null;if(!mv)return null;const T=HS.vm?(NALT?{cv:XNACVV,a:XNAADV,b:XNABMV}:{cv:XNCVV,a:XNADV,b:XNBMV}):(NALT?{cv:XNACVE,a:XNAADE,b:XNABME}:{cv:XNCVE,a:XNADE,b:XNBME});return ap(T[mv])}return null}
 function splashWait(){return new Promise(r=>{const c=()=>{const d=$('adSpl');if(!d||!d.classList.contains('on'))return r();setTimeout(c,50)};c()})}
 function enSplash(tx,ms=2000,im){ms=SKIP_FX?80:Math.max(80,Math.round((+ms||2000)/(BTL_SPD||1)));let d=$('enSpl');if(!d){d=document.createElement('div');d.id='enSpl';d.onclick=()=>{d.classList.remove('on');if(d._r)d._r()};document.body.appendChild(d)}d.innerHTML=`<div class="ep">${im?`<img src="${im}" alt="">`:$('hsPic').innerHTML}</div><b>${tx}</b>`;d.style.animationDuration=ms+'ms';d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);return new Promise(r=>{d._r=()=>{clearTimeout(d._t);d._r=null;r()};d._t=setTimeout(()=>{d.classList.remove('on');if(d._r)d._r()},ms)})}
-function adSplash(im,tx,fin){const bi=hsBurstImg();const od=!fin&&HS&&HS.id=='sky'&&HS.od&&!HS.sv&&$('hsolo').classList.contains('on')&&{[SKYL]:XSKLO,[SKYD]:XSKDO}[im];if(od)im=od;else if(!fin){if(bi)im=hsBurstVar(im)||bi}else if(bi)im=hsBurstVar(im)||im;let d=$('adSpl');if(!d){d=document.createElement('div');d.id='adSpl';d.onclick=()=>d.classList.remove('on');document.body.appendChild(d)}d.innerHTML=`<img src="${im||nI('a')}"><b>${tx||'🌫 ASH DANCE'}</b>`;const ms=SKIP_FX?80:(fin?Math.max(200,Math.round(3600/BTL_SPD)):Math.max(200,Math.round(2800/BTL_SPD)));d.style.animationDuration=ms+'ms';d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),ms)}
+function adSplash(im,tx,fin){const bi=hsBurstImg();const od=!fin&&HS&&HS.id=='sky'&&HS.od&&!HS.sv&&$('hsolo').classList.contains('on')&&{[SKYL]:XSKLO,[SKYD]:XSKDO}[im];if(od)im=od;else if(!fin){if(bi)im=hsBurstVar(im)||bi}else if(bi)im=hsBurstVar(im)||im;let d=$('adSpl');if(!d){d=document.createElement('div');d.id='adSpl';d.onclick=()=>d.classList.remove('on');document.body.appendChild(d)}d.innerHTML=`<img src="${(window.r57AltSrc?r57AltSrc(im):im)||nI('a')}"><b>${tx||'🌫 ASH DANCE'}</b>`;const ms=SKIP_FX?80:(fin?Math.max(200,Math.round(3600/BTL_SPD)):Math.max(200,Math.round(2800/BTL_SPD)));d.style.animationDuration=ms+'ms';d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),ms)}
 
 /*PASSIVES UI*/
 const PASS={
@@ -7402,7 +7402,40 @@ const A={
 };
 for(const id of Object.keys(A)){
  const D=HEROS[id],_img=D.img,L=A[id];
- D.img=function(){const v=HS&&HS.id==id?(HS.r42Look||0):0;if(v>0&&L[v])return L[v];return _img.apply(this,arguments)};
+ D.img=function(){const v=HS&&HS.id==id?(HS.r42Look||0):0;const cur=_img.apply(this,arguments);if(v>0&&L[v]){const alt=window.r57AltOf?r57AltOf(cur,v===1?'alt_a':'alt_b'):null;return alt||L[v]}return cur};
+}
+})();
+
+
+/*R57: alt-outfit battle art for the nine r42 heroines (sky ser sig han mor eth feth kav cir).
+  Naming: img/<default image name>_<altkey>.jpg, altkey = alt_a (HS.r42Look 1) or alt_b (HS.r42Look 2).
+  Example: sum_sigrun_slash.jpg -> sum_sigrun_slash_alt_a.jpg.
+  Used only when that file exists (list built by build.py as window.R57_ALT_HAVE); otherwise the
+  current art stays: default outfit art for cut-ins and dialogue, the alt portrait for the battle image. */
+(function(){
+const IDS={sky:1,ser:1,sig:1,han:1,mor:1,eth:1,feth:1,kav:1,cir:1};
+function lookKey(){
+ try{
+  if(typeof HS==='undefined'||!HS||!IDS[HS.id])return null;
+  const solo=$('hsolo'),st=$('story');if(!((solo&&solo.classList.contains('on'))||(st&&st.classList.contains('on'))))return null;
+  const v=HS.r42Look||0;return v===1?'alt_a':v===2?'alt_b':null;
+ }catch(e){return null}
+}
+function altOf(src,key){
+ if(!key||!src||typeof src!=='string')return null;
+ const have=window.R57_ALT_HAVE;if(!have||!have.length)return null;
+ const m=src.match(/^(.*\/)?([^\/?#]+)\.jpg(\?[^#]*)?$/i);if(!m)return null;
+ const base=m[2];if(/_alt_[ab]$/i.test(base))return null;
+ const file=base+'_'+key+'.jpg';
+ if(have.indexOf(file)<0)return null;
+ return (m[1]||'')+file+(m[3]||'');
+}
+window.r57AltOf=altOf;
+window.r57AltSrc=function(src){return altOf(src,lookKey())||src};
+for(const id of Object.keys(IDS)){
+ const D=HEROS[id];if(!D||typeof D.face!=='function'||D._r57face)continue;
+ const _f=D.face;D._r57face=1;
+ D.face=function(){const cur=_f.apply(this,arguments);return (window.r57AltSrc?r57AltSrc(cur):cur)};
 }
 })();
 
