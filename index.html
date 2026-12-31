@@ -1384,7 +1384,7 @@ function hsStats(){const L=HS.lvl;return {mhp:HS&&HS.id=='aur'?AURKIT.hp0+AURKIT
 function hsPick(){hsModeReset();show('hpick')}
 function hsStart(id){HS=SUMSEL>=0?{id,lvl:SUM_LV[SUMSEL],stage:SUMSEL,sum:1}:{id,lvl:3,stage:0};SUMSEL=-1;const s=hsStats();HS.hp=s.mhp;hsNext()}
 async function hsNext(){const D=HEROS[HS.id];if(HS.sum){if(HS.id=='sig'&&HS.stage==10)HS.rv=sigRivPick();const HT={sig:SIG_TALK,noi:NOI_TALK,dak:DAK_TALK,sky:SKY_TALK,ser:SER_TALK,han:HAN_TALK,mor:MOR_TALK,aur:AUR_TALK,elo:ELO_TALK,lum:window.LUM_TALK,ecl:window.ECL_TALK,ves:window.VES_TALK};const T=HT[HS.id];await story(`🏖 Summer Event — Fight ${HS.stage+1}/${SUM_FOES.length}`,(T&&T[HS.stage]?T[HS.stage]:SUM_TALK[HS.stage])(D));return hsBattle()}await story(`${D.n} — Fight ${HS.stage+1}/${HS_FOES.length}`,HS.stage==0?D.intro:[['Narrator',D.face,`The road goes on. Next: ${HS_FOES[HS.stage].n}.`]]);hsBattle()}
-function hsBattle(){HS.dakW=0;HS.bwSsh=0;HS.smeWon=0;const T0=sigRivT()||hsF()[HS.stage],TL=Array.isArray(T0)?T0:[T0],t=TL[0],D=HEROS[HS.id];if(HS.sum||HS.vs){if(HS.sum)HS.lvl=SUM_LV[HS.stage];HS.foes=TL.map(hsMkFoe);if(HS.sum&&HS.id=='sig')HS.foes.forEach(f=>{if(f.k=='ssig')f.n='Mirror Sigrún'});HS.tgt=0;E=HS.foes[0]}else{HS.foes=null;E=Object.assign({},t,{mhp:t.hp,hp:t.hp,charging:0,atkBuf:0,dr:0,bleed:0,burn:0,dburn:0,rpt:0,pld:0})}const s=hsStats();Object.assign(HS,{leU:0,leH:0,dmhU:0,arU:0,uoU:0,agFt:null,fr:{},hp:s.mhp,ammo:6,cst:0,qdc:0,g:0,dead:0,os:0,osUsed:0,osT:0,osFull:0,ls:0,stun:0,crits:DOS.carry&&HS.id=='dak'?(HS.cBank||0):0,nova:0,ash:0,bm:0,bmN:0,ae:0,aeT:0,aeUsed:0,nr:0,vm:0,vmT:0,vmUsed:0,lsN:0,sh:0,sv:0,svT:0,svUsed:0,svA:0,svBank:0,sb:0,oh:0,od:0,slip:0,bN:0,gFull:0,sbr:0,st:0,stT:0,stU:0,ssU:0,pfU:0,sg:0,sp:0,weak:0,jt:0,ms:0,swt:0,hb:0,hbT:0,hbU:0,ice:0,iceT:0,iceU:0,thaw:0,agd:0,agL:0,ret:0,gj:0,rsv:0,unH:0,sgT:0,tc:0,tc3:0,fc:0,fh:0,scat:0,veil:0,ht:0,htT:0,la:0,laT:0,laU:0,ad:0,ebb:0,avalon:0,avalonFree:0,avalonG:0,avPow:0,avCur:0,avHold:0,pr:0,prT:0,kok:0,kokT:0,kokU:0,cal:0,exh:0,ia:1,lace:0,waltz:0,lg:0,lgG:0,bq:0,bqT:0,wp:0,wpT:0,wpU:0,ev:0,vf:0,vsHit:0,busy:0});
+function hsBattle(){if(HS.r42Look)delete HS.r42Look;HS.dakW=0;HS.bwSsh=0;HS.smeWon=0;const T0=sigRivT()||hsF()[HS.stage],TL=Array.isArray(T0)?T0:[T0],t=TL[0],D=HEROS[HS.id];if(HS.sum||HS.vs){if(HS.sum)HS.lvl=SUM_LV[HS.stage];HS.foes=TL.map(hsMkFoe);if(HS.sum&&HS.id=='sig')HS.foes.forEach(f=>{if(f.k=='ssig')f.n='Mirror Sigrún'});HS.tgt=0;E=HS.foes[0]}else{HS.foes=null;E=Object.assign({},t,{mhp:t.hp,hp:t.hp,charging:0,atkBuf:0,dr:0,bleed:0,burn:0,dburn:0,rpt:0,pld:0})}const s=hsStats();Object.assign(HS,{leU:0,leH:0,dmhU:0,arU:0,uoU:0,agFt:null,fr:{},hp:s.mhp,ammo:6,cst:0,qdc:0,g:0,dead:0,os:0,osUsed:0,osT:0,osFull:0,ls:0,stun:0,crits:DOS.carry&&HS.id=='dak'?(HS.cBank||0):0,nova:0,ash:0,bm:0,bmN:0,ae:0,aeT:0,aeUsed:0,nr:0,vm:0,vmT:0,vmUsed:0,lsN:0,sh:0,sv:0,svT:0,svUsed:0,svA:0,svBank:0,sb:0,oh:0,od:0,slip:0,bN:0,gFull:0,sbr:0,st:0,stT:0,stU:0,ssU:0,pfU:0,sg:0,sp:0,weak:0,jt:0,ms:0,swt:0,hb:0,hbT:0,hbU:0,ice:0,iceT:0,iceU:0,thaw:0,agd:0,agL:0,ret:0,gj:0,rsv:0,unH:0,sgT:0,tc:0,tc3:0,fc:0,fh:0,scat:0,veil:0,ht:0,htT:0,la:0,laT:0,laU:0,ad:0,ebb:0,avalon:0,avalonFree:0,avalonG:0,avPow:0,avCur:0,avHold:0,pr:0,prT:0,kok:0,kokT:0,kokU:0,cal:0,exh:0,ia:1,lace:0,waltz:0,lg:0,lgG:0,bq:0,bqT:0,wp:0,wpT:0,wpU:0,ev:0,vf:0,vsHit:0,busy:0});
 $('hsPic').innerHTML=SVG[t.k]||'';$('hsName').textContent=t.n+(t.boss?' 👑':'');$('hsLog').innerHTML='';$('hsHero').querySelector('b').textContent=D.n;
 $('hsCmds').innerHTML=D.cmds.map(([k,n,d])=>`<button data-hs="${k}">${n}<small>${d}</small></button>`).join('');$('hsCmds').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
 $('hsAmL').parentElement.style.display=HS.id=='dak'?'':'none';show('hsolo');if(HS.foes){$('hsPic')._key=null;hsOverwatch();if(HS.foes.length<2)$('hsFoes').classList.remove('on')}else $('hsFoes').classList.remove('on');hsLog(`⚔ ${TL.map(f=>f.n).join(' & ')} — ${HS.vs?'⚔ VS ':HS.sum?'🏖 Summer ':''}Fight ${HS.stage+1}/${hsF().length} · Lv ${HS.lvl}`,'s');hsUpd();btlSpdUI()}
@@ -6035,7 +6035,17 @@ const SW={
  cel:{cur:()=>HS&&HS.cel?(HS.cel.swim?1:0):(window.CALT?1:0),names:['Armor','Swimsuit'],set(v){if(HS&&HS.cel){HS.cel.out=v;HS.cel.swim=!!v}if(!(HS&&HS.sum)){window.setCelAlt(v);window.celAltUI()}}},
  sbe:{cur:()=>HS&&HS.sbe?(HS.sbe.swim?1:0):(localStorage.getItem('vrpg_sbe_alt')==='1'?1:0),names:['Tactical','Swimsuit'],set(v){if(HS&&HS.sbe){HS.sbe.out=v;HS.sbe.swim=!!v}if(!(HS&&HS.sum)){window.setSbeAlt(v);window.sbeAltUI()}}},
  /*R36 Caelia: gallery swimsuit looks cae_look1-4,6-8 (no cae_look5 exists). Battle-only choice, kept across her skill art, reset each battle. */
- cae:{cur:()=>HS&&HS.id=='cae'?(HS.caeLook||0):0,names:['Default','Beach Portrait','Sunset Seated','Shallow Water','Sea Rocks','Tropical Water','Sunset Wrap','One-piece on the Rocks'],set(v){if(HS&&HS.id=='cae')HS.caeLook=v}}
+ cae:{cur:()=>HS&&HS.id=='cae'?(HS.caeLook||0):0,names:['Default','Beach Portrait','Sunset Seated','Shallow Water','Sea Rocks','Tropical Water','Sunset Wrap','One-piece on the Rocks'],set(v){if(HS&&HS.id=='cae')HS.caeLook=v}},
+ /*R42: approved alternate portraits. Battle-only cosmetic choice. */
+ sky:{cur:()=>HS&&HS.id=='sky'?(HS.r42Look||0):0,names:["Default", "Sunset Racing Bikini", "Aero-Valkyrie Speedsuit"],set(v){if(HS&&HS.id=='sky')HS.r42Look=v}},
+ ser:{cur:()=>HS&&HS.id=='ser'?(HS.r42Look||0):0,names:["Default", "Crimson & Gold Monokini", "Holy Brawler Vestments"],set(v){if(HS&&HS.id=='ser')HS.r42Look=v}},
+ sig:{cur:()=>HS&&HS.id=='sig'?(HS.r42Look||0):0,names:["Default", "Sapphire Valkyrie Bikini", "Dawn Valkyrie Armor"],set(v){if(HS&&HS.id=='sig')HS.r42Look=v}},
+ han:{cur:()=>HS&&HS.id=='han'?(HS.r42Look||0):0,names:["Default", "Sakura Sunset Bikini", "White Heron Shrine Outfit"],set(v){if(HS&&HS.id=='han')HS.r42Look=v}},
+ mor:{cur:()=>HS&&HS.id=='mor'?(HS.r42Look||0):0,names:["Default", "Midnight Abyssal Monokini", "Abyssal Empress Gown"],set(v){if(HS&&HS.id=='mor')HS.r42Look=v}},
+ eth:{cur:()=>HS&&HS.id=='eth'?(HS.r42Look||0):0,names:["Default", "Coastal Resort Casual", "Unmasked White Horizon"],set(v){if(HS&&HS.id=='eth')HS.r42Look=v}},
+ feth:{cur:()=>HS&&HS.id=='feth'?(HS.r42Look||0):0,names:["Default", "Dusk Shore Ronin Beachwear", "Midnight Trench Operative"],set(v){if(HS&&HS.id=='feth')HS.r42Look=v}},
+ kav:{cur:()=>HS&&HS.id=='kav'?(HS.r42Look||0):0,names:["Default", "Unmasked Frost Beachwear", "Frost-Circuit Commander Coat"],set(v){if(HS&&HS.id=='kav')HS.r42Look=v}},
+ cir:{cur:()=>HS&&HS.id=='cir'?(HS.r42Look||0):0,names:["Default", "Synth-Shore Beach Protocol", "Obsidian Overclock Stealth"],set(v){if(HS&&HS.id=='cir')HS.r42Look=v}}
 };
 const S=()=>HS&&SW[HS.id];
 const names=s=>typeof s.names=='function'?s.names():s.names;
@@ -6056,6 +6066,61 @@ window.R36_SWITCH=SW;
 const L=[null,()=>CAEL1,()=>CAEL2,()=>CAEL3,()=>CAEL4,()=>CAEL6,()=>CAEL7,()=>CAEL8];
 const D=HEROS.cae,_img=D.img;
 D.img=function(){const v=HS&&HS.id=='cae'?(HS.caeLook||0):0;if(v>0&&L[v]){const won=HS.cs&&HS.cs.won&&HS.cs.hu;if(!won){const s=L[v]();if(s)return s}}return _img.apply(this,arguments)};
+})();
+
+/*R42: approved alternate battle portraits, matching Caelia: chosen look stays on the battle portrait across skills. Playable characters only. */
+(function(){
+const A={
+ "sky": [
+  null,
+  "img/sky_alt_a.jpg",
+  "img/sky_alt_b.jpg"
+ ],
+ "ser": [
+  null,
+  "img/ser_alt_a.jpg",
+  "img/ser_alt_b.jpg"
+ ],
+ "sig": [
+  null,
+  "img/sig_alt_a.jpg",
+  "img/sig_alt_b.jpg"
+ ],
+ "han": [
+  null,
+  "img/han_alt_a.jpg",
+  "img/han_alt_b.jpg"
+ ],
+ "mor": [
+  null,
+  "img/mor_alt_a.jpg",
+  "img/mor_alt_b.jpg"
+ ],
+ "eth": [
+  null,
+  "img/eth_alt_a.jpg",
+  "img/eth_alt_b.jpg"
+ ],
+ "feth": [
+  null,
+  "img/feth_alt_a.jpg",
+  "img/feth_alt_b.jpg"
+ ],
+ "kav": [
+  null,
+  "img/kav_alt_a.jpg?v=d945bdae",
+  "img/kav_alt_b.jpg?v=6e4d0e13"
+ ],
+ "cir": [
+  null,
+  "img/cir_alt_a.jpg?v=dab6f45c",
+  "img/cir_alt_b.jpg?v=11dfb217"
+ ]
+};
+for(const id of Object.keys(A)){
+ const D=HEROS[id],_img=D.img,L=A[id];
+ D.img=function(){const v=HS&&HS.id==id?(HS.r42Look||0):0;if(v>0&&L[v])return L[v];return _img.apply(this,arguments)};
+}
 })();
 
 </script></body></html>
