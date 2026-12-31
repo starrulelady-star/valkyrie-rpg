@@ -1672,7 +1672,7 @@ if(HS.id=='aur'&&(m.sure||m.charge))d=Math.max(1,Math.round(d*.7));let avB=0;if(
 let lgB=0;if(HS.id=='elo'&&HS.lg){lgB=Math.round(d*ELOKIT.lgBlock);d=Math.max(1,d-lgB);const gAdd=Math.min(ELOKIT.lgVowCap-(HS.lgG||0), Math.round(lgB/(s.mhp*0.025)));if(gAdd>0){HS.g=Math.min(GMAX,HS.g+gAdd);HS.lgG=(HS.lgG||0)+gAdd}}
 if(HS.id=='elo'&&HS.wp){d=Math.max(1,Math.round(d*ELOKIT.wpTaken))}
 if(HS.id=='elo'&&(m.sure||m.charge)&&d>0){d=Math.max(1,Math.round(d*.55));hsPop('hsHero','VEIL STEP','#ffe8b0');hsLog('💃 Veil Step softens '+m.n+' (45% negated, rest to Lace first)','h')}if(HS.id=='elo'&&(HS.lace||0)>0&&d>0){const ab=Math.min(HS.lace,d);HS.lace-=ab;d-=ab;if(ab)hsPop('hsHero','🕸'+ab,'#ffe8b0')}
-if(HS.id=='elo'&&!HS.lg&&!HS.vsHit&&d>0){HS.vsHit=1;HS.g=Math.min(GMAX,HS.g+ELOKIT.softenVow)}if(HS.id=='sig'&&SIGK.unl=='hits'&&!HS.rsv){HS.unH+=(m.hits||1);if(HS.unH>=SIGK.unN){HS.unH=0;sigRsv(SIGK.unN+' hits taken')}}if(HS.id=='sbe'&&HS.sbe&&HS.sbe.ab&&d>0){const mit=(window.SBEK&&SBEK.abMit)||0;if(mit)d=Math.max(1,Math.round(d*(1-mit)))}if(HS.id=='lum'&&d>0&&window.lumTaken)d=Math.max(1,Math.round(d*window.lumTaken()));if(HS.id=='ves'&&d>0&&window.vesTaken)d=Math.max(1,Math.round(d*window.vesTaken(m)));if(HS.id=='kas'&&d>0&&window.kasTaken)d=Math.max(1,Math.round(d*window.kasTaken()));if(HS.id=='lyr'&&d>0&&window.lyrTaken)d=Math.max(1,Math.round(d*window.lyrTaken(m)));if(HS.id=='vel'&&d>0&&window.velTaken)d=Math.max(1,Math.round(d*window.velTaken(m)));let ab=0;if(HS.sh){ab=Math.min(HS.sh,d);HS.sh-=ab;d-=ab}if(HS.id=='aur'&&!HS.uoU&&d>=HS.hp&&HS.hp>1){HS.uoU=1;d=HS.hp-1;const rh=Math.round(hsStats().mhp*.30);HS.hp=Math.min(hsStats().mhp,HS.hp+rh);HS.g=Math.max(HS.g,100);hsLog(`👑 UNDYING OATH — the King of Knights refuses to fall: survives, heals ${rh}, Mana 100!`,'s')}if(HS.id=='mor'&&!HS.arU&&d>=HS.hp&&HS.hp>1){HS.arU=1;d=HS.hp-1;const rh=Math.round(hsStats().mhp*.25);HS.hp=Math.min(hsStats().mhp,HS.hp+rh);HS.g=Math.max(HS.g,100);hsLog(`🐉 ABYSSAL REBIRTH — the Leviathan drags her back from the deep: survives, heals ${rh}, Depth 100!`,'s')}if(HS.id=='dak'&&!HS.dmhU&&d>=HS.hp&&HS.hp>1){HS.dmhU=1;d=HS.hp-1;const dh=Math.round(hsStats().mhp*.2);HS.hp=Math.min(hsStats().mhp,HS.hp+dh)-0;E.bleed=Math.max(E.bleed||0,3);HS.dead=1;HS.ammo=6;hsLog(`🂡 DEAD MAN’S HAND — she won't fold: survives, heals ${dh}, 🩸 Bleed 3t, full Ammo, 🎯 Deadeye ready!`,'s')}if(HS.ae&&d>=HS.hp){d=HS.hp-1;hsLog('🌘 UNBROKEN — she will not fall while the eclipse burns.','s')}let ssT=0;if(HS.id=='sky'&&!HS.pfU&&d>=HS.hp&&HS.hp>1){HS.pfU=1;d=HS.hp-1;HS.g=Math.max(HS.g,100);hsLog('🏁 PHOTO FINISH — Skye refuses to lose by a nose (1 HP, Boost 100%)!','s')}if(HS.id=='ser'&&!HS.ssU&&d>=HS.hp){HS.ssU=1;d=HS.hp-1;ssT=1;hsLog('🕊 STEADFAST SAINT — she refuses to fall (1 HP)!','s')}if(d>=HS.hp&&HS.os&&!HS.ls){HS.ls=1;d=HS.hp-1;hsLog('⭐ LAST STAND — Dakota refuses to fall (1 HP)!','s')}if(HS.id=='vel'&&window.velLethal)d=window.velLethal(d);if(d>=HS.hp&&HS.id=='noi'&&!HS.leU){HS.leU=1;d=HS.hp-1;HS.leH=Math.round(s.mhp*.25);E.burn=Math.max(E.burn||0,2);hsLog('🖤 LAST EMBER — black flame refuses to let her fall! (1 HP → +25% HP, foe 🔥 Burn 2t)','s')}
+if(HS.id=='elo'&&!HS.lg&&!HS.vsHit&&d>0){HS.vsHit=1;HS.g=Math.min(GMAX,HS.g+ELOKIT.softenVow)}if(HS.id=='sig'&&SIGK.unl=='hits'&&!HS.rsv){HS.unH+=(m.hits||1);if(HS.unH>=SIGK.unN){HS.unH=0;sigRsv(SIGK.unN+' hits taken')}}if(HS.id=='sbe'&&HS.sbe&&HS.sbe.ab&&d>0){const mit=(window.SBEK&&SBEK.abMit)||0;if(mit)d=Math.max(1,Math.round(d*(1-mit)))}if(HS.id=='lum'&&d>0&&window.lumTaken)d=Math.max(1,Math.round(d*window.lumTaken()));if(HS.id=='ves'&&d>0&&window.vesTaken)d=Math.max(1,Math.round(d*window.vesTaken(m)));if(HS.id=='kas'&&d>0&&window.kasTaken)d=Math.max(1,Math.round(d*window.kasTaken()));if(HS.id=='lyr'&&d>0&&window.lyrTaken)d=Math.max(1,Math.round(d*window.lyrTaken(m)));if(HS.id=='vel'&&d>0&&window.velTaken)d=Math.max(1,Math.round(d*window.velTaken(m)));if(HS.id=='jun'&&d>0&&HS.jun&&HS.jun.drT>0)d=Math.max(1,Math.round(d*(1-JUNK.ventDR)));let ab=0;if(HS.sh){ab=Math.min(HS.sh,d);HS.sh-=ab;d-=ab}if(HS.id=='aur'&&!HS.uoU&&d>=HS.hp&&HS.hp>1){HS.uoU=1;d=HS.hp-1;const rh=Math.round(hsStats().mhp*.30);HS.hp=Math.min(hsStats().mhp,HS.hp+rh);HS.g=Math.max(HS.g,100);hsLog(`👑 UNDYING OATH — the King of Knights refuses to fall: survives, heals ${rh}, Mana 100!`,'s')}if(HS.id=='mor'&&!HS.arU&&d>=HS.hp&&HS.hp>1){HS.arU=1;d=HS.hp-1;const rh=Math.round(hsStats().mhp*.25);HS.hp=Math.min(hsStats().mhp,HS.hp+rh);HS.g=Math.max(HS.g,100);hsLog(`🐉 ABYSSAL REBIRTH — the Leviathan drags her back from the deep: survives, heals ${rh}, Depth 100!`,'s')}if(HS.id=='dak'&&!HS.dmhU&&d>=HS.hp&&HS.hp>1){HS.dmhU=1;d=HS.hp-1;const dh=Math.round(hsStats().mhp*.2);HS.hp=Math.min(hsStats().mhp,HS.hp+dh)-0;E.bleed=Math.max(E.bleed||0,3);HS.dead=1;HS.ammo=6;hsLog(`🂡 DEAD MAN’S HAND — she won't fold: survives, heals ${dh}, 🩸 Bleed 3t, full Ammo, 🎯 Deadeye ready!`,'s')}if(HS.ae&&d>=HS.hp){d=HS.hp-1;hsLog('🌘 UNBROKEN — she will not fall while the eclipse burns.','s')}let ssT=0;if(HS.id=='sky'&&!HS.pfU&&d>=HS.hp&&HS.hp>1){HS.pfU=1;d=HS.hp-1;HS.g=Math.max(HS.g,100);hsLog('🏁 PHOTO FINISH — Skye refuses to lose by a nose (1 HP, Boost 100%)!','s')}if(HS.id=='ser'&&!HS.ssU&&d>=HS.hp){HS.ssU=1;d=HS.hp-1;ssT=1;hsLog('🕊 STEADFAST SAINT — she refuses to fall (1 HP)!','s')}if(d>=HS.hp&&HS.os&&!HS.ls){HS.ls=1;d=HS.hp-1;hsLog('⭐ LAST STAND — Dakota refuses to fall (1 HP)!','s')}if(HS.id=='vel'&&window.velLethal)d=window.velLethal(d);if(d>=HS.hp&&HS.id=='noi'&&!HS.leU){HS.leU=1;d=HS.hp-1;HS.leH=Math.round(s.mhp*.25);E.burn=Math.max(E.burn||0,2);hsLog('🖤 LAST EMBER — black flame refuses to let her fall! (1 HP → +25% HP, foe 🔥 Burn 2t)','s')}
 HS.hp=Math.max(0,HS.hp-d);if(HS.leH&&HS.hp>0){HS.hp=Math.min(s.mhp,HS.hp+HS.leH);setTimeout(()=>hsPop('hsHero','+'+HS.leH,'#7f7'),350);HS.leH=0}let avH=0;if(avB&&HS.hp>0){avH=Math.min(s.mhp-HS.hp,Math.round(avB*AURKIT.avHealBlk));HS.hp+=avH;if(avH)setTimeout(()=>hsPop('hsHero','+'+avH,'#7f7'),350);HS.avPow=Math.min(AURKIT.avPowCap,(HS.avPow||0)+AURKIT.avPow)}HS.g=Math.min(GMAX,HS.g+20+(HS.id=='sky'?SKY.hitB:0));hsPop('hsHero',(sgB?'🛡 ':veilB?'🌊 ':avB?'🛡 ':lgB?'🕸 ':'')+(hx?'HOLY x2 ':'')+d,hx?'#ffd700':m.ice?'#9df':'#f55');anim($('hsHero'),'shake');hsLog(`${m.holy?'✨ ':m.ice?'❄ ':''}${E.n} ${m.msg||'uses '+m.n}${m.holy?' (holy)':m.ice?' (ice)':''}! <b>${d}</b> damage.${brn?' (🔥 burning — ½ damage)':''}${hx?' <b style="color:#ffd700">HOLY x2 — the vampire burns!</b>':''}${ab?` (🛡 shield absorbed ${ab})`:''}${sgB?` (🛡 Aegis blocked ${sgB} → ⚜ Retribution ${HS.ret})`:''}${veilB?` (🌊 Tideveil blocked ${veilB} → +Depth)`:''}${avB?` (🛡 Avalon blocked ${avB}${avH?` → healed <b>${avH}</b>`:''} · ⚔ Riposte +${Math.round(100*(HS.avPow||0))}%)`:''}`,'e');if(HS.foes&&m.ven&&d>0){E.ven=3;E.venD=Math.max(1,Math.round(E.atk*m.ven));hsLog(`☠ Venom! ${E.venD} damage per turn for 3 turns.`,'e')}if(HS.foes&&(E.asc2||E.lk>0)&&d>0){const h=Math.min(E.mhp-E.hp,Math.round(d*.15));if(h){E.hp+=h;hsLog(`🪽 ${E.n} drains ${h} HP.`,'e')}}if(m.drain){const h=Math.round(d/2);E.hp=Math.min(E.mhp,E.hp+h);hsLog(`It drains ${h} HP.`,'e')}if(HS.ae&&E.hp>0&&HS.hp>0){const c=hsHit(1,{col:'#ccc'});const db=noiDB();hsLog(`🌫 Eclipse Ash Dance counter: <b>${c}</b>${db}`,'h')}if(HS.id=='ser'){if(m.drain&&!HS.st){HS.weak=2;hsLog('💔 Weakened — her punches −20% for 2 turns.','e')}if(ssT&&!HS.stU){serSaint(1);await wait(500)}if((HS.sg||HS.st)&&E.hp>0&&HS.hp>0){const c=hsHit(.8,{col:'#ffe08a'});if(!HS.ctrSpl){HS.ctrSpl=1;adSplash(ASCT,'👊 HOLY COUNTER')}hsLog(`${HS.st?'🌊 Saint':'🛡 Sacred Guard'} counter — holy punch: <b>${c}</b>`,'h')}}if(sgB&&m.charge&&HS.id=='sig'&&HS.hp>0){adSplash(SIGAR,'🛡 REPELLED — '+m.n+' bounces off the barrier!',1);await wait(300)}hsUpd();await wait(300)}
 async function hsWin(){HS.busy=1;if(HS.id=='dak'&&DOS.carry)HS.cBank=HS.crits;HS.dakW=HS.id=='dak'&&!!HS.os;HS.ae=0;HS.os=0;HS.vm=0;HS.sh=0;HS.sv=0;HS.oh=0;HS.od=0;HS.st=0;HS.sp=0;HS.prayLk=0;HS.sg=0;HS.weak=0;HS.hb=0;HS.scat=0;HS.ms=0;HS.swt=0;const D=HEROS[HS.id];hsLog(`${E.n} is down.`,'s');hsUpd();if((HS.sum||HS.vs)&&E.k=='dvalk'&&SUMSA.dvdef)await enSplash('🖤 Dark Valkyrie — Defeated',1800,SUMSA.dvdef);await wait(700);const o=hsStats();HS.lvl++;const n=hsStats();const last=HS.stage>=hsF().length-1;
 if(HS.vs&&HS.foe=='dk'){try{const b=+localStorage.getItem('vrpg_vsdk_'+HS.id)||0;if(VS_DK_T>b)localStorage.setItem('vrpg_vsdk_'+HS.id,VS_DK_T)}catch(e){}}if(HS.vs)await story('⚔ VS — Victory',[[HEROS[HS.id].n,HEROS[HS.id].img,`Beat ${E.n}. Good fight.`],['Narrator',HEROS[HS.id].face,'Exhibition only — no festival progress.']]);else if(HS.sum)await story(last?'🏖 Summer Event — Clear!':`🏖 Summer Event — Fight ${HS.stage+1} cleared`,(last&&CLEARS[HS.id])?(typeof CLEARS[HS.id]=="function"?CLEARS[HS.id]():CLEARS[HS.id]):[[D.n,D.img,last?'Even the Dark Valkyrie went down. Best summer ever.':"One down. Who's next?"],['Narrator',D.img,last?'🏆 Summer Event complete!':`Next: ${HS.id=='sig'&&HS.stage+1==10?'🎲 11 · Rival heroine (random)':SUMN[HS.stage+1]} · Lv ${SUM_LV[HS.stage+1]}`]]);else await story(last?`${D.n} — Campaign Clear!`:`Victory — Fight ${HS.stage+1}`,[[D.n,D.img,HS.id=='han'?(last?'The dragon falls like a petal. Quietly.':'One cut was enough.'):HS.id=='ser'?(last?'The dragon\'s flame is out. The tide always wins.':'Go in peace. Or don\'t — either way, go.'):HS.id=='sky'?(last?'Dragon down. Photo finish — and I\'m in front.':'Too slow, again.'):HS.id=='dak'?(last?'Dragon down. Drinks are on whoever\'s still standing — that\'s me.':'Yeehaw. Next.'):(last?'The dragon\'s ash now. So is my patience. Good fight.':'Too slow.')],['Narrator',D.img,`⬆ Level ${HS.lvl}! HP ${o.mhp}→${n.mhp} · ATK ${o.atk}→${n.atk} · DEF ${o.def}→${n.def}`]]);
@@ -6208,7 +6208,7 @@ const K=window.JUNK={hp0:540,hpL:58,atk0:44,atkL:5.4,def0:16,defL:2.4,spd0:18,cr
  heatCap:100,bonus:.005,bBonus:.008,
  shot:1.00,shotH:15,bshot:1.15,bshotH:22,
  dash:1.15,dashH:20,dashCD:2,bdash:1.35,bdashH:30,bdashCD:1,
- ventSh:1.2,ventCap:1.0,
+ ventSh:1.2,ventCap:1.0,ventKeep:0.5,ventDR:0.25,ventDRT:2,
  rail:1.40,railH:.01,railHeat:30,brail:1.60,brailH:.012,brailHeat:45,
  ult:2.20,ultH:.015,bult:2.60,bultH:.018,ultCD:3,
  abT:4,abDmg:1.15,abNeed:30};
@@ -6241,14 +6241,14 @@ const CMDS=()=>{const T=mine()?HS.jun:null,c=T?T.cd:{dash:0,ult:0},left=k=>c[k]>
  if(AB())return [
   ['jsh','Ion Shot',`Burst · ×${K.bshot} ion · +${K.bshotH} Heat`],
   ['jds','Thruster Dash',`Burst · acts first ×${K.bdash} · breaks & stuns a charge · +${K.bdashH} Heat · CD ${K.bdashCD}${left('dash')}`],
-  ['jvn','Coolant Vent',`Shield ${K.ventSh} × Heat % max HP (now ${Math.min(pct(K.ventCap),Math.round(K.ventSh*H))}%) · Heat → 0`],
+  ['jvn','Coolant Vent',`Shield ${K.ventSh} × Heat % max HP (now ${Math.min(pct(K.ventCap),Math.round(K.ventSh*H))}%) · takes ${Math.round(K.ventDR*100)}% less damage for ${K.ventDRT} turns · Heat → ${Math.round(H*K.ventKeep)}`],
   ['jrl','Rail Burst',`Burst · ×${K.brail} +${+(K.brailH*100).toFixed(2)}%/Heat · +${K.brailHeat} Heat`],
   ['ult','Skyfall Dive',`Burst · ×${K.bult} +${+(K.bultH*100).toFixed(2)}%/Heat · vents to 0 (no overheat) · CD ${K.ultCD}${left('ult')}`],
   out];
  return [
   ['jsh','Ion Shot',`Ranged poke · ×${K.shot} ion · +${K.shotH} Heat`],
   ['jds','Thruster Dash',`Acts first · ×${K.dash} · breaks & stuns a charge · +${K.dashH} Heat · CD ${K.dashCD}${left('dash')}`],
-  ['jvn','Coolant Vent',`Shield ${K.ventSh} × Heat % max HP (now ${Math.min(pct(K.ventCap),Math.round(K.ventSh*H))}%) · Heat → 0`],
+  ['jvn','Coolant Vent',`Shield ${K.ventSh} × Heat % max HP (now ${Math.min(pct(K.ventCap),Math.round(K.ventSh*H))}%) · takes ${Math.round(K.ventDR*100)}% less damage for ${K.ventDRT} turns · Heat → ${Math.round(H*K.ventKeep)}`],
   ['jrl','Rail Burst',`Heavy shot · ×${K.rail} +${+(K.railH*100).toFixed(2)}%/Heat · +${K.railHeat} Heat`],
   ['ult','Skyfall Dive',`×${K.ult} +${+(K.ultH*100).toFixed(2)}%/Heat · vents to 0 (no overheat) · CD ${K.ultCD}${left('ult')}`],
   ['jab','🔥 REDLINE OVERDRIVE',`FREE Burst once/fight · Heat ≥${K.abNeed} · ${K.abT}t · dmg ×${K.abDmg} · Heat builds faster · Heat bonus +${K.bBonus*100}%/Heat`],
@@ -6301,9 +6301,9 @@ async function junAct(k){if(!ok(k))return;HS.busy=1;const T=HS.jun;let free=0;
  } else if(k=='jvn'){
   const ab=T.ab,nm=ab?'Burst Coolant Vent':'Coolant Vent',H=T.heat,s=hsStats();
   const sh=Math.round(s.mhp*Math.min(K.ventCap,K.ventSh*H/100));
-  HS.sh=(HS.sh||0)+sh;T.heat=0;HS.g=0;T.pend=0;
+  HS.sh=(HS.sh||0)+sh;T.heat=Math.round(H*K.ventKeep);HS.g=T.heat;T.pend=0;T.drT=K.ventDRT;
   splash('vent',nm);
-  hsLog(`🧊 ${nm}: shield <b>${sh}</b> (from ${H} Heat) · Heat → 0`,'h');
+  hsLog(`🧊 ${nm}: shield <b>${sh}</b> (from ${H} Heat) · takes ${Math.round(K.ventDR*100)}% less damage for ${K.ventDRT} turns · Heat → ${T.heat}`,'h');
  } else if(k=='jrl'){
   const ab=T.ab,nm=ab?'Burst Rail Burst':'Rail Burst',H=T.heat;
   splash('rail',nm);
@@ -6326,6 +6326,7 @@ async function junAct(k){if(!ok(k))return;HS.busy=1;const T=HS.jun;let free=0;
  if(E.hp>0){await wait(900);await hsEnemy(0)}
  if(HS.hp<=0)return hsLose();
  if(T.pend){T.pend=0;T.oh=1;T.heat=0;HS.g=0;hsLog('🔥 <b>OVERHEAT!</b> Juno hit 100 Heat — she loses her next turn.','e')}
+ if(T.drT>0&&!--T.drT)hsLog('🧊 The coolant guard fades.','s');
  if(T.ab&&k!='jab'&&--T.abT<=0){T.ab=0;hsLog('🔥 Redline Overdrive cools down.','s')}
  hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
  HS.busy=0;hsUpd();
@@ -6337,10 +6338,10 @@ const _u=hsUpd;hsUpd=function(){if(mine()&&HS.jun)HS.g=HS.jun.heat;const r=_u.ap
  document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs,c=D.cmds.find(x=>x[0]==k);b.style.display=c?'':'none';b.disabled=!c||!ok(k);if(c){const h=c[1]+'<small>'+c[2]+'</small>';if(b.innerHTML!==h)b.innerHTML=h}});
  $('hsGT').textContent=`${T.heat} / ${LG}`;const gb=$('hsGB');gb.style.width=(100*T.heat/LG)+'%';gb.style.background=T.ab?'linear-gradient(90deg,#3a1200,#ff6a1a 45%,#ffd27a)':'linear-gradient(90deg,#06283a,#1aa7d6 45%,#7ff0ff)';
  const im=$('hsImg'),src=D.img();if(im.getAttribute('src')!==src)im.src=src;
- $('hsSt').textContent=['🎨 '+NAMES[T.out],`🌡 Heat ${T.heat}/${LG} (+${Math.round(T.heat*(T.ab?K.bBonus:K.bonus)*100)}% dmg)`,T.ab?`🔥 REDLINE ${T.abT}`:'',T.oh?'🔥 OVERHEATED':'',(HS.sh||0)>0?`🧊 Shield ${HS.sh}`:''].filter(Boolean).join(' · ')}
+ $('hsSt').textContent=['🎨 '+NAMES[T.out],`🌡 Heat ${T.heat}/${LG} (+${Math.round(T.heat*(T.ab?K.bBonus:K.bonus)*100)}% dmg)`,T.ab?`🔥 REDLINE ${T.abT}`:'',T.oh?'🔥 OVERHEATED':'',(HS.sh||0)>0?`🧊 Shield ${HS.sh}`:'',T.drT>0?`🧊 Coolant guard ${T.drT}`:''].filter(Boolean).join(' · ')}
  return r};
 
-const fresh=()=>({out:HS.sum?1:JALT,ab:0,abU:0,abT:0,heat:0,pend:0,oh:0,won:0,cd:{dash:0,ult:0}});
+const fresh=()=>({out:HS.sum?1:JALT,ab:0,abU:0,abT:0,heat:0,pend:0,oh:0,won:0,drT:0,cd:{dash:0,ult:0}});
 const _hb=hsBattle;hsBattle=function(){if(mine())HS.jun=null;const r=_hb.apply(this,arguments);if(mine()){HS.g=0;HS.sh=0;HS.jun=fresh();
  const all=['jsh','jds','jvn','jrl','ult','jab','joh','jof'];HEROS.jun.cmds=CMDS();
  $('hsCmds').innerHTML=all.map(k=>{const c=HEROS.jun.cmds.find(x=>x[0]==k);return `<button data-hs="${k}">${c?c[1]:''}<small>${c?c[2]:''}</small></button>`}).join('');$('hsCmds').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
@@ -6349,7 +6350,7 @@ const _nx=hsNext;hsNext=function(){if(mine()&&HS.jun){HS.jun.ab=0;HS.jun.won=0;H
 const _w=hsWin;hsWin=function(){if(mine()&&HS.jun){HS.jun.won=1;say('Photo finish! Told you I was faster.')}return _w.apply(this,arguments)};
 
 PASS.jun={play:"Build Heat with Ion Shot, Thruster Dash and Rail Burst: every point of Heat adds damage. Vent with Coolant Vent before 100 or she overheats and loses a turn. Save Skyfall Dive for high Heat, and trigger Redline Overdrive once Heat is up.",
- p:[{i:"🌡",n:"Ion Heat",k:"always",t:"Attacks build Heat (0–100). Damage +0.5% per Heat. Reaching 100 Heat overheats her: she loses her next turn and Heat resets. Coolant Vent turns Heat into a shield and resets it; Skyfall Dive vents to 0 with no overheat."},
+ p:[{i:"🌡",n:"Ion Heat",k:"always",t:"Attacks build Heat (0–100). Damage +0.5% per Heat. Reaching 100 Heat overheats her: she loses her next turn and Heat resets. Coolant Vent turns Heat into a shield and makes her take 25% less damage for 2 turns, and keeps 50% of her Heat; Skyfall Dive vents to 0 with no overheat."},
     {i:"🔥",n:"Redline Overdrive",k:"once",t:"Free burst, once per fight, at 30+ Heat: 4 turns, damage ×1.15, Heat builds faster and the Heat bonus rises to +0.8% per Heat.",used:()=>!!(HS&&HS.jun&&HS.jun.abU)}]};
 
 const S=text=>['Juno Kessler',()=>pose('face'),text];
@@ -7100,7 +7101,7 @@ const K=window.VELK={hp0:520,hpL:57,atk0:42,atkL:5.6,def0:14,defL:2.2,spd0:18,cr
  lanternSh:.12,lanternT:2,lanternCD:3,
  wither:1.60,witherDot:.60,witherT:3,witherCD:3,witherAmp:.10,
  ult:3.40,ultSoul:1.20,ultHeal:.10,
- abNeed:2,abT:3,abDmg:1.30,abTaken:.85};
+ abNeed:1,abT:3,abDmg:1.30,abTaken:.85};
 const NAMES=['Armor','Swimsuit'];
 let VALT=0;try{VALT=localStorage.getItem('vrpg_vel_alt')=='1'?1:0}catch(e){}
 window.VALTVEL=VALT;
@@ -7131,7 +7132,7 @@ const CMDS=()=>{const T=mine()?HS.vel:null,c=T?T.cd:{},S=T?T.souls:0,left=k=>c[k
   ['vllan','Grave Lantern',`${B}shield ${Math.round(K.lanternSh*100)}% max HP for ${K.lanternT} turns · Souls can't be lost while lit · CD ${K.lanternCD}${left('lan')}`],
   ['vlwit','Wither',`${B}curse ×${K.wither} now, then ×${K.witherDot} ATK per turn for ${K.witherT} turns · withered foes take +${Math.round(K.witherAmp*100)}% damage · CD ${K.witherCD}${left('wit')}`],
   ['ult','Last Rites',`${B}×${K.ult} + ×${K.ultSoul} per Soul spent, spends all Souls (${S}) · at ${K.maxS} Souls heals ${Math.round(K.ultHeal*100)}% max HP · needs 1+ Soul`]];
- if(!AB())list.push(['vlab','☠ Reaper Ascension',`FREE Burst once/fight · needs ${K.abNeed}+ Souls (Souls kept) · ${K.abT}t · damage ×${K.abDmg}, damage taken ×${K.abTaken} · hits on foes below ${Math.round(K.burstLow*100)}% HP grant Souls`]);
+ if(!AB())list.push(['vlab','☠ Reaper Ascension',`FREE Burst once/fight · needs ${K.abNeed}+ Soul${K.abNeed==1?'':'s'} (Souls kept) · ${K.abT}t · damage ×${K.abDmg}, damage taken ×${K.abTaken} · hits on foes below ${Math.round(K.burstLow*100)}% HP grant Souls`]);
  list.push(out);
  return list};
 HEROS.vel={n:'Velmira Graves',t:'Grave Reaper · Souls · Reaper Ascension · Armor ⇄ Swimsuit',buffImg:()=>null,
@@ -7238,7 +7239,7 @@ const _hb=hsBattle;hsBattle=function(){if(mine())HS.vel=null;const r=_hb.apply(t
 const _nx=hsNext;hsNext=function(){if(mine()&&HS.vel){HS.vel.ab=0;HS.vel.won=0}return _nx.apply(this,arguments)};
 const _w=hsWin;hsWin=function(){if(mine()&&HS.vel){HS.vel.won=1;say('Another name for the ledger. Rest well.')}return _w.apply(this,arguments)};
 
-PASS.vel={play:"Open with Scythe Arc and Wither, and keep Wither up. Use Grave Lantern before big enemy hits. Once the enemy drops below 30% HP, switch to Soul Reap and Scythe Arc to collect Souls, then spend all 3 on Last Rites. Keep 1 Soul in reserve if a killing blow is likely: Death's Reprieve spends 1 Soul to survive it at 1 HP. At 2+ Souls, Reaper Ascension (free) boosts damage and lets hits below 50% HP gather Souls.",
+PASS.vel={play:"Open with Scythe Arc and Wither, and keep Wither up. Use Grave Lantern before big enemy hits. Once the enemy drops below 30% HP, switch to Soul Reap and Scythe Arc to collect Souls, then spend all 3 on Last Rites. Keep 1 Soul in reserve if a killing blow is likely: Death's Reprieve spends 1 Soul to survive it at 1 HP. At 1+ Soul, Reaper Ascension (free) boosts damage and lets hits below 50% HP gather Souls.",
  p:[{i:"☠",n:"Souls",k:"always",t:"Gain 1 Soul (max 3) when a hit lands on an enemy below 30% HP (once per turn) and whenever an enemy falls. Souls power Last Rites. Death's Reprieve: once per battle, a killing blow is survived at 1 HP by spending 1 Soul."}]};
 
 const S=text=>['Velmira Graves',()=>pose('face'),text];
