@@ -6864,7 +6864,7 @@ if(typeof VS_IDS!=='undefined'&&typeof VS_FOE!=='undefined'){
 }
 })();
 
-/*CAPTAIN LYSANDRA ROOK — id 'lys'. Gauge Black Powder (max 100) + Powder loads (max 5). Cutlass Flourish, Boarding Hook, Powder Keg, Broadside, King's Ransom + Black Flag Burst, Armor / Swimsuit.*/
+/*CAPTAIN LYSANDRA ROOK — id 'lys'. Gauge Black Powder (max 100) + Powder loads (max 5). Cutlass Flourish, Boarding Hook, Powder Keg, Grog Ration, Broadside, King's Ransom + Black Flag Burst, Armor / Swimsuit.*/
 (function(){
 const LG=100;
 const I={idle:"img/lys_idle.jpg?v=1df55744",face:"img/lys_face.jpg?v=7ce02539",flourish:"img/lys_flourish.jpg?v=c2132684",hook:"img/lys_hook.jpg?v=5972398e",keg:"img/lys_keg.jpg?v=2433267b",broadside:"img/lys_broadside.jpg?v=bbcee77d",ult:"img/lys_ult.jpg?v=cf43b727",win:"img/lys_win.jpg?v=d8c3f8a2",
@@ -6877,7 +6877,7 @@ const K=window.LYSK={hp0:500,hpL:54,atk0:38,atkL:5.2,def0:12,defL:2,spd0:18,crit
  maxP:5,
  fl:2.20,flG:20,bflLoad:2,
  hook:2.70,hookG:20,hookCD:3,expT:2,expM:1.20,
- kegG:18,kegCD:3,kegM:1.20,
+ kegG:18,kegCD:3,kegM:1.20,grogHeal:0.18,grogG:18,grogCD:3,
  bs:1.50,bs0:1.00,bsG:22,bsIgn:5,bbsIgn:4,
  ult:3.80,ultFin:2.30,ultP:0.15,ultCost:100,bultCost:60,
  abT:4,abDmg:1.35};
@@ -6910,6 +6910,7 @@ const CMDS=()=>{const T=mine()?HS.lys:null,c=T?T.cd:{},left=k=>c[k]>0?' · ready
   ['lfl','Cutlass Flourish',`${ab?'Burst · ':''}slash ×${K.fl} · loads ${ab?K.bflLoad:1} Powder (${P}/${K.maxP}) · +${K.flG} gauge · no CD`],
   ['lhk','Boarding Hook',`${ab?'Burst · ':''}grappling hook ×${K.hook} · Exposed: +${Math.round((K.expM-1)*100)}% damage taken ${K.expT}t · +${K.hookG} gauge · CD ${K.hookCD}${left('hook')}`],
   ['lkg','Powder Keg',`${ab?'Burst · ':''}places a lit keg (no damage) · next Broadside or King's Ransom detonates it: ×${K.kegM} · +${K.kegG} gauge · CD ${K.kegCD}${left('keg')}`],
+  ['lgrog','🍺 Grog Ration',`${ab?'Burst · ':''}drink a ration of grog to heal ${Math.round(K.grogHeal*100)}% of max HP · no damage · +${K.grogG} gauge · CD ${K.grogCD}${left('grog')}`],
   ['lbs','Broadside',`${ab?'Burst · ':''}spend all Powder: ×${K.bs} per Powder (now ×${bsMult(P).toFixed(2)}, ${P} Powder; 0 Powder = ×${K.bs0}) · at ${ignAt(ab)}+ Powder ignores DEF · +${K.bsG} gauge`],
   ['ult',"King's Ransom",`${ab?'Burst · ':''}full broadside ×${K.ult} + cutlass finisher ×${K.ultFin} · +${K.ultP} per Powder held (keeps Powder) · ${ab?K.bultCost:K.ultCost} gauge`],
   ['lab','Black Flag Burst',`FREE Burst once/fight · needs ${LG} gauge OR ${K.maxP} Powder · ${K.abT}t · damage ×${K.abDmg}, Cutlass Flourish loads ${K.bflLoad} Powder, Broadside ignores DEF from ${K.bbsIgn} Powder`]];
@@ -6932,6 +6933,7 @@ function loadP(n){const T=HS.lys;if(!T)return 0;const prev=T.pwd;T.pwd=Math.min(
 function ok(k){const T=mine()&&HS.lys;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
  if(k=='lhk')return T.cd.hook<=0;
  if(k=='lkg')return T.cd.keg<=0&&!T.keg;
+ if(k=='lgrog')return T.cd.grog<=0;
  if(k=='ult')return HS.g>=(T.ab?K.bultCost:K.ultCost);
  if(k=='lab')return !T.ab&&!T.abU&&(HS.g>=LG||T.pwd>=K.maxP);
  return true}
@@ -6965,6 +6967,12 @@ async function lysAct(k){if(!ok(k))return;HS.busy=1;const T=HS.lys;let free=0;
   splash('keg',nm);
   gain(K.kegG);
   hsLog(`🛢 ${nm}: a lit powder keg rolls toward ${E.n} — the next Broadside or King's Ransom detonates it (×${K.kegM}).`,'h');
+ } else if(k=='lgrog'){
+  const nm=T.ab?'Burst Grog Ration':'Grog Ration';T.cd.grog=K.grogCD;
+  splash('keg',nm);
+  const mh=hsStats().mhp,h=Math.max(0,Math.min(mh-HS.hp,Math.round(mh*K.grogHeal)));HS.hp+=h;if(h>0)hsPop('hsHero','+'+h,'#7f7');
+  gain(K.grogG);
+  hsLog(`🍺 ${nm}: she downs a ration of grog and recovers <b>${h}</b> HP.`,'h');
  } else if(k=='lbs'){
   const ab=T.ab,nm=ab?'Burst Broadside':'Broadside',P=T.pwd,ign=P>=ignAt(ab);
   splash('broadside',nm);
@@ -7002,16 +7010,16 @@ const _u=hsUpd;hsUpd=function(){if(mine()&&HS.lys)HS.g=Math.min(LG,HS.g);const r
  $('hsSt').textContent=['🎨 '+NAMES[T.out],`💣 Powder ${'◆'.repeat(T.pwd)}${'◇'.repeat(K.maxP-T.pwd)} ${T.pwd}/${K.maxP}`,T.keg?'🛢 Keg set':'',exposed()?`🪝 Exposed ${E.lysExp}`:'',T.ab?`🏴‍☠️ BLACK FLAG ${T.abT}`:''].filter(Boolean).join(' · ')}
  return r};
 
-const fresh=()=>({out:HS.sum?1:LALT,ab:0,abU:0,abT:0,pwd:0,keg:0,won:0,cd:{hook:0,keg:0}});
+const fresh=()=>({out:HS.sum?1:LALT,ab:0,abU:0,abT:0,pwd:0,keg:0,won:0,cd:{hook:0,keg:0,grog:0}});
 const _hb=hsBattle;hsBattle=function(){if(mine())HS.lys=null;const r=_hb.apply(this,arguments);if(mine()){HS.g=0;HS.lys=fresh();
  (HS.foes||[E]).forEach(f=>{if(f)f.lysExp=0});
- const all=['lfl','lhk','lkg','lbs','ult','lab','lysof'];HEROS.lys.cmds=CMDS();
+ const all=['lfl','lhk','lkg','lgrog','lbs','ult','lab','lysof'];HEROS.lys.cmds=CMDS();
  $('hsCmds').innerHTML=all.map(k=>{const c=HEROS.lys.cmds.find(x=>x[0]==k);return `<button data-hs="${k}">${c?c[1]:''}<small>${c?c[2]:''}</small></button>`}).join('');$('hsCmds').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
  hsUpd()}return r};
 const _nx=hsNext;hsNext=function(){if(mine()&&HS.lys){HS.lys.ab=0;HS.lys.won=0}return _nx.apply(this,arguments)};
 const _w=hsWin;hsWin=function(){if(mine()&&HS.lys){HS.lys.won=1;say('Hahaha! Another haul for the captain!')}return _w.apply(this,arguments)};
 
-PASS.lys={play:"Load Powder (max 5) with Cutlass Flourish, then spend it all on Broadside (×0.75 per Powder; at 5 Powder it ignores DEF). Boarding Hook leaves the enemy Exposed (+20% damage taken, 2 turns), and Powder Keg makes the next Broadside or King's Ransom hit ×1.2. King's Ransom gets +0.15 per Powder held and keeps the Powder. At 100 Black Powder or 5 Powder, trigger Black Flag Burst (free) for 4 turns of ×1.25 damage, 2 Powder per Flourish, and Broadside ignoring DEF from 4 Powder.",
+PASS.lys={play:"Load Powder (max 5) with Cutlass Flourish, then spend it all on Broadside (×0.75 per Powder; at 5 Powder it ignores DEF). Boarding Hook leaves the enemy Exposed (+20% damage taken, 2 turns), and Powder Keg makes the next Broadside or King's Ransom hit ×1.2. Grog Ration heals 18% of her max HP and gives +18 Black Powder (CD 3); use it when her HP is below half. King's Ransom gets +0.15 per Powder held and keeps the Powder. At 100 Black Powder or 5 Powder, trigger Black Flag Burst (free) for 4 turns of ×1.25 damage, 2 Powder per Flourish, and Broadside ignoring DEF from 4 Powder.",
  p:[{i:"💣",n:"Powder",k:"always",t:"Cutlass Flourish loads Powder (max 5). Broadside spends all Powder: ×0.75 per Powder (×0.60 with none). At 5 Powder, Broadside ignores DEF."}]};
 
 const S=text=>['Captain Lysandra Rook',()=>pose('face'),text];
