@@ -110,7 +110,7 @@ button:hover:not(:disabled){background:linear-gradient(#3b56a0,#1d2a55);transfor
 <div class="screen" id="gallery"><div class="ghead"><button id="galBack">◀ Back</button><h1>🖼 Gallery</h1><span></span></div><small>Main Game ⇄ Summer Event · tap a card to enlarge</small><div id="galBody" style="width:100%;display:flex;flex-direction:column;align-items:center"></div></div><div id="galZoom"></div><div class="screen" id="camp"><h1 style="font-size:30px">⛺ Camp</h1><div class="panel"><b>💞 Bond with Ethan: <span id="bondT"></span></b><div id="bondM"><div id="bondB"></div></div><small id="bondP"></small></div><div class="campB"><button class="big" id="cTalk">💬 Talk to Ethan</button><button class="big" id="cStat">📊 Status</button><button class="big" id="cGal">🖼 Gallery</button><button class="big" id="cGo">▶ Continue</button></div><div class="panel" id="campP" style="display:none"></div></div><div class="screen" id="inter"><h1 id="iTitle">Victory!</h1><img class="art" id="iArt" src="img/alt.jpg" style="max-height:38vh"><div class="panel" id="iText"></div><button class="big" id="nextBtn">⛺ To Camp ▶</button></div>
 <div class="screen" id="win"><h1 id="winH">The Dawn is Saved!</h1><img class="art" src="img/bow.jpg"><div class="panel"><span id="winP">Her dark mirror shatters into starlight. Sigrún's frost-light spreads across the land.</span><div id="winStats"></div></div><button class="big" id="again1">↻ Play Again</button></div>
 <div class="screen" id="over"><h1 style="color:#f66">Defeated...</h1><div class="panel">Sigrún's light flickers out... but Valkyries always rise again.</div><button class="big" id="again2">↻ Try Again</button></div>
-<div id="stScr"><div class="sth"><b>📊 Status</b><button class="stTab" data-st="sig">🛡 Sigrún</button><button class="stTab" data-st="eth">🎯 Ethan</button><button class="stTab" data-st="her">⚔ Heroines</button><button id="stClose">✕</button></div><div id="stBody"></div></div><div class="screen" id="hpick"><h1 style="font-size:28px;margin-top:30px">⚔ Heroines</h1><small id="hpIntro">Pick a heroine first. <b style="color:#7fe0ff">🏖 Summer Event</b> is the main path — or take the short Ember Dragon road.</small><div id="hsMode" style="display:none;width:100%;max-width:420px;margin:6px 0;padding:10px;border-radius:14px;border:2px solid #4ac0e0;background:#0a1f33;box-sizing:border-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img id="hsModeImg" style="width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 20%;border:2px solid #c9a24a"><div><b id="hsModeName" style="color:#ffe08a;font-size:17px"></b><br><small id="hsModeSub" style="color:#bcd">Choose a path</small></div></div><div id="hsModeInfo"></div><div id="hsModePick" style="display:flex;flex-direction:column;gap:8px"><button id="hsModeSum" style="padding:12px;border-radius:12px;border:2px solid #4ac0e0;background:#0e2a3a;color:#dff;font-size:16px;text-align:left">🏖 Summer Event<small style="display:block;color:#9de;font-size:12px;margin-top:2px">Main path · beach festival → Dark Valkyrie · continues from your progress</small></button><button id="hsModeShort" style="padding:12px;border-radius:12px;border:1px solid #2d3a66;background:#121a33;color:#bcd;font-size:15px;text-align:left">🐉 Short road<small style="display:block;color:#89a;font-size:12px;margin-top:2px">Frost Wolf → … → Ember Dragon (4 fights)</small></button><button id="hsModeVs" style="padding:12px;border-radius:12px;border:2px solid #c98a4a;background:#2a1a0e;color:#ffe0b0;font-size:16px;text-align:left">⚔ VS Heroine<small style="display:block;color:#dcb;font-size:12px;margin-top:2px">1v1 exhibition · full kit · no festival progress</small></button><button id="hsModeBack" class="big">◀ Back to heroines</button></div><div id="hsModeVsPanel" style="display:none"><b style="color:#ffc070">⚔ VS — pick opponent</b><div id="vsRow" style="display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px"></div><div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><small style="color:#bcd">Lv</small><button data-vslv="7" class="vsLv">7</button><button data-vslv="8" class="vsLv">8</button><button data-vslv="9" class="vsLv">9</button><button data-vslv="10" class="vsLv kon">10</button></div><small id="vsHint" style="color:#9ab"></small><button id="hsModeVsGo" class="big" style="margin-top:8px" disabled>▶ Fight</button><button id="hsModeVsBack" class="big">◀ Back</button></div><div id="hsModeSumStages" style="display:none"><b style="color:#7fe0ff">🏖 Summer — pick chapter</b><div id="sumRow"></div><small id="sumHint"></small><button id="hsModeGo" class="big" style="margin-top:8px" disabled>▶ Start Summer</button><button id="hsModeSumReset" style="margin-top:6px;padding:8px;border-radius:12px;border:1px solid #a44;background:#2a1218;color:#fca;font-size:13px;width:100%">↺ Reset this girl's Summer progress</button><button id="hsModeBack2" class="big">◀ Back</button></div></div><div id="hpList" class="hpc"><button id="hpDak"><img src="img/dakota.jpg"><b>🤠 Dakota Silverspur</b><small>Twin-Blade Gunslinger · Ammo, crits, Outlaw Star burst form · Tip: open with free Deadeye → Spur Waltz, Deadeye before every attack, High Noon when ready, otherwise Quickdraw Cross</small></button><button id="hpNoi"><img src="img/noire.jpg"><b>🗡 Noire Ashblade</b><small>Twin-Katana Berserker · stronger as HP falls, lifesteal ultimate</small></button><button id="hpSky"><img src="img/skye.jpg"><b>⚡ Skye Vantor</b><small>Summer Speedster · Boost gauge, double actions, Sonic Valkyrie burst form</small></button><button id="hpSer"><img src="img/ser.jpg"><b>✨ Seraphine Vale</b><small>Holy Brawler · gold gauntlets, Faith gauge, Saint of the Tides burst form · Tip: use free Prayer of the Tide every turn, even at full HP, then activate Saint of the Tides as soon as it is ready</small></button><button id="hpSig"><img src="img/sum_sigrun_select.jpg"><b>🪽 Sigrún</b><small>Valkyrie of Sword &amp; Shield · Aegis Guard &amp; ⚜ Retribution, Valor gauge, Ice Form burst · Tip: open with free Aegis Guard and repeat it every other turn, spend Valor on Valkyrie Judgment instead of Ice Form, otherwise use Holy Lance</small></button><button id="hpHan"><img src="img/hana.jpg"><b>🌸 Hana Shirasagi</b><small>Sakura Swordswoman · iaido crits, Petals gauge, White Heron Bloom burst form · Tip: open with free Still Water → Blossom Flurry, and use Mirror Stance when the enemy is charging or your HP is below 70%</small></button><button id="hpMor"><img src="img/sum_morgana.jpg"><b>🌊 Morgana Tide</b><small>Tide Caller / Leviathan Binder · Depth gauge, Riptide, Leviathan Ascendant burst</small></button><button id="hpAur"><img src="img/sum_aurelia_select.jpg"><b>👑 Aurelia Crownsteel</b><small>Summer King of Knights · Mana / Pledge / Avalon · EXCALIBUR · King of Knights burst · Tip: open with free Pledge of the Round → Avalon, then repeat Avalon about every other turn</small></button><button id="hpElo"><img src="img/sum_elowen_select.jpg"><b>🕊 Elowen Brightveil</b><small>Bridal-knight · Vow / Lace Barrier / Veil Waltz · Bridal Oath · White Procession burst · Tip: keep free Bouquet Blessing active and save White Procession until you or the enemy drops below 50% HP</small></button><button id="hpCae"><img src="img/cae_idle.jpg"><b>☀ Caelia Solenne</b><small>Festival-stranded goddess · holy spells, Grace / Bloom, Jasmine Sanctuary · Heaven Unbound burst</small></button><button id="hpRos"><img src="img/ros_sum.jpg"><b>💗 Roselia Amorette</b><small>Matchmaking heart angel · holy spells, Heartmarks, swimsuit ⇄ armor · Celestial Heart burst · Tip: against hard bosses, switch to armor with free Festival Refrain and stay there</small></button><button id="hpFeth"><img src="img/feth_idle.jpg"><b>⏳ Future Ethan</b><small>Guest fighter · Temporal Operative · Time Fracture / Sync · Mission Override · Timeline Collapse</small></button><button id="hpKvex"><img src="img/kvex_idle.jpg"><b>🔥 Kaelyn Vex</b><small>Ash-Timeline Duelist · fire blade, Solar Burn / Ember · Suit ⇄ Swimsuit · Timeline Burn</small></button><button id="hpMna"><img src="img/mana_idle.jpg"><b>✨ Mana the Arcane</b><small>Magical Artillery / Hybrid Support · Emerald Resonance · Arcane Burst · Cataclysm Spell · Armor ⇄ Swimsuit</small></button><button id="hpNoc"><img src="img/noc_idle.jpg"><b>🩸 Noctira</b><small>Crimson Lance · High-ATK Physical Spear DPS / Hybrid Breaker · Cape of the Fallen · Crimson Awakening · Armor ⇄ Swimsuit</small></button><button id="hpIso"><img src="img/iso_idle.jpg"><b>🔷 Isolde Clairenne</b><small>Knight of the Sapphire Crown · Royal Greatsword / Stance Knight · Three Oaths · Coronation of the Dawn · Armor ⇄ Swimsuit · Tip: heavy fights — Refit to Crownplate at the start and stay in it</small></button><button id="hpStl"><img src="img/stl_idle.jpg"><b>⭐ Stellara</b><small>Starforged Blade · Star-Seal Sword DPS · Onyx ⇄ Dawnlight · Starforged Eclipse · Armor ⇄ Swimsuit</small></button><button id="hpEbn"><img src="img/ebn_idle.jpg?v=9381946f"><b>⛓ Ebonwing</b><small>The Self-Crowned · Chain-Whip Anti-Hero · Rage ⇄ Sovereign · Crimson Mandate · Armor ⇄ Swimsuit</small></button><button id="hpNyx"><img src="img/nyx_idle.jpg?v=7d761b83"><b>🦋 Nyxara</b><small>The Last Butterfly · Dual-Sword Rift Duelist · Vein Traces · Crimson Chrysalis · Armor ⇄ Swimsuit ⇄ Alt</small></button><button id="hpKav"><img src="img/kav_idle.jpg?v=0f22077f"><b>❄ Kael Voss</b><small>The Frozen Circuit · Cyber-Frost Knight · Overclock · Absolute Zero</small></button><button id="hpCir"><img src="img/cir_idle.jpg?v=d7cff95a"><b>💠 Kael-7</b><small>Circuit · Pure Cyber Apostate · Full Integration</small></button><button id="hpCel"><img src="img/cel_idle.jpg?v=8af9fd99"><b>💗 Celestine</b><small>The Bondweaver · Heartbound Mage / Support · Heartwing Ascension · Armor ⇄ Swimsuit</small></button><button id="hpSbe"><img src="img/sbe_idle.jpg?v=c4ea1bcc"><b>⚡ Sbella</b><small>Field Lieutenant · CQC / Sidearm · Overdrive · Tactical ⇄ Swimsuit</small></button><button id="hpLum"><img src="img/lum_idle.jpg?v=590870c7"><b>🌠 Lumina the Starlance</b><small>Star-Knight · fast caster / melee · Verdant Star · Armor ⇄ Swimsuit 1 ⇄ Swimsuit 2</small></button><button id="hpEcl"><img src="img/ecl_idle.jpg?v=fae14c3d"><b>🌗 Nyxara the Eclipse</b><small>Eclipse Dual-Wielder · Duality · Eclipse Ascendant · Armor ⇄ Swimsuit</small></button><button id="hpVes"><img src="img/ves_idle.jpg?v=fae9bc12"><b>🦇 Vespera the Nightwing</b><small>Nocturnal Sonic Valkyrie · Resonance · Nightwing Burst · Armor ⇄ Swimsuit</small></button><button id="hpEth"><img src="img/eth_portrait.jpg"><b>🎯 Ethan Vance</b><small>Guest fighter · White Horizon rifle knight · Tip: alternate Aegis Round &amp; Whitewing Intercept, Dawnwall below ~65% HP or vs a charge, Survival Mode as soon as it's ready</small></button></div><button id="hpDakAlt" onclick="setDakAlt(!DALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a2030;color:#ffe08a;font-size:15px">🎨 Dakota outfit ⇄</button><button id="hpEloAlt" onclick="eloNextAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8c0ff;background:#22182e;color:#ffe8f0;font-size:15px">🎨 Elowen outfit ⇄</button><button id="hpAurAlt" onclick="setAurAlt(!AALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a1830;color:#ffe08a;font-size:15px">🎨 Aurelia outfit ⇄</button><button id="hpNoiAlt" onclick="setNoAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">🎨 Noire outfit ⇄</button><button id="hpNoiSer" onclick="setNoSer(!NSER)" style="margin:0 0 6px;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">💢 Serious Mode ⇄</button><button id="hpMnaAlt" onclick="setMnaAlt(!MALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #5eecc0;background:#102820;color:#c8ffe8;font-size:15px">🎨 Mana outfit: Armor ⇄</button><button id="hpNocAlt" onclick="setNocAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e23b4a;background:#2a1018;color:#ffd0d6;font-size:15px">🎨 Noctira outfit: Armor ⇄</button><button id="hpIsoAlt" onclick="setIsoAlt(!IALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #3c7ee0;background:#102038;color:#d4e6ff;font-size:15px">🎨 Isolde outfit: Armor ⇄</button><button id="hpStlKit" onclick="setStlKit(!SDAWN)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">⚔ Stellara kit: Onyx ⇄</button><button id="hpStlAlt" onclick="setStlAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">🎨 Stellara outfit: Armor ⇄</button><button id="hpEbnEdict" onclick="setEbnEdict(({'base':'rage','rage':'sov','sov':'base'})[EDICT]||'rage')" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">⛓ Ebonwing edict: Base Edict ⇄</button><button id="hpEbnAlt" onclick="setEbnAlt(!EALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Ebonwing outfit: Armor ⇄</button><button id="hpNyxAlt" onclick="cycleNyxOut()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Nyxara outfit: Armor ⇄</button><button id="hpCelAlt" onclick="setCelAlt(!CALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8a0c0;background:#2a1020;color:#ffe0f0;font-size:15px">🎨 Celestine outfit: Armor ⇄</button><button id="hpSbeAlt" onclick="setSbeAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #4ec8ff;background:#0a1a33;color:#d8f4ff;font-size:15px">🎨 Sbella outfit: Tactical ⇄</button><button id="hpLumAlt" onclick="setLumAlt(LALT+1)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #7dffb0;background:#0a2418;color:#dcffe9;font-size:15px">🎨 Lumina outfit: Armor ⇄</button><button id="hpEclAlt" onclick="setEclAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #ff6ad5;background:#2a0a2a;color:#ffd8f4;font-size:15px">🎨 Nyxara the Eclipse outfit: Armor ⇄</button><button id="hpVesAlt" onclick="setVesAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c85aff;background:#22082a;color:#f3d6ff;font-size:15px">🎨 Vespera outfit: Armor ⇄</button><button class="big" id="hpBack">◀ Back</button></div><div class="screen" id="hsolo"><div class="esTop" style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:4px;flex-wrap:wrap"><button id="hsQuit" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">◀ Title</button><div style="display:flex;gap:4px;align-items:center"><button id="btlSpdBtn" title="Battle speed" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#7fe0ff;font-size:13px">▶1x</button><button id="btlSkipBtn" title="Skip cut-in FX" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:12px;opacity:.75">Skip FX</button></div><button id="hsStatB" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">📊 Status</button></div><div id="hsFoes"></div><div id="hsPicWrap"><div id="hsPic"></div><div id="hsBqBadge" title="Bouquet Drain">💐</div></div><div class="name" id="hsName"></div><div style="width:100%"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HP</span><span id="hsEhpT"></span></div><div class="esb"><i id="hsEhpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div id="hsEst"></div></div><div id="hsHero"><img id="hsImg"><div class="esI"><b></b> <span id="hsLv"></span><div class="lbl"><span>HP</span><span id="hsHpT"></span></div><div class="esb"><i id="hsHpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div class="lbl"><span>Ammo</span><span id="hsAmL" style="color:#ffb347"></span></div><div class="lbl"><span id="hsGN"></span><span id="hsGT"></span></div><div class="esb gseg"><i id="hsGB" style="background:#ffd27a"></i></div><div id="hsSt"></div></div></div><div id="hsPasW"><div id="hsPas" class="pasBar"></div><div id="hsPasTip"></div></div><button id="hsOSF" style="display:none"></button><div id="hsCmds"></div><div id="hsLog"></div></div><script>
+<div id="stScr"><div class="sth"><b>📊 Status</b><button class="stTab" data-st="sig">🛡 Sigrún</button><button class="stTab" data-st="eth">🎯 Ethan</button><button class="stTab" data-st="her">⚔ Heroines</button><button id="stClose">✕</button></div><div id="stBody"></div></div><div class="screen" id="hpick"><h1 style="font-size:28px;margin-top:30px">⚔ Heroines</h1><small id="hpIntro">Pick a heroine first. <b style="color:#7fe0ff">🏖 Summer Event</b> is the main path — or take the short Ember Dragon road.</small><div id="hsMode" style="display:none;width:100%;max-width:420px;margin:6px 0;padding:10px;border-radius:14px;border:2px solid #4ac0e0;background:#0a1f33;box-sizing:border-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img id="hsModeImg" style="width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 20%;border:2px solid #c9a24a"><div><b id="hsModeName" style="color:#ffe08a;font-size:17px"></b><br><small id="hsModeSub" style="color:#bcd">Choose a path</small></div></div><div id="hsModeInfo"></div><div id="hsModePick" style="display:flex;flex-direction:column;gap:8px"><button id="hsModeSum" style="padding:12px;border-radius:12px;border:2px solid #4ac0e0;background:#0e2a3a;color:#dff;font-size:16px;text-align:left">🏖 Summer Event<small style="display:block;color:#9de;font-size:12px;margin-top:2px">Main path · beach festival → Dark Valkyrie · continues from your progress</small></button><button id="hsModeShort" style="padding:12px;border-radius:12px;border:1px solid #2d3a66;background:#121a33;color:#bcd;font-size:15px;text-align:left">🐉 Short road<small style="display:block;color:#89a;font-size:12px;margin-top:2px">Frost Wolf → … → Ember Dragon (4 fights)</small></button><button id="hsModeVs" style="padding:12px;border-radius:12px;border:2px solid #c98a4a;background:#2a1a0e;color:#ffe0b0;font-size:16px;text-align:left">⚔ VS Heroine<small style="display:block;color:#dcb;font-size:12px;margin-top:2px">1v1 exhibition · full kit · no festival progress</small></button><button id="hsModeBack" class="big">◀ Back to heroines</button></div><div id="hsModeVsPanel" style="display:none"><b style="color:#ffc070">⚔ VS — pick opponent</b><div id="vsRow" style="display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px"></div><div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><small style="color:#bcd">Lv</small><button data-vslv="7" class="vsLv">7</button><button data-vslv="8" class="vsLv">8</button><button data-vslv="9" class="vsLv">9</button><button data-vslv="10" class="vsLv kon">10</button></div><small id="vsHint" style="color:#9ab"></small><button id="hsModeVsGo" class="big" style="margin-top:8px" disabled>▶ Fight</button><button id="hsModeVsBack" class="big">◀ Back</button></div><div id="hsModeSumStages" style="display:none"><b style="color:#7fe0ff">🏖 Summer — pick chapter</b><div id="sumRow"></div><small id="sumHint"></small><button id="hsModeGo" class="big" style="margin-top:8px" disabled>▶ Start Summer</button><button id="hsModeSumReset" style="margin-top:6px;padding:8px;border-radius:12px;border:1px solid #a44;background:#2a1218;color:#fca;font-size:13px;width:100%">↺ Reset this girl's Summer progress</button><button id="hsModeBack2" class="big">◀ Back</button></div></div><div id="hpList" class="hpc"><button id="hpDak"><img src="img/dakota.jpg"><b>🤠 Dakota Silverspur</b><small>Twin-Blade Gunslinger · Ammo, crits, Outlaw Star burst form · Tip: open with free Deadeye → Spur Waltz, Deadeye before every attack, High Noon when ready, otherwise Quickdraw Cross</small></button><button id="hpNoi"><img src="img/noire.jpg"><b>🗡 Noire Ashblade</b><small>Twin-Katana Berserker · stronger as HP falls, lifesteal ultimate</small></button><button id="hpSky"><img src="img/skye.jpg"><b>⚡ Skye Vantor</b><small>Summer Speedster · Boost gauge, double actions, Sonic Valkyrie burst form</small></button><button id="hpSer"><img src="img/ser.jpg"><b>✨ Seraphine Vale</b><small>Holy Brawler · gold gauntlets, Faith gauge, Saint of the Tides burst form · Tip: use free Prayer of the Tide every turn, even at full HP, then activate Saint of the Tides as soon as it is ready</small></button><button id="hpSig"><img src="img/sum_sigrun_select.jpg"><b>🪽 Sigrún</b><small>Valkyrie of Sword &amp; Shield · Aegis Guard &amp; ⚜ Retribution, Valor gauge, Ice Form burst · Tip: open with free Aegis Guard and repeat it every other turn, spend Valor on Valkyrie Judgment instead of Ice Form, otherwise use Holy Lance</small></button><button id="hpHan"><img src="img/hana.jpg"><b>🌸 Hana Shirasagi</b><small>Sakura Swordswoman · iaido crits, Petals gauge, White Heron Bloom burst form · Tip: open with free Still Water → Blossom Flurry, and use Mirror Stance when the enemy is charging or your HP is below 70%</small></button><button id="hpMor"><img src="img/sum_morgana.jpg"><b>🌊 Morgana Tide</b><small>Tide Caller / Leviathan Binder · Depth gauge, Riptide, Leviathan Ascendant burst</small></button><button id="hpAur"><img src="img/sum_aurelia_select.jpg"><b>👑 Aurelia Crownsteel</b><small>Summer King of Knights · Mana / Pledge / Avalon · EXCALIBUR · King of Knights burst · Tip: open with free Pledge of the Round → Avalon, then repeat Avalon about every other turn</small></button><button id="hpElo"><img src="img/sum_elowen_select.jpg"><b>🕊 Elowen Brightveil</b><small>Bridal-knight · Vow / Lace Barrier / Veil Waltz · Bridal Oath · White Procession burst · Tip: keep free Bouquet Blessing active and save White Procession until you or the enemy drops below 50% HP</small></button><button id="hpCae"><img src="img/cae_idle.jpg"><b>☀ Caelia Solenne</b><small>Festival-stranded goddess · holy spells, Grace / Bloom, Jasmine Sanctuary · Heaven Unbound burst</small></button><button id="hpRos"><img src="img/ros_sum.jpg"><b>💗 Roselia Amorette</b><small>Matchmaking heart angel · holy spells, Heartmarks, swimsuit ⇄ armor · Celestial Heart burst · Tip: against hard bosses, switch to armor with free Festival Refrain and stay there</small></button><button id="hpFeth"><img src="img/feth_idle.jpg"><b>⏳ Future Ethan</b><small>Guest fighter · Temporal Operative · Time Fracture / Sync · Mission Override · Timeline Collapse</small></button><button id="hpKvex"><img src="img/kvex_idle.jpg"><b>🔥 Kaelyn Vex</b><small>Ash-Timeline Duelist · fire blade, Solar Burn / Ember · Suit ⇄ Swimsuit · Timeline Burn</small></button><button id="hpMna"><img src="img/mana_idle.jpg"><b>✨ Mana the Arcane</b><small>Magical Artillery / Hybrid Support · Emerald Resonance · Arcane Burst · Cataclysm Spell · Armor ⇄ Swimsuit</small></button><button id="hpNoc"><img src="img/noc_idle.jpg"><b>🩸 Noctira</b><small>Crimson Lance · High-ATK Physical Spear DPS / Hybrid Breaker · Cape of the Fallen · Crimson Awakening · Armor ⇄ Swimsuit</small></button><button id="hpIso"><img src="img/iso_idle.jpg"><b>🔷 Isolde Clairenne</b><small>Knight of the Sapphire Crown · Royal Greatsword / Stance Knight · Three Oaths · Coronation of the Dawn · Armor ⇄ Swimsuit · Tip: heavy fights — Refit to Crownplate at the start and stay in it</small></button><button id="hpStl"><img src="img/stl_idle.jpg"><b>⭐ Stellara</b><small>Starforged Blade · Star-Seal Sword DPS · Onyx ⇄ Dawnlight · Starforged Eclipse · Armor ⇄ Swimsuit</small></button><button id="hpEbn"><img src="img/ebn_idle.jpg?v=9381946f"><b>⛓ Ebonwing</b><small>The Self-Crowned · Chain-Whip Anti-Hero · Rage ⇄ Sovereign · Crimson Mandate · Armor ⇄ Swimsuit</small></button><button id="hpNyx"><img src="img/nyx_idle.jpg?v=7d761b83"><b>🦋 Nyxara</b><small>The Last Butterfly · Dual-Sword Rift Duelist · Vein Traces · Crimson Chrysalis · Armor ⇄ Swimsuit ⇄ Alt</small></button><button id="hpKav"><img src="img/kav_idle.jpg?v=0f22077f"><b>❄ Kael Voss</b><small>The Frozen Circuit · Cyber-Frost Knight · Overclock · Absolute Zero</small></button><button id="hpCir"><img src="img/cir_idle.jpg?v=d7cff95a"><b>💠 Kael-7</b><small>Circuit · Pure Cyber Apostate · Full Integration</small></button><button id="hpCel"><img src="img/cel_idle.jpg?v=8af9fd99"><b>💗 Celestine</b><small>The Bondweaver · Heartbound Mage / Support · Heartwing Ascension · Armor ⇄ Swimsuit</small></button><button id="hpSbe"><img src="img/sbe_idle.jpg?v=c4ea1bcc"><b>⚡ Sbella</b><small>Field Lieutenant · CQC / Sidearm · Overdrive · Tactical ⇄ Swimsuit</small></button><button id="hpLum"><img src="img/lum_idle.jpg?v=590870c7"><b>🌠 Lumina the Starlance</b><small>Star-Knight · fast caster / melee · Verdant Star · Armor ⇄ Swimsuit 1 ⇄ Swimsuit 2</small></button><button id="hpEcl"><img src="img/ecl_idle.jpg?v=fae14c3d"><b>🌗 Nyxara the Eclipse</b><small>Eclipse Dual-Wielder · Duality · Eclipse Ascendant · Armor ⇄ Swimsuit</small></button><button id="hpVes"><img src="img/ves_idle.jpg?v=fae9bc12"><b>🦇 Vespera the Nightwing</b><small>Nocturnal Sonic Valkyrie · Resonance · Nightwing Burst · Armor ⇄ Swimsuit</small></button><button id="hpJun"><img src="img/jun_idle.jpg?v=f5b61612"><b>🚀 Juno Kessler</b><small>Mech Pilot · Ion Drive · Heat · Redline Overdrive · Armor ⇄ Swimsuit</small></button><button id="hpKas"><img src="img/kas_idle.jpg?v=38714f23"><b>🎐 Kaede Suzushiro</b><small>Shrine Maiden Spirit Medium · Seals · Spirit Ascension · Armor ⇄ Swimsuit</small></button><button id="hpLyr"><img src="img/lyr_idle.jpg?v=869081c7"><b>🦅 Lyra Windmere</b><small>Falconer Beast Tamer · Bond &amp; Hawk Commands · Wildbond Ascendant · Armor ⇄ Swimsuit</small></button><button id="hpLys"><img src="img/lys_idle.jpg?v=1df55744"><b>🏴‍☠️ Captain Lysandra Rook</b><small>Pirate Captain · Black Powder · Black Flag Burst · Armor ⇄ Swimsuit</small></button><button id="hpVel"><img src="img/vel_idle.jpg?v=1725649d"><b>☠ Velmira Graves</b><small>Grave Reaper · Souls · Reaper Ascension · Armor ⇄ Swimsuit</small></button><button id="hpEth"><img src="img/eth_portrait.jpg"><b>🎯 Ethan Vance</b><small>Guest fighter · White Horizon rifle knight · Tip: alternate Aegis Round &amp; Whitewing Intercept, Dawnwall below ~65% HP or vs a charge, Survival Mode as soon as it's ready</small></button></div><button id="hpDakAlt" onclick="setDakAlt(!DALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a2030;color:#ffe08a;font-size:15px">🎨 Dakota outfit ⇄</button><button id="hpEloAlt" onclick="eloNextAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8c0ff;background:#22182e;color:#ffe8f0;font-size:15px">🎨 Elowen outfit ⇄</button><button id="hpAurAlt" onclick="setAurAlt(!AALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c9a24a;background:#1a1830;color:#ffe08a;font-size:15px">🎨 Aurelia outfit ⇄</button><button id="hpNoiAlt" onclick="setNoAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">🎨 Noire outfit ⇄</button><button id="hpNoiSer" onclick="setNoSer(!NSER)" style="margin:0 0 6px;padding:8px 14px;border-radius:12px;border:1px solid #b48cff;background:#1a1030;color:#e0c8ff;font-size:15px">💢 Serious Mode ⇄</button><button id="hpMnaAlt" onclick="setMnaAlt(!MALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #5eecc0;background:#102820;color:#c8ffe8;font-size:15px">🎨 Mana outfit: Armor ⇄</button><button id="hpNocAlt" onclick="setNocAlt(!NALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e23b4a;background:#2a1018;color:#ffd0d6;font-size:15px">🎨 Noctira outfit: Armor ⇄</button><button id="hpIsoAlt" onclick="setIsoAlt(!IALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #3c7ee0;background:#102038;color:#d4e6ff;font-size:15px">🎨 Isolde outfit: Armor ⇄</button><button id="hpStlKit" onclick="setStlKit(!SDAWN)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">⚔ Stellara kit: Onyx ⇄</button><button id="hpStlAlt" onclick="setStlAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #f0c44a;background:#2a1a08;color:#ffe9a8;font-size:15px">🎨 Stellara outfit: Armor ⇄</button><button id="hpEbnEdict" onclick="setEbnEdict(({'base':'rage','rage':'sov','sov':'base'})[EDICT]||'rage')" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">⛓ Ebonwing edict: Base Edict ⇄</button><button id="hpEbnAlt" onclick="setEbnAlt(!EALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Ebonwing outfit: Armor ⇄</button><button id="hpNyxAlt" onclick="cycleNyxOut()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c41e3a;background:#1a0a0c;color:#ffd0a8;font-size:15px">🎨 Nyxara outfit: Armor ⇄</button><button id="hpCelAlt" onclick="setCelAlt(!CALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #e8a0c0;background:#2a1020;color:#ffe0f0;font-size:15px">🎨 Celestine outfit: Armor ⇄</button><button id="hpSbeAlt" onclick="setSbeAlt(!SALT)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #4ec8ff;background:#0a1a33;color:#d8f4ff;font-size:15px">🎨 Sbella outfit: Tactical ⇄</button><button id="hpLumAlt" onclick="setLumAlt(LALT+1)" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #7dffb0;background:#0a2418;color:#dcffe9;font-size:15px">🎨 Lumina outfit: Armor ⇄</button><button id="hpEclAlt" onclick="setEclAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #ff6ad5;background:#2a0a2a;color:#ffd8f4;font-size:15px">🎨 Nyxara the Eclipse outfit: Armor ⇄</button><button id="hpVesAlt" onclick="setVesAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c85aff;background:#22082a;color:#f3d6ff;font-size:15px">🎨 Vespera outfit: Armor ⇄</button><button id="hpJunAlt" onclick="setJunAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #3fe0ff;background:#06283a;color:#d6f8ff;font-size:15px">🎨 Juno outfit: Armor ⇄</button><button id="hpKasAlt" onclick="setKasAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #8fd3ff;background:#0e1a33;color:#d8f0ff;font-size:15px">🎨 Kaede outfit: Armor ⇄</button><button id="hpLyrAlt" onclick="setLyrAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #9ad14b;background:#14240a;color:#e6ffc2;font-size:15px">🎨 Lyra outfit: Armor ⇄</button><button id="hpLysAlt" onclick="setLysAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #ffb347;background:#3a1a08;color:#ffe6c2;font-size:15px">🎨 Lysandra outfit: Armor ⇄</button><button id="hpVelAlt" onclick="setVelAlt()" style="margin:6px 0;padding:8px 14px;border-radius:12px;border:1px solid #c81e3a;background:#2a060c;color:#ffd6da;font-size:15px">🎨 Velmira outfit: Armor ⇄</button><button class="big" id="hpBack">◀ Back</button></div><div class="screen" id="hsolo"><div class="esTop" style="display:flex;justify-content:space-between;width:100%;align-items:center;gap:4px;flex-wrap:wrap"><button id="hsQuit" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">◀ Title</button><div style="display:flex;gap:4px;align-items:center"><button id="btlSpdBtn" title="Battle speed" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#7fe0ff;font-size:13px">▶1x</button><button id="btlSkipBtn" title="Skip cut-in FX" style="padding:5px 8px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:12px;opacity:.75">Skip FX</button></div><button id="hsStatB" style="padding:6px 10px;border-radius:10px;border:1px solid #c9a24a;background:#1b2440;color:#ffe08a;font-size:14px">📊 Status</button></div><div id="hsFoes"></div><div id="hsPicWrap"><div id="hsPic"></div><div id="hsBqBadge" title="Bouquet Drain">💐</div></div><div class="name" id="hsName"></div><div style="width:100%"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HP</span><span id="hsEhpT"></span></div><div class="esb"><i id="hsEhpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div id="hsEst"></div></div><div id="hsHero"><img id="hsImg"><div class="esI"><b></b> <span id="hsLv"></span><div class="lbl"><span>HP</span><span id="hsHpT"></span></div><div class="esb"><i id="hsHpB" style="background:linear-gradient(90deg,#e33,#f96)"></i></div><div class="lbl"><span>Ammo</span><span id="hsAmL" style="color:#ffb347"></span></div><div class="lbl"><span id="hsGN"></span><span id="hsGT"></span></div><div class="esb gseg"><i id="hsGB" style="background:#ffd27a"></i></div><div id="hsSt"></div></div></div><div id="hsPasW"><div id="hsPas" class="pasBar"></div><div id="hsPasTip"></div></div><button id="hsOSF" style="display:none"></button><div id="hsCmds"></div><div id="hsLog"></div></div><script>
 try{document.querySelector('.jsw').style.display='none'}catch(e){}
 // touch: fire click on touchend (no 300ms delay / works in webviews); preventDefault avoids double click
 document.addEventListener('touchend',e=>{const b=e.target.closest&&e.target.closest('button,.acard,.ev');if(b&&!b.disabled&&e.cancelable){e.preventDefault();b.click()}},{passive:false});
@@ -677,6 +677,176 @@ const GAL=[
  {n:'Swimsuit — Burst Bat Swarm',img:()=>VESIMG.sbswarm,el:'nightwing',r:'E',u:'Vespera outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Vespera the Nightwing','Burst Bat Swarm']]},
  {n:'Swimsuit — Burst Nightwing Dash',img:()=>VESIMG.sbdash,el:'nightwing',r:'E',u:'Vespera outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Vespera the Nightwing','Burst Nightwing Dash']]},
  {n:'Swimsuit — Burst Echoing Nightfall',img:()=>VESIMG.sbult,el:'nightwing',r:'L',u:'Vespera outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Vespera the Nightwing','Burst Echoing Nightfall']]},
+]],
+['🚀 Juno Kessler',[
+ {n:'Ion Drive — Stance',img:()=>JUNIMG.idle,el:'iondrive',r:'L',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Stance']]},
+ {n:'Ion Drive — Portrait',img:()=>JUNIMG.face,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Portrait']]},
+ {n:'Ion Drive — Ion Shot',img:()=>JUNIMG.shot,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Ion Shot']]},
+ {n:'Ion Drive — Thruster Dash',img:()=>JUNIMG.dash,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Thruster Dash']]},
+ {n:'Ion Drive — Coolant Vent',img:()=>JUNIMG.vent,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Coolant Vent']]},
+ {n:'Ion Drive — Rail Burst',img:()=>JUNIMG.rail,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Rail Burst']]},
+ {n:'Ion Drive — Skyfall Dive',img:()=>JUNIMG.ult,el:'iondrive',r:'L',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Skyfall Dive']]},
+ {n:'Ion Drive — Victory',img:()=>JUNIMG.win,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Victory']]},
+ {n:'Ion Drive — Burst Transform',img:()=>JUNIMG.btrans,el:'iondrive',r:'L',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Burst Transform']]},
+ {n:'Ion Drive — Burst Stance',img:()=>JUNIMG.bidle,el:'iondrive',r:'L',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Burst Stance']]},
+ {n:'Ion Drive — Burst Ion Shot',img:()=>JUNIMG.bshot,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Burst Ion Shot']]},
+ {n:'Ion Drive — Burst Thruster Dash',img:()=>JUNIMG.bdash,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Burst Thruster Dash']]},
+ {n:'Ion Drive — Burst Coolant Vent',img:()=>JUNIMG.bvent,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Burst Coolant Vent']]},
+ {n:'Ion Drive — Burst Rail Burst',img:()=>JUNIMG.brail,el:'iondrive',r:'E',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Burst Rail Burst']]},
+ {n:'Ion Drive — Burst Skyfall Dive',img:()=>JUNIMG.bult,el:'iondrive',r:'L',u:'Title → ⚔ Heroines → 🚀 Juno Kessler.',st:{Look:'Armor'},ab:[['Juno Kessler','Burst Skyfall Dive']]},
+]],
+['🏖 Juno Kessler — Summer',[
+ {n:'Swimsuit — Stance',img:()=>JUNIMG.sidle,el:'iondrive',r:'L',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Stance']]},
+ {n:'Swimsuit — Portrait',img:()=>JUNIMG.sface,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Portrait']]},
+ {n:'Swimsuit — Ion Shot',img:()=>JUNIMG.sshot,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Ion Shot']]},
+ {n:'Swimsuit — Thruster Dash',img:()=>JUNIMG.sdash,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Thruster Dash']]},
+ {n:'Swimsuit — Coolant Vent',img:()=>JUNIMG.svent,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Coolant Vent']]},
+ {n:'Swimsuit — Rail Burst',img:()=>JUNIMG.srail,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Rail Burst']]},
+ {n:'Swimsuit — Skyfall Dive',img:()=>JUNIMG.sult,el:'iondrive',r:'L',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Skyfall Dive']]},
+ {n:'Swimsuit — Victory',img:()=>JUNIMG.swin,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Victory']]},
+ {n:'Swimsuit — Burst Transform',img:()=>JUNIMG.sbtrans,el:'iondrive',r:'L',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Burst Transform']]},
+ {n:'Swimsuit — Burst Stance',img:()=>JUNIMG.sbidle,el:'iondrive',r:'L',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Burst Stance']]},
+ {n:'Swimsuit — Burst Ion Shot',img:()=>JUNIMG.sbshot,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Burst Ion Shot']]},
+ {n:'Swimsuit — Burst Thruster Dash',img:()=>JUNIMG.sbdash,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Burst Thruster Dash']]},
+ {n:'Swimsuit — Burst Coolant Vent',img:()=>JUNIMG.sbvent,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Burst Coolant Vent']]},
+ {n:'Swimsuit — Burst Rail Burst',img:()=>JUNIMG.sbrail,el:'iondrive',r:'E',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Burst Rail Burst']]},
+ {n:'Swimsuit — Burst Skyfall Dive',img:()=>JUNIMG.sbult,el:'iondrive',r:'L',u:'Juno outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Juno Kessler','Burst Skyfall Dive']]},
+]],
+['🎐 Kaede Suzushiro',[
+ {n:'Shrine Maiden — Stance',img:()=>KASIMG.idle,el:'spirit',r:'L',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Stance']]},
+ {n:'Shrine Maiden — Portrait',img:()=>KASIMG.face,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Portrait']]},
+ {n:'Shrine Maiden — Ofuda Flick',img:()=>KASIMG.ofuda,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Ofuda Flick']]},
+ {n:'Shrine Maiden — Bell Chime',img:()=>KASIMG.bell,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Bell Chime']]},
+ {n:'Shrine Maiden — Sacred Rope',img:()=>KASIMG.rope,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Sacred Rope']]},
+ {n:'Shrine Maiden — Purification',img:()=>KASIMG.purify,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Purification']]},
+ {n:'Shrine Maiden — Thousand Seals',img:()=>KASIMG.ult,el:'spirit',r:'L',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Thousand Seals']]},
+ {n:'Shrine Maiden — Victory',img:()=>KASIMG.win,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Victory']]},
+ {n:'Shrine Maiden — Spirit Ascension',img:()=>KASIMG.btrans,el:'spirit',r:'L',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Spirit Ascension']]},
+ {n:'Shrine Maiden — Burst Stance',img:()=>KASIMG.bidle,el:'spirit',r:'L',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Burst Stance']]},
+ {n:'Shrine Maiden — Burst Ofuda Flick',img:()=>KASIMG.bofuda,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Burst Ofuda Flick']]},
+ {n:'Shrine Maiden — Burst Bell Chime',img:()=>KASIMG.bbell,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Burst Bell Chime']]},
+ {n:'Shrine Maiden — Burst Sacred Rope',img:()=>KASIMG.brope,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Burst Sacred Rope']]},
+ {n:'Shrine Maiden — Burst Purification',img:()=>KASIMG.bpurify,el:'spirit',r:'E',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Burst Purification']]},
+ {n:'Shrine Maiden — Burst Thousand Seals',img:()=>KASIMG.bult,el:'spirit',r:'L',u:'Title → ⚔ Heroines → 🎐 Kaede Suzushiro.',st:{Look:'Armor'},ab:[['Kaede Suzushiro','Burst Thousand Seals']]},
+]],
+['🏖 Kaede Suzushiro — Summer',[
+ {n:'Swimsuit — Stance',img:()=>KASIMG.sidle,el:'spirit',r:'L',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Stance']]},
+ {n:'Swimsuit — Portrait',img:()=>KASIMG.sface,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Portrait']]},
+ {n:'Swimsuit — Ofuda Flick',img:()=>KASIMG.sofuda,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Ofuda Flick']]},
+ {n:'Swimsuit — Bell Chime',img:()=>KASIMG.sbell,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Bell Chime']]},
+ {n:'Swimsuit — Sacred Rope',img:()=>KASIMG.srope,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Sacred Rope']]},
+ {n:'Swimsuit — Purification',img:()=>KASIMG.spurify,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Purification']]},
+ {n:'Swimsuit — Thousand Seals',img:()=>KASIMG.sult,el:'spirit',r:'L',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Thousand Seals']]},
+ {n:'Swimsuit — Victory',img:()=>KASIMG.swin,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Victory']]},
+ {n:'Swimsuit — Spirit Ascension',img:()=>KASIMG.sbtrans,el:'spirit',r:'L',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Spirit Ascension']]},
+ {n:'Swimsuit — Burst Stance',img:()=>KASIMG.sbidle,el:'spirit',r:'L',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Burst Stance']]},
+ {n:'Swimsuit — Burst Ofuda Flick',img:()=>KASIMG.sbofuda,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Burst Ofuda Flick']]},
+ {n:'Swimsuit — Burst Bell Chime',img:()=>KASIMG.sbbell,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Burst Bell Chime']]},
+ {n:'Swimsuit — Burst Sacred Rope',img:()=>KASIMG.sbrope,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Burst Sacred Rope']]},
+ {n:'Swimsuit — Burst Purification',img:()=>KASIMG.sbpurify,el:'spirit',r:'E',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Burst Purification']]},
+ {n:'Swimsuit — Burst Thousand Seals',img:()=>KASIMG.sbult,el:'spirit',r:'L',u:'Kaede outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Kaede Suzushiro','Burst Thousand Seals']]},
+]],
+['🦅 Lyra Windmere',[
+ {n:'Wildbond — Stance',img:()=>LYRIMG.idle,el:'wildbond',r:'L',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Stance']]},
+ {n:'Wildbond — Portrait',img:()=>LYRIMG.face,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Portrait']]},
+ {n:'Wildbond — Talon Strike',img:()=>LYRIMG.talon,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Talon Strike']]},
+ {n:'Wildbond — Hawk Dive',img:()=>LYRIMG.dive,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Hawk Dive']]},
+ {n:'Wildbond — Call Back',img:()=>LYRIMG.call,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Call Back']]},
+ {n:'Wildbond — Whistle Feint',img:()=>LYRIMG.whistle,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Whistle Feint']]},
+ {n:'Wildbond — Sky Hunt',img:()=>LYRIMG.ult,el:'wildbond',r:'L',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Sky Hunt']]},
+ {n:'Wildbond — Victory',img:()=>LYRIMG.win,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Victory']]},
+ {n:'Wildbond — Burst Transform',img:()=>LYRIMG.btrans,el:'wildbond',r:'L',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Burst Transform']]},
+ {n:'Wildbond — Burst Stance',img:()=>LYRIMG.bidle,el:'wildbond',r:'L',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Burst Stance']]},
+ {n:'Wildbond — Burst Talon Strike',img:()=>LYRIMG.btalon,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Burst Talon Strike']]},
+ {n:'Wildbond — Burst Hawk Dive',img:()=>LYRIMG.bdive,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Burst Hawk Dive']]},
+ {n:'Wildbond — Burst Call Back',img:()=>LYRIMG.bcall,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Burst Call Back']]},
+ {n:'Wildbond — Burst Whistle Feint',img:()=>LYRIMG.bwhistle,el:'wildbond',r:'E',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Burst Whistle Feint']]},
+ {n:'Wildbond — Burst Sky Hunt',img:()=>LYRIMG.bult,el:'wildbond',r:'L',u:'Title → ⚔ Heroines → 🦅 Lyra Windmere.',st:{Look:'Armor'},ab:[['Lyra Windmere','Burst Sky Hunt']]},
+]],
+['🏖 Lyra Windmere — Summer',[
+ {n:'Swimsuit — Stance',img:()=>LYRIMG.sidle,el:'wildbond',r:'L',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Stance']]},
+ {n:'Swimsuit — Portrait',img:()=>LYRIMG.sface,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Portrait']]},
+ {n:'Swimsuit — Talon Strike',img:()=>LYRIMG.stalon,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Talon Strike']]},
+ {n:'Swimsuit — Hawk Dive',img:()=>LYRIMG.sdive,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Hawk Dive']]},
+ {n:'Swimsuit — Call Back',img:()=>LYRIMG.scall,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Call Back']]},
+ {n:'Swimsuit — Whistle Feint',img:()=>LYRIMG.swhistle,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Whistle Feint']]},
+ {n:'Swimsuit — Sky Hunt',img:()=>LYRIMG.sult,el:'wildbond',r:'L',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Sky Hunt']]},
+ {n:'Swimsuit — Victory',img:()=>LYRIMG.swin,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Victory']]},
+ {n:'Swimsuit — Burst Transform',img:()=>LYRIMG.sbtrans,el:'wildbond',r:'L',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Burst Transform']]},
+ {n:'Swimsuit — Burst Stance',img:()=>LYRIMG.sbidle,el:'wildbond',r:'L',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Burst Stance']]},
+ {n:'Swimsuit — Burst Talon Strike',img:()=>LYRIMG.sbtalon,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Burst Talon Strike']]},
+ {n:'Swimsuit — Burst Hawk Dive',img:()=>LYRIMG.sbdive,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Burst Hawk Dive']]},
+ {n:'Swimsuit — Burst Call Back',img:()=>LYRIMG.sbcall,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Burst Call Back']]},
+ {n:'Swimsuit — Burst Whistle Feint',img:()=>LYRIMG.sbwhistle,el:'wildbond',r:'E',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Burst Whistle Feint']]},
+ {n:'Swimsuit — Burst Sky Hunt',img:()=>LYRIMG.sbult,el:'wildbond',r:'L',u:'Lyra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Lyra Windmere','Burst Sky Hunt']]},
+]],
+['🏴‍☠️ Captain Lysandra Rook',[
+ {n:'Pirate Captain — Stance',img:()=>LYSIMG.idle,el:'blackpowder',r:'L',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Stance']]},
+ {n:'Pirate Captain — Portrait',img:()=>LYSIMG.face,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Portrait']]},
+ {n:'Pirate Captain — Cutlass Flourish',img:()=>LYSIMG.flourish,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Cutlass Flourish']]},
+ {n:'Pirate Captain — Boarding Hook',img:()=>LYSIMG.hook,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Boarding Hook']]},
+ {n:'Pirate Captain — Powder Keg',img:()=>LYSIMG.keg,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Powder Keg']]},
+ {n:'Pirate Captain — Broadside',img:()=>LYSIMG.broadside,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Broadside']]},
+ {n:'Pirate Captain — King\'s Ransom',img:()=>LYSIMG.ult,el:'blackpowder',r:'L',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','King\'s Ransom']]},
+ {n:'Pirate Captain — Victory',img:()=>LYSIMG.win,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Victory']]},
+ {n:'Pirate Captain — Black Flag Burst',img:()=>LYSIMG.btrans,el:'blackpowder',r:'L',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Black Flag Burst']]},
+ {n:'Pirate Captain — Burst Stance',img:()=>LYSIMG.bidle,el:'blackpowder',r:'L',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Burst Stance']]},
+ {n:'Pirate Captain — Burst Cutlass Flourish',img:()=>LYSIMG.bflourish,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Burst Cutlass Flourish']]},
+ {n:'Pirate Captain — Burst Boarding Hook',img:()=>LYSIMG.bhook,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Burst Boarding Hook']]},
+ {n:'Pirate Captain — Burst Powder Keg',img:()=>LYSIMG.bkeg,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Burst Powder Keg']]},
+ {n:'Pirate Captain — Burst Broadside',img:()=>LYSIMG.bbroadside,el:'blackpowder',r:'E',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Burst Broadside']]},
+ {n:'Pirate Captain — Burst King\'s Ransom',img:()=>LYSIMG.bult,el:'blackpowder',r:'L',u:'Title → ⚔ Heroines → 🏴‍☠️ Captain Lysandra Rook.',st:{Look:'Armor'},ab:[['Captain Lysandra Rook','Burst King\'s Ransom']]},
+]],
+['🏖 Captain Lysandra Rook — Summer',[
+ {n:'Swimsuit — Stance',img:()=>LYSIMG.sidle,el:'blackpowder',r:'L',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Stance']]},
+ {n:'Swimsuit — Portrait',img:()=>LYSIMG.sface,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Portrait']]},
+ {n:'Swimsuit — Cutlass Flourish',img:()=>LYSIMG.sflourish,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Cutlass Flourish']]},
+ {n:'Swimsuit — Boarding Hook',img:()=>LYSIMG.shook,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Boarding Hook']]},
+ {n:'Swimsuit — Powder Keg',img:()=>LYSIMG.skeg,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Powder Keg']]},
+ {n:'Swimsuit — Broadside',img:()=>LYSIMG.sbroadside,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Broadside']]},
+ {n:'Swimsuit — King\'s Ransom',img:()=>LYSIMG.sult,el:'blackpowder',r:'L',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','King\'s Ransom']]},
+ {n:'Swimsuit — Victory',img:()=>LYSIMG.swin,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Victory']]},
+ {n:'Swimsuit — Black Flag Burst',img:()=>LYSIMG.sbtrans,el:'blackpowder',r:'L',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Black Flag Burst']]},
+ {n:'Swimsuit — Burst Stance',img:()=>LYSIMG.sbidle,el:'blackpowder',r:'L',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Burst Stance']]},
+ {n:'Swimsuit — Burst Cutlass Flourish',img:()=>LYSIMG.sbflourish,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Burst Cutlass Flourish']]},
+ {n:'Swimsuit — Burst Boarding Hook',img:()=>LYSIMG.sbhook,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Burst Boarding Hook']]},
+ {n:'Swimsuit — Burst Powder Keg',img:()=>LYSIMG.sbkeg,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Burst Powder Keg']]},
+ {n:'Swimsuit — Burst Broadside',img:()=>LYSIMG.sbbroadside,el:'blackpowder',r:'E',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Burst Broadside']]},
+ {n:'Swimsuit — Burst King\'s Ransom',img:()=>LYSIMG.sbult,el:'blackpowder',r:'L',u:'Lysandra outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Captain Lysandra Rook','Burst King\'s Ransom']]},
+]],
+['☠ Velmira Graves',[
+ {n:'Grave Reaper — Stance',img:()=>VELIMG.idle,el:'soul',r:'L',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Stance']]},
+ {n:'Grave Reaper — Portrait',img:()=>VELIMG.face,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Portrait']]},
+ {n:'Grave Reaper — Scythe Arc',img:()=>VELIMG.arc,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Scythe Arc']]},
+ {n:'Grave Reaper — Soul Reap',img:()=>VELIMG.reap,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Soul Reap']]},
+ {n:'Grave Reaper — Grave Lantern',img:()=>VELIMG.lantern,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Grave Lantern']]},
+ {n:'Grave Reaper — Wither',img:()=>VELIMG.wither,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Wither']]},
+ {n:'Grave Reaper — Last Rites',img:()=>VELIMG.ult,el:'soul',r:'L',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Last Rites']]},
+ {n:'Grave Reaper — Victory',img:()=>VELIMG.win,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Victory']]},
+ {n:'Grave Reaper — Ascension Transform',img:()=>VELIMG.btrans,el:'soul',r:'L',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Reaper Ascension']]},
+ {n:'Grave Reaper — Ascension Stance',img:()=>VELIMG.bidle,el:'soul',r:'L',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Ascension Stance']]},
+ {n:'Grave Reaper — Ascension Scythe Arc',img:()=>VELIMG.barc,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Ascension Scythe Arc']]},
+ {n:'Grave Reaper — Ascension Soul Reap',img:()=>VELIMG.breap,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Ascension Soul Reap']]},
+ {n:'Grave Reaper — Ascension Grave Lantern',img:()=>VELIMG.blantern,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Ascension Grave Lantern']]},
+ {n:'Grave Reaper — Ascension Wither',img:()=>VELIMG.bwither,el:'soul',r:'E',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Ascension Wither']]},
+ {n:'Grave Reaper — Ascension Last Rites',img:()=>VELIMG.bult,el:'soul',r:'L',u:'Title → ⚔ Heroines → ☠ Velmira Graves.',st:{Look:'Armor'},ab:[['Velmira Graves','Ascension Last Rites']]},
+]],
+['🏖 Velmira Graves — Summer',[
+ {n:'Swimsuit — Stance',img:()=>VELIMG.sidle,el:'soul',r:'L',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Stance']]},
+ {n:'Swimsuit — Portrait',img:()=>VELIMG.sface,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Portrait']]},
+ {n:'Swimsuit — Scythe Arc',img:()=>VELIMG.sarc,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Scythe Arc']]},
+ {n:'Swimsuit — Soul Reap',img:()=>VELIMG.sreap,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Soul Reap']]},
+ {n:'Swimsuit — Grave Lantern',img:()=>VELIMG.slantern,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Grave Lantern']]},
+ {n:'Swimsuit — Wither',img:()=>VELIMG.swither,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Wither']]},
+ {n:'Swimsuit — Last Rites',img:()=>VELIMG.sult,el:'soul',r:'L',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Last Rites']]},
+ {n:'Swimsuit — Victory',img:()=>VELIMG.swin,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Victory']]},
+ {n:'Swimsuit — Ascension Transform',img:()=>VELIMG.sbtrans,el:'soul',r:'L',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Reaper Ascension']]},
+ {n:'Swimsuit — Ascension Stance',img:()=>VELIMG.sbidle,el:'soul',r:'L',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Ascension Stance']]},
+ {n:'Swimsuit — Ascension Scythe Arc',img:()=>VELIMG.sbarc,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Ascension Scythe Arc']]},
+ {n:'Swimsuit — Ascension Soul Reap',img:()=>VELIMG.sbreap,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Ascension Soul Reap']]},
+ {n:'Swimsuit — Ascension Grave Lantern',img:()=>VELIMG.sblantern,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Ascension Grave Lantern']]},
+ {n:'Swimsuit — Ascension Wither',img:()=>VELIMG.sbwither,el:'soul',r:'E',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Ascension Wither']]},
+ {n:'Swimsuit — Ascension Last Rites',img:()=>VELIMG.sbult,el:'soul',r:'L',u:'Velmira outfit button; Summer Event.',st:{Look:'Swimsuit'},ab:[['Velmira Graves','Ascension Last Rites']]},
 ]],
  ['🎯 Ethan',[
  {n:'Ethan "Sureshot" Vance',img:()=>ETHI,el:'gun',r:'R',u:'Joins after the duel; leads in Ethan-led campaign mode, and is a playable heroine.',st:{HP:'110 + 22/Lv',ATK:'12 + 4/Lv (campaign ally)',DEF:'5 + 2/Lv',MP:'30 + 6/Lv (campaign ally)',Crit:'35% (×2)',Ammo:'5'},ab:[['Overwatch','Counter-shot ×1.2 when the enemy moves (1 ammo)'],['Cover','½ damage, 35% dodge for a turn'],['Reload','Refill 5 rounds, +6 MP']]},
@@ -1383,7 +1553,7 @@ let HS=null;
 function hsStats(){const L=HS.lvl;return {mhp:HS&&HS.id=='aur'?AURKIT.hp0+AURKIT.hpL*L:110+24*L,atk:14+4*L,def:4+2*L,spd:14+L}}
 function hsPick(){hsModeReset();show('hpick')}
 function hsStart(id){HS=SUMSEL>=0?{id,lvl:SUM_LV[SUMSEL],stage:SUMSEL,sum:1}:{id,lvl:3,stage:0};SUMSEL=-1;const s=hsStats();HS.hp=s.mhp;hsNext()}
-async function hsNext(){const D=HEROS[HS.id];if(HS.sum){if(HS.id=='sig'&&HS.stage==10)HS.rv=sigRivPick();const HT={sig:SIG_TALK,noi:NOI_TALK,dak:DAK_TALK,sky:SKY_TALK,ser:SER_TALK,han:HAN_TALK,mor:MOR_TALK,aur:AUR_TALK,elo:ELO_TALK,lum:window.LUM_TALK,ecl:window.ECL_TALK,ves:window.VES_TALK};const T=HT[HS.id];await story(`🏖 Summer Event — Fight ${HS.stage+1}/${SUM_FOES.length}`,(T&&T[HS.stage]?T[HS.stage]:SUM_TALK[HS.stage])(D));return hsBattle()}await story(`${D.n} — Fight ${HS.stage+1}/${HS_FOES.length}`,HS.stage==0?D.intro:[['Narrator',D.face,`The road goes on. Next: ${HS_FOES[HS.stage].n}.`]]);hsBattle()}
+async function hsNext(){const D=HEROS[HS.id];if(HS.sum){if(HS.id=='sig'&&HS.stage==10)HS.rv=sigRivPick();const HT={sig:SIG_TALK,noi:NOI_TALK,dak:DAK_TALK,sky:SKY_TALK,ser:SER_TALK,han:HAN_TALK,mor:MOR_TALK,aur:AUR_TALK,elo:ELO_TALK,lum:window.LUM_TALK,ecl:window.ECL_TALK,ves:window.VES_TALK,jun:window.JUN_TALK,kas:window.KAS_TALK,lyr:window.LYR_TALK,lys:window.LYS_TALK,vel:window.VEL_TALK};const T=HT[HS.id];await story(`🏖 Summer Event — Fight ${HS.stage+1}/${SUM_FOES.length}`,(T&&T[HS.stage]?T[HS.stage]:SUM_TALK[HS.stage])(D));return hsBattle()}await story(`${D.n} — Fight ${HS.stage+1}/${HS_FOES.length}`,HS.stage==0?D.intro:[['Narrator',D.face,`The road goes on. Next: ${HS_FOES[HS.stage].n}.`]]);hsBattle()}
 function hsBattle(){if(HS.r42Look)delete HS.r42Look;HS.dakW=0;HS.bwSsh=0;HS.smeWon=0;const T0=sigRivT()||hsF()[HS.stage],TL=Array.isArray(T0)?T0:[T0],t=TL[0],D=HEROS[HS.id];if(HS.sum||HS.vs){if(HS.sum)HS.lvl=SUM_LV[HS.stage];HS.foes=TL.map(hsMkFoe);if(HS.sum&&HS.id=='sig')HS.foes.forEach(f=>{if(f.k=='ssig')f.n='Mirror Sigrún'});HS.tgt=0;E=HS.foes[0]}else{HS.foes=null;E=Object.assign({},t,{mhp:t.hp,hp:t.hp,charging:0,atkBuf:0,dr:0,bleed:0,burn:0,dburn:0,rpt:0,pld:0})}const s=hsStats();Object.assign(HS,{leU:0,leH:0,dmhU:0,arU:0,uoU:0,agFt:null,fr:{},hp:s.mhp,ammo:6,cst:0,qdc:0,g:0,dead:0,os:0,osUsed:0,osT:0,osFull:0,ls:0,stun:0,crits:DOS.carry&&HS.id=='dak'?(HS.cBank||0):0,nova:0,ash:0,bm:0,bmN:0,ae:0,aeT:0,aeUsed:0,nr:0,vm:0,vmT:0,vmUsed:0,lsN:0,sh:0,sv:0,svT:0,svUsed:0,svA:0,svBank:0,sb:0,oh:0,od:0,slip:0,bN:0,gFull:0,sbr:0,st:0,stT:0,stU:0,ssU:0,pfU:0,sg:0,sp:0,weak:0,jt:0,ms:0,swt:0,hb:0,hbT:0,hbU:0,ice:0,iceT:0,iceU:0,thaw:0,agd:0,agL:0,ret:0,gj:0,rsv:0,unH:0,sgT:0,tc:0,tc3:0,fc:0,fh:0,scat:0,veil:0,ht:0,htT:0,la:0,laT:0,laU:0,ad:0,ebb:0,avalon:0,avalonFree:0,avalonG:0,avPow:0,avCur:0,avHold:0,pr:0,prT:0,kok:0,kokT:0,kokU:0,cal:0,exh:0,ia:1,lace:0,waltz:0,lg:0,lgG:0,bq:0,bqT:0,wp:0,wpT:0,wpU:0,ev:0,vf:0,vsHit:0,busy:0});
 $('hsPic').innerHTML=SVG[t.k]||'';$('hsName').textContent=t.n+(t.boss?' 👑':'');$('hsLog').innerHTML='';$('hsHero').querySelector('b').textContent=D.n;
 $('hsCmds').innerHTML=D.cmds.map(([k,n,d])=>`<button data-hs="${k}">${n}<small>${d}</small></button>`).join('');$('hsCmds').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
@@ -1496,12 +1666,13 @@ if(HS.id=='han'){if(HS.ms){const nh=m.hits||1;hsPop('hsHero','PARRY'+(nh>1?' ×'
 if(HS.id=='lum'&&window.lumDodge&&window.lumDodge(m))return;
 if(HS.id=='ecl'&&window.eclDodge&&window.eclDodge(m))return;
 if(HS.id=='ves'&&window.vesDodge&&window.vesDodge(m))return;
+if(HS.id=='lyr'&&window.lyrDodge&&window.lyrDodge(m))return;
 let d=0;for(let hi=0;hi<(m.hits||1);hi++)d+=Math.max(1,Math.round(E.atk*m.p*(E.atkBuf?1.3:1)*(E.am||1)*(E.lk>0?1.25:1)*(E.asc2?1.2:1)*rnd(90,110)/100-s.def/2));const hx=m.holy&&HS.vm;if(hx)d*=2;const brn=E.burn>0||E.dburn>0;if(brn)d=Math.max(1,Math.round(d*NB.half));if(HS.id=='han'&&HS.scat)d=Math.round(d*1.2);if(HS.id=='ser'&&HS.sg)d=Math.max(1,Math.round(d/2));if(HS.id=='han'&&m.sure)d=Math.max(1,Math.round(d*.5));if(HS.id=='mor'&&m.sure)d=Math.max(1,Math.round(d*.7));if(HS.id=='sky'&&m.sure){const pp=(HS.g>=50&&!HS.oh)?.6:1,sl=(skH||HS.slip>0)?(HS.sv?0.45:0.6):1;d=Math.max(1,Math.round(d*Math.min(pp,sl)))}if(skH){const sh2=Math.min(Math.round(d*.5),Math.max(0,Math.round(SKY.abCap*s.mhp)-(HS.abB||0)));d=Math.max(1,d-Math.round(d*.5));HS.abB=(HS.abB||0)+sh2;hsLog(`🌀 Slipstream bends ${m.n} — can't dodge it, but she rides half the blow (½ damage) · 🌀 +${sh2} stored for Afterburner (${HS.abB})${HS.slip?` (${HS.slip} left)`:''}`,'h')}let sgB=0;if(HS.id=='sig'&&HS.agd){const r=Math.min(.95,(HS.ice?SIGK.agI:HS.thaw?SIGK.agT:SIGK.ag)+(m.charge?SIGK.agC:0));const sgN=Math.round(d*r),agX=!!m.charge;sgB=agX?d:sgN;d=agX?0:Math.max(1,d-sgB);HS.ret=Math.min(Math.round(s.mhp*SIGK.retCap),(HS.ret||0)+Math.round(sgN*SIGK.retM*(agX?2:1)));if(agX){const agh=Math.min(s.mhp-HS.hp,Math.round(s.mhp*SIGK.agF));if(agh>0){HS.hp+=agh;setTimeout(()=>hsPop('hsHero','+'+agh,'#7f7'),350)}hsLog(`🛡 PERFECT AEGIS — the charged ${m.n} breaks on her shield: 0 damage${agh>0?`, heals <b>${agh}</b>`:''}, ⚜ Retribution ×2!`,'h')}HS.g=Math.min(GMAX,HS.g+SIGK.agV);if(SIGK.unl=='chg'&&m.charge)sigRsv('Aegis Guard stopped '+m.n);if(SIGK.unl=='ret'&&HS.ret>=s.mhp*SIGK.unR)sigRsv('⚜ Retribution reached '+HS.ret)}if(HS.id=='sig'&&!HS.agd&&HS.agE){HS.agE=0;d=Math.max(1,Math.round(d*.45))}let veilB=0;if(HS.id=='mor'&&HS.veil){veilB=Math.round(d*MORKIT.veilBlock);d=Math.max(1,d-veilB);const gAdd=Math.min(40,Math.round(veilB/(s.mhp*MORKIT.veilDepthDiv)));HS.g=Math.min(GMAX,HS.g+gAdd);HS.veilG=(HS.veilG||0)+gAdd;if(veilB>0){morRiptide(1);if(!HS.veilCt&&E&&E.hp>0){HS.veilCt=1;const cd=morBeast(.5,{nort:1});hsLog(`🐉 Riptide Ward — the Leviathan bites back: <b>${cd}</b> · 🌊 Riptide ×${E.rpt}`,'h')}}if(MORKIT.veilHealPerHit>0&&veilB>0){const vh=Math.min(s.mhp-HS.hp,Math.round(s.mhp*MORKIT.veilHealPerHit));if(vh>0){HS.hp+=vh;hsPop('hsHero','+'+vh,'#7f7');hsLog(`🌊 Tideveil mend <b>${vh}</b>`,'h')}}}
 if(HS.id=='aur'&&(m.sure||m.charge))d=Math.max(1,Math.round(d*.7));let avB=0;if(HS.id=='aur'&&HS.avalon){avB=Math.round(d*AURKIT.avBlock);d=Math.max(1,d-avB);const gAdd=Math.min(AURKIT.avManaCap- (HS.avalonG||0), Math.round(avB/(s.mhp*AURKIT.avManaDiv)));if(gAdd>0){HS.g=Math.min(GMAX,HS.g+gAdd);HS.avalonG=(HS.avalonG||0)+gAdd}}
 let lgB=0;if(HS.id=='elo'&&HS.lg){lgB=Math.round(d*ELOKIT.lgBlock);d=Math.max(1,d-lgB);const gAdd=Math.min(ELOKIT.lgVowCap-(HS.lgG||0), Math.round(lgB/(s.mhp*0.025)));if(gAdd>0){HS.g=Math.min(GMAX,HS.g+gAdd);HS.lgG=(HS.lgG||0)+gAdd}}
 if(HS.id=='elo'&&HS.wp){d=Math.max(1,Math.round(d*ELOKIT.wpTaken))}
 if(HS.id=='elo'&&(m.sure||m.charge)&&d>0){d=Math.max(1,Math.round(d*.55));hsPop('hsHero','VEIL STEP','#ffe8b0');hsLog('💃 Veil Step softens '+m.n+' (45% negated, rest to Lace first)','h')}if(HS.id=='elo'&&(HS.lace||0)>0&&d>0){const ab=Math.min(HS.lace,d);HS.lace-=ab;d-=ab;if(ab)hsPop('hsHero','🕸'+ab,'#ffe8b0')}
-if(HS.id=='elo'&&!HS.lg&&!HS.vsHit&&d>0){HS.vsHit=1;HS.g=Math.min(GMAX,HS.g+ELOKIT.softenVow)}if(HS.id=='sig'&&SIGK.unl=='hits'&&!HS.rsv){HS.unH+=(m.hits||1);if(HS.unH>=SIGK.unN){HS.unH=0;sigRsv(SIGK.unN+' hits taken')}}if(HS.id=='sbe'&&HS.sbe&&HS.sbe.ab&&d>0){const mit=(window.SBEK&&SBEK.abMit)||0;if(mit)d=Math.max(1,Math.round(d*(1-mit)))}if(HS.id=='lum'&&d>0&&window.lumTaken)d=Math.max(1,Math.round(d*window.lumTaken()));if(HS.id=='ves'&&d>0&&window.vesTaken)d=Math.max(1,Math.round(d*window.vesTaken(m)));let ab=0;if(HS.sh){ab=Math.min(HS.sh,d);HS.sh-=ab;d-=ab}if(HS.id=='aur'&&!HS.uoU&&d>=HS.hp&&HS.hp>1){HS.uoU=1;d=HS.hp-1;const rh=Math.round(hsStats().mhp*.30);HS.hp=Math.min(hsStats().mhp,HS.hp+rh);HS.g=Math.max(HS.g,100);hsLog(`👑 UNDYING OATH — the King of Knights refuses to fall: survives, heals ${rh}, Mana 100!`,'s')}if(HS.id=='mor'&&!HS.arU&&d>=HS.hp&&HS.hp>1){HS.arU=1;d=HS.hp-1;const rh=Math.round(hsStats().mhp*.25);HS.hp=Math.min(hsStats().mhp,HS.hp+rh);HS.g=Math.max(HS.g,100);hsLog(`🐉 ABYSSAL REBIRTH — the Leviathan drags her back from the deep: survives, heals ${rh}, Depth 100!`,'s')}if(HS.id=='dak'&&!HS.dmhU&&d>=HS.hp&&HS.hp>1){HS.dmhU=1;d=HS.hp-1;const dh=Math.round(hsStats().mhp*.2);HS.hp=Math.min(hsStats().mhp,HS.hp+dh)-0;E.bleed=Math.max(E.bleed||0,3);HS.dead=1;HS.ammo=6;hsLog(`🂡 DEAD MAN’S HAND — she won't fold: survives, heals ${dh}, 🩸 Bleed 3t, full Ammo, 🎯 Deadeye ready!`,'s')}if(HS.ae&&d>=HS.hp){d=HS.hp-1;hsLog('🌘 UNBROKEN — she will not fall while the eclipse burns.','s')}let ssT=0;if(HS.id=='sky'&&!HS.pfU&&d>=HS.hp&&HS.hp>1){HS.pfU=1;d=HS.hp-1;HS.g=Math.max(HS.g,100);hsLog('🏁 PHOTO FINISH — Skye refuses to lose by a nose (1 HP, Boost 100%)!','s')}if(HS.id=='ser'&&!HS.ssU&&d>=HS.hp){HS.ssU=1;d=HS.hp-1;ssT=1;hsLog('🕊 STEADFAST SAINT — she refuses to fall (1 HP)!','s')}if(d>=HS.hp&&HS.os&&!HS.ls){HS.ls=1;d=HS.hp-1;hsLog('⭐ LAST STAND — Dakota refuses to fall (1 HP)!','s')}if(d>=HS.hp&&HS.id=='noi'&&!HS.leU){HS.leU=1;d=HS.hp-1;HS.leH=Math.round(s.mhp*.25);E.burn=Math.max(E.burn||0,2);hsLog('🖤 LAST EMBER — black flame refuses to let her fall! (1 HP → +25% HP, foe 🔥 Burn 2t)','s')}
+if(HS.id=='elo'&&!HS.lg&&!HS.vsHit&&d>0){HS.vsHit=1;HS.g=Math.min(GMAX,HS.g+ELOKIT.softenVow)}if(HS.id=='sig'&&SIGK.unl=='hits'&&!HS.rsv){HS.unH+=(m.hits||1);if(HS.unH>=SIGK.unN){HS.unH=0;sigRsv(SIGK.unN+' hits taken')}}if(HS.id=='sbe'&&HS.sbe&&HS.sbe.ab&&d>0){const mit=(window.SBEK&&SBEK.abMit)||0;if(mit)d=Math.max(1,Math.round(d*(1-mit)))}if(HS.id=='lum'&&d>0&&window.lumTaken)d=Math.max(1,Math.round(d*window.lumTaken()));if(HS.id=='ves'&&d>0&&window.vesTaken)d=Math.max(1,Math.round(d*window.vesTaken(m)));if(HS.id=='kas'&&d>0&&window.kasTaken)d=Math.max(1,Math.round(d*window.kasTaken()));if(HS.id=='lyr'&&d>0&&window.lyrTaken)d=Math.max(1,Math.round(d*window.lyrTaken(m)));if(HS.id=='vel'&&d>0&&window.velTaken)d=Math.max(1,Math.round(d*window.velTaken(m)));let ab=0;if(HS.sh){ab=Math.min(HS.sh,d);HS.sh-=ab;d-=ab}if(HS.id=='aur'&&!HS.uoU&&d>=HS.hp&&HS.hp>1){HS.uoU=1;d=HS.hp-1;const rh=Math.round(hsStats().mhp*.30);HS.hp=Math.min(hsStats().mhp,HS.hp+rh);HS.g=Math.max(HS.g,100);hsLog(`👑 UNDYING OATH — the King of Knights refuses to fall: survives, heals ${rh}, Mana 100!`,'s')}if(HS.id=='mor'&&!HS.arU&&d>=HS.hp&&HS.hp>1){HS.arU=1;d=HS.hp-1;const rh=Math.round(hsStats().mhp*.25);HS.hp=Math.min(hsStats().mhp,HS.hp+rh);HS.g=Math.max(HS.g,100);hsLog(`🐉 ABYSSAL REBIRTH — the Leviathan drags her back from the deep: survives, heals ${rh}, Depth 100!`,'s')}if(HS.id=='dak'&&!HS.dmhU&&d>=HS.hp&&HS.hp>1){HS.dmhU=1;d=HS.hp-1;const dh=Math.round(hsStats().mhp*.2);HS.hp=Math.min(hsStats().mhp,HS.hp+dh)-0;E.bleed=Math.max(E.bleed||0,3);HS.dead=1;HS.ammo=6;hsLog(`🂡 DEAD MAN’S HAND — she won't fold: survives, heals ${dh}, 🩸 Bleed 3t, full Ammo, 🎯 Deadeye ready!`,'s')}if(HS.ae&&d>=HS.hp){d=HS.hp-1;hsLog('🌘 UNBROKEN — she will not fall while the eclipse burns.','s')}let ssT=0;if(HS.id=='sky'&&!HS.pfU&&d>=HS.hp&&HS.hp>1){HS.pfU=1;d=HS.hp-1;HS.g=Math.max(HS.g,100);hsLog('🏁 PHOTO FINISH — Skye refuses to lose by a nose (1 HP, Boost 100%)!','s')}if(HS.id=='ser'&&!HS.ssU&&d>=HS.hp){HS.ssU=1;d=HS.hp-1;ssT=1;hsLog('🕊 STEADFAST SAINT — she refuses to fall (1 HP)!','s')}if(d>=HS.hp&&HS.os&&!HS.ls){HS.ls=1;d=HS.hp-1;hsLog('⭐ LAST STAND — Dakota refuses to fall (1 HP)!','s')}if(HS.id=='vel'&&window.velLethal)d=window.velLethal(d);if(d>=HS.hp&&HS.id=='noi'&&!HS.leU){HS.leU=1;d=HS.hp-1;HS.leH=Math.round(s.mhp*.25);E.burn=Math.max(E.burn||0,2);hsLog('🖤 LAST EMBER — black flame refuses to let her fall! (1 HP → +25% HP, foe 🔥 Burn 2t)','s')}
 HS.hp=Math.max(0,HS.hp-d);if(HS.leH&&HS.hp>0){HS.hp=Math.min(s.mhp,HS.hp+HS.leH);setTimeout(()=>hsPop('hsHero','+'+HS.leH,'#7f7'),350);HS.leH=0}let avH=0;if(avB&&HS.hp>0){avH=Math.min(s.mhp-HS.hp,Math.round(avB*AURKIT.avHealBlk));HS.hp+=avH;if(avH)setTimeout(()=>hsPop('hsHero','+'+avH,'#7f7'),350);HS.avPow=Math.min(AURKIT.avPowCap,(HS.avPow||0)+AURKIT.avPow)}HS.g=Math.min(GMAX,HS.g+20+(HS.id=='sky'?SKY.hitB:0));hsPop('hsHero',(sgB?'🛡 ':veilB?'🌊 ':avB?'🛡 ':lgB?'🕸 ':'')+(hx?'HOLY x2 ':'')+d,hx?'#ffd700':m.ice?'#9df':'#f55');anim($('hsHero'),'shake');hsLog(`${m.holy?'✨ ':m.ice?'❄ ':''}${E.n} ${m.msg||'uses '+m.n}${m.holy?' (holy)':m.ice?' (ice)':''}! <b>${d}</b> damage.${brn?' (🔥 burning — ½ damage)':''}${hx?' <b style="color:#ffd700">HOLY x2 — the vampire burns!</b>':''}${ab?` (🛡 shield absorbed ${ab})`:''}${sgB?` (🛡 Aegis blocked ${sgB} → ⚜ Retribution ${HS.ret})`:''}${veilB?` (🌊 Tideveil blocked ${veilB} → +Depth)`:''}${avB?` (🛡 Avalon blocked ${avB}${avH?` → healed <b>${avH}</b>`:''} · ⚔ Riposte +${Math.round(100*(HS.avPow||0))}%)`:''}`,'e');if(HS.foes&&m.ven&&d>0){E.ven=3;E.venD=Math.max(1,Math.round(E.atk*m.ven));hsLog(`☠ Venom! ${E.venD} damage per turn for 3 turns.`,'e')}if(HS.foes&&(E.asc2||E.lk>0)&&d>0){const h=Math.min(E.mhp-E.hp,Math.round(d*.15));if(h){E.hp+=h;hsLog(`🪽 ${E.n} drains ${h} HP.`,'e')}}if(m.drain){const h=Math.round(d/2);E.hp=Math.min(E.mhp,E.hp+h);hsLog(`It drains ${h} HP.`,'e')}if(HS.ae&&E.hp>0&&HS.hp>0){const c=hsHit(1,{col:'#ccc'});const db=noiDB();hsLog(`🌫 Eclipse Ash Dance counter: <b>${c}</b>${db}`,'h')}if(HS.id=='ser'){if(m.drain&&!HS.st){HS.weak=2;hsLog('💔 Weakened — her punches −20% for 2 turns.','e')}if(ssT&&!HS.stU){serSaint(1);await wait(500)}if((HS.sg||HS.st)&&E.hp>0&&HS.hp>0){const c=hsHit(.8,{col:'#ffe08a'});if(!HS.ctrSpl){HS.ctrSpl=1;adSplash(ASCT,'👊 HOLY COUNTER')}hsLog(`${HS.st?'🌊 Saint':'🛡 Sacred Guard'} counter — holy punch: <b>${c}</b>`,'h')}}if(sgB&&m.charge&&HS.id=='sig'&&HS.hp>0){adSplash(SIGAR,'🛡 REPELLED — '+m.n+' bounces off the barrier!',1);await wait(300)}hsUpd();await wait(300)}
 async function hsWin(){HS.busy=1;if(HS.id=='dak'&&DOS.carry)HS.cBank=HS.crits;HS.dakW=HS.id=='dak'&&!!HS.os;HS.ae=0;HS.os=0;HS.vm=0;HS.sh=0;HS.sv=0;HS.oh=0;HS.od=0;HS.st=0;HS.sp=0;HS.prayLk=0;HS.sg=0;HS.weak=0;HS.hb=0;HS.scat=0;HS.ms=0;HS.swt=0;const D=HEROS[HS.id];hsLog(`${E.n} is down.`,'s');hsUpd();if((HS.sum||HS.vs)&&E.k=='dvalk'&&SUMSA.dvdef)await enSplash('🖤 Dark Valkyrie — Defeated',1800,SUMSA.dvdef);await wait(700);const o=hsStats();HS.lvl++;const n=hsStats();const last=HS.stage>=hsF().length-1;
 if(HS.vs&&HS.foe=='dk'){try{const b=+localStorage.getItem('vrpg_vsdk_'+HS.id)||0;if(VS_DK_T>b)localStorage.setItem('vrpg_vsdk_'+HS.id,VS_DK_T)}catch(e){}}if(HS.vs)await story('⚔ VS — Victory',[[HEROS[HS.id].n,HEROS[HS.id].img,`Beat ${E.n}. Good fight.`],['Narrator',HEROS[HS.id].face,'Exhibition only — no festival progress.']]);else if(HS.sum)await story(last?'🏖 Summer Event — Clear!':`🏖 Summer Event — Fight ${HS.stage+1} cleared`,(last&&CLEARS[HS.id])?(typeof CLEARS[HS.id]=="function"?CLEARS[HS.id]():CLEARS[HS.id]):[[D.n,D.img,last?'Even the Dark Valkyrie went down. Best summer ever.':"One down. Who's next?"],['Narrator',D.img,last?'🏆 Summer Event complete!':`Next: ${HS.id=='sig'&&HS.stage+1==10?'🎲 11 · Rival heroine (random)':SUMN[HS.stage+1]} · Lv ${SUM_LV[HS.stage+1]}`]]);else await story(last?`${D.n} — Campaign Clear!`:`Victory — Fight ${HS.stage+1}`,[[D.n,D.img,HS.id=='han'?(last?'The dragon falls like a petal. Quietly.':'One cut was enough.'):HS.id=='ser'?(last?'The dragon\'s flame is out. The tide always wins.':'Go in peace. Or don\'t — either way, go.'):HS.id=='sky'?(last?'Dragon down. Photo finish — and I\'m in front.':'Too slow, again.'):HS.id=='dak'?(last?'Dragon down. Drinks are on whoever\'s still standing — that\'s me.':'Yeehaw. Next.'):(last?'The dragon\'s ash now. So is my patience. Good fight.':'Too slow.')],['Narrator',D.img,`⬆ Level ${HS.lvl}! HP ${o.mhp}→${n.mhp} · ATK ${o.atk}→${n.atk} · DEF ${o.def}→${n.def}`]]);
@@ -6017,6 +6188,1105 @@ if(typeof VS_IDS!=='undefined'&&typeof VS_FOE!=='undefined'){
   S.used[m.n]=(S.used[m.n]||0)+1;
   const am=f.am,mv=f.moves,mv2=f.moves2;
   f.am=(am||1)*(emp?1.30:1);f.moves=f.moves2=[m];
+  try{await _core.apply(this,arguments)}finally{f.am=am;f.moves=mv;f.moves2=mv2}
+  hsUpd();
+ };
+}
+})();
+
+
+/*JUNO KESSLER — id 'jun'. Heat (0–100) + overheat. Ion Shot, Thruster Dash, Coolant Vent, Rail Burst, Skyfall Dive + Redline Overdrive burst, Armor / Swimsuit.*/
+(function(){
+const LG=100;
+const I={idle:"img/jun_idle.jpg?v=f5b61612",face:"img/jun_face.jpg?v=49b6763e",shot:"img/jun_shot.jpg?v=71eb350f",dash:"img/jun_dash.jpg?v=f0a74161",vent:"img/jun_vent.jpg?v=830d3cb8",rail:"img/jun_rail.jpg?v=15b082e8",ult:"img/jun_ult.jpg?v=fb0ce14a",win:"img/jun_win.jpg?v=8e2d9771",
+btrans:"img/jun_btrans.jpg?v=3c60c1a9",bidle:"img/jun_bidle.jpg?v=6a29a339",bshot:"img/jun_bshot.jpg?v=e076bc07",bdash:"img/jun_bdash.jpg?v=c12e01a9",bvent:"img/jun_bvent.jpg?v=6dea3b80",brail:"img/jun_brail.jpg?v=54e9c81f",bult:"img/jun_bult.jpg?v=15a8287b",
+sidle:"img/jun_sidle.jpg?v=de4f3314",sface:"img/jun_sface.jpg?v=a91fe52c",sshot:"img/jun_sshot.jpg?v=06502775",sdash:"img/jun_sdash.jpg?v=22c0f476",svent:"img/jun_svent.jpg?v=ad557e58",srail:"img/jun_srail.jpg?v=1e7d6a51",sult:"img/jun_sult.jpg?v=f85cd641",swin:"img/jun_swin.jpg?v=8b2899b6",
+sbtrans:"img/jun_sbtrans.jpg?v=0aef4289",sbidle:"img/jun_sbidle.jpg?v=1cee703e",sbshot:"img/jun_sbshot.jpg?v=81dd02c3",sbdash:"img/jun_sbdash.jpg?v=6d2544ff",sbvent:"img/jun_sbvent.jpg?v=43460a7f",sbrail:"img/jun_sbrail.jpg?v=833e1f39",sbult:"img/jun_sbult.jpg?v=b74b849e"};
+window.JUNIMG=I;
+GEL.iondrive=GEL.iondrive||['#3fe0ff','#06283a','🚀 Ion Drive'];
+const K=window.JUNK={hp0:540,hpL:58,atk0:44,atkL:5.4,def0:16,defL:2.4,spd0:18,crit:.12,
+ heatCap:100,bonus:.005,bBonus:.008,
+ shot:1.00,shotH:15,bshot:1.15,bshotH:22,
+ dash:1.15,dashH:20,dashCD:2,bdash:1.35,bdashH:30,bdashCD:1,
+ ventSh:1.2,ventCap:1.0,
+ rail:1.40,railH:.01,railHeat:30,brail:1.60,brailH:.012,brailHeat:45,
+ ult:2.20,ultH:.015,bult:2.60,bultH:.018,ultCD:3,
+ abT:4,abDmg:1.15,abNeed:30};
+const NAMES=['Armor','Swimsuit'];
+let JALT=0;try{JALT=localStorage.getItem('vrpg_jun_alt')=='1'?1:0}catch(e){}
+window.JALTJUN=JALT;
+const mine=()=>!!(HS&&HS.id=='jun');
+function outfit(){if(mine()&&HS.jun)return HS.jun.out;if(mine()&&HS.sum)return 1;return JALT}
+function pose(kind){
+ const p=outfit()?'s':'',T=mine()?HS.jun:null;
+ if(kind=='btrans')return I[p+'btrans']||I[p+'bidle'];
+ if(T&&T.ab){
+  if(kind=='idle')return I[p+'bidle']||I[p+'idle'];
+  if(kind=='face'||kind=='win')return I[p+kind]||I[p+'idle'];
+  return I[p+'b'+kind]||I[p+'bidle'];
+ }
+ return I[p+kind]||I[p+'idle'];
+}
+window.junPose=pose;
+function altUI(){const b=$('hpJunAlt');if(b)b.textContent='🎨 Juno outfit: '+NAMES[JALT]+' ⇄';const im=document.querySelector('#hpJun img');if(im)im.src=JALT?I.sidle:I.idle;if(typeof HPPEND!=='undefined'&&HPPEND=='jun'){const m=$('hsModeImg');if(m)m.src=JALT?I.sface:I.face}}
+const save=v=>{JALT=v?1:0;window.JALTJUN=JALT;try{localStorage.setItem('vrpg_jun_alt',String(JALT))}catch(e){}altUI()};
+window.setJunAlt=function(){save(!JALT);if(mine()&&HS.jun&&!HS.busy&&!HS.sum){HS.jun.out=JALT;hsUpd()}if($('stScr')&&$('stScr').classList.contains('on'))renderStatus()};
+
+const AB=()=>!!(mine()&&HS.jun&&HS.jun.ab);
+const heat=()=>mine()&&HS.jun?HS.jun.heat:0;
+const pct=x=>Math.round(x*100);
+const CMDS=()=>{const T=mine()?HS.jun:null,c=T?T.cd:{dash:0,ult:0},left=k=>c[k]>0?' · ready in '+c[k]:'',H=heat();
+ const out=['jof','Change Outfit',`FREE · anytime · now ${NAMES[outfit()]} → ${NAMES[1-outfit()]} · same kit`];
+ if(T&&T.oh)return [['joh','🔥 Overheated','Cooling down — she loses this turn'],out];
+ if(AB())return [
+  ['jsh','Ion Shot',`Burst · ×${K.bshot} ion · +${K.bshotH} Heat`],
+  ['jds','Thruster Dash',`Burst · acts first ×${K.bdash} · breaks & stuns a charge · +${K.bdashH} Heat · CD ${K.bdashCD}${left('dash')}`],
+  ['jvn','Coolant Vent',`Shield ${K.ventSh} × Heat % max HP (now ${Math.min(pct(K.ventCap),Math.round(K.ventSh*H))}%) · Heat → 0`],
+  ['jrl','Rail Burst',`Burst · ×${K.brail} +${+(K.brailH*100).toFixed(2)}%/Heat · +${K.brailHeat} Heat`],
+  ['ult','Skyfall Dive',`Burst · ×${K.bult} +${+(K.bultH*100).toFixed(2)}%/Heat · vents to 0 (no overheat) · CD ${K.ultCD}${left('ult')}`],
+  out];
+ return [
+  ['jsh','Ion Shot',`Ranged poke · ×${K.shot} ion · +${K.shotH} Heat`],
+  ['jds','Thruster Dash',`Acts first · ×${K.dash} · breaks & stuns a charge · +${K.dashH} Heat · CD ${K.dashCD}${left('dash')}`],
+  ['jvn','Coolant Vent',`Shield ${K.ventSh} × Heat % max HP (now ${Math.min(pct(K.ventCap),Math.round(K.ventSh*H))}%) · Heat → 0`],
+  ['jrl','Rail Burst',`Heavy shot · ×${K.rail} +${+(K.railH*100).toFixed(2)}%/Heat · +${K.railHeat} Heat`],
+  ['ult','Skyfall Dive',`×${K.ult} +${+(K.ultH*100).toFixed(2)}%/Heat · vents to 0 (no overheat) · CD ${K.ultCD}${left('ult')}`],
+  ['jab','🔥 REDLINE OVERDRIVE',`FREE Burst once/fight · Heat ≥${K.abNeed} · ${K.abT}t · dmg ×${K.abDmg} · Heat builds faster · Heat bonus +${K.bBonus*100}%/Heat`],
+  out]};
+HEROS.jun={n:'Juno Kessler',t:'Mech Pilot · Ion Drive · Heat · Redline Overdrive',buffImg:()=>null,
+ img:()=>mine()&&HS.jun&&HS.jun.won?pose('win'):pose('idle'),face:()=>pose('face'),gauge:'Heat',crit:K.crit,
+ intro:[['Juno Kessler',()=>pose('face'),"Juno Kessler, ace of the Ion Drive wing. Try to keep up — I don't do slow laps."],
+  ['Juno Kessler',()=>pose('face'),"Heat's climbing. Vent when I say, or watch me redline straight through you."]],
+ cmds:CMDS()};
+CRIT_KIT.jun={cc:0,cm:2.0};
+const _st=hsStats;hsStats=function(){if(mine()){const L=HS.lvl;return {mhp:K.hp0+K.hpL*L,atk:Math.round(K.atk0+K.atkL*L),def:Math.round(K.def0+K.defL*L),spd:K.spd0+L}}return _st.apply(this,arguments)};
+
+function jHit(m,o){if(!E||E.hp<=0)return 0;const T=HS.jun,bm=T.ab?K.abDmg:1,hb=1+T.heat*(T.ab?K.bBonus:K.bonus);return hsHit(m*bm*hb,Object.assign({col:T.ab?'#ff8a2a':'#3fe0ff'},o||{}))}
+function addHeat(n){const T=HS.jun;T.heat=Math.min(K.heatCap,T.heat+n);HS.g=T.heat;if(T.heat>=K.heatCap)T.pend=1}
+
+function ok(k){const T=mine()&&HS.jun;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
+ if(k=='jof')return true;
+ if(T.oh)return k=='joh';
+ if(k=='joh')return false;
+ if(k=='jds')return T.cd.dash<=0;
+ if(k=='jvn')return T.heat>0;
+ if(k=='ult')return T.cd.ult<=0;
+ if(k=='jab')return !T.ab&&!T.abU&&T.heat>=K.abNeed;
+ return true}
+window.junOk=ok;
+const say=t=>{try{speak('Juno Kessler',pose('face'),t)}catch(e){}};
+const splash=(k,t,f)=>{try{adSplash(pose(k),t,f)}catch(e){}};
+
+async function junAct(k){if(!ok(k))return;HS.busy=1;const T=HS.jun;let free=0;
+ if(k=='jof'){
+  T.out=1-T.out;free=1;if(!HS.sum)save(T.out);
+  hsLog(`🎨 Juno switches into her ${NAMES[T.out]}!`,'s');
+ } else if(k=='joh'){
+  T.oh=0;hsLog('🔥 Juno is overheated — she vents the smoke and loses this turn!','e');
+ } else if(k=='jab'){
+  T.ab=1;T.abU=1;T.abT=K.abT;T.cd.dash=0;T.cd.ult=0;free=1;
+  splash('btrans','REDLINE OVERDRIVE',1);hsLog(`🔥 <b>REDLINE OVERDRIVE</b> — ${K.abT} turns! Visor down, thrusters orange-white, Heat builds faster and hits harder!`,'h');say('Redline! Hold on, partner — we are not slowing down!');
+  hsUpd();await wait(450);try{await splashWait()}catch(e){}
+ } else if(k=='jsh'){
+  const ab=T.ab,nm=ab?'Burst Ion Shot':'Ion Shot';
+  splash('shot',nm);const r=jHit(ab?K.bshot:K.shot,{name:nm});addHeat(ab?K.bshotH:K.shotH);
+  hsLog(`💠 ${nm}: <b>${r}</b> · Heat ${T.heat}`,'h');
+ } else if(k=='jds'){
+  const ab=T.ab,nm=ab?'Burst Thruster Dash':'Thruster Dash';
+  T.cd.dash=ab?K.bdashCD:K.dashCD;
+  splash('dash',nm);
+  let brk='';if(E.charging){hsBreak(E,nm);brk=' — she strikes first and BREAKS the charge! 😵'}
+  const r=jHit(ab?K.bdash:K.dash,{name:nm});addHeat(ab?K.bdashH:K.dashH);
+  hsLog(`🚀 ${nm}: <b>${r}</b>${brk} · Heat ${T.heat}`,'h');
+ } else if(k=='jvn'){
+  const ab=T.ab,nm=ab?'Burst Coolant Vent':'Coolant Vent',H=T.heat,s=hsStats();
+  const sh=Math.round(s.mhp*Math.min(K.ventCap,K.ventSh*H/100));
+  HS.sh=(HS.sh||0)+sh;T.heat=0;HS.g=0;T.pend=0;
+  splash('vent',nm);
+  hsLog(`🧊 ${nm}: shield <b>${sh}</b> (from ${H} Heat) · Heat → 0`,'h');
+ } else if(k=='jrl'){
+  const ab=T.ab,nm=ab?'Burst Rail Burst':'Rail Burst',H=T.heat;
+  splash('rail',nm);
+  const m=(ab?K.brail:K.rail)+H*(ab?K.brailH:K.railH);
+  const r=jHit(m,{name:nm,pierce:1});addHeat(ab?K.brailHeat:K.railHeat);
+  hsLog(`⚡ ${nm} (${H} Heat): <b>${r}</b> · Heat ${T.heat}`,'h');
+ } else if(k=='ult'){
+  const ab=T.ab,nm=ab?'Burst Skyfall Dive':'Skyfall Dive',H=T.heat;
+  T.cd.ult=K.ultCD;
+  splash('ult',nm,1);
+  const m=(ab?K.bult:K.ult)+H*(ab?K.bultH:K.ultH);
+  const r=jHit(m,{name:nm,ult:1,pierce:1});
+  T.heat=0;HS.g=0;T.pend=0;
+  hsLog(`🌠 <b>${nm.toUpperCase()}</b> (${H} Heat): <b>${r}</b> · vents to 0`,'h');say('Skyfall Dive — coming in hot!');
+ }
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ if(free){HS.busy=0;hsUpd();return}
+ for(const c in T.cd)if(T.cd[c]>0)T.cd[c]--;
+ hsUpd();
+ if(E.hp>0){await wait(900);await hsEnemy(0)}
+ if(HS.hp<=0)return hsLose();
+ if(T.pend){T.pend=0;T.oh=1;T.heat=0;HS.g=0;hsLog('🔥 <b>OVERHEAT!</b> Juno hit 100 Heat — she loses her next turn.','e')}
+ if(T.ab&&k!='jab'&&--T.abT<=0){T.ab=0;hsLog('🔥 Redline Overdrive cools down.','s')}
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ HS.busy=0;hsUpd();
+}
+window.junAct=junAct;
+const _act=hsAct;hsAct=function(k){if(mine())return junAct(k);return _act.apply(this,arguments)};
+
+const _u=hsUpd;hsUpd=function(){if(mine()&&HS.jun)HS.g=HS.jun.heat;const r=_u.apply(this,arguments);if(mine()&&HS.jun&&E){const T=HS.jun,D=HEROS.jun;D.cmds=CMDS();
+ document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs,c=D.cmds.find(x=>x[0]==k);b.style.display=c?'':'none';b.disabled=!c||!ok(k);if(c){const h=c[1]+'<small>'+c[2]+'</small>';if(b.innerHTML!==h)b.innerHTML=h}});
+ $('hsGT').textContent=`${T.heat} / ${LG}`;const gb=$('hsGB');gb.style.width=(100*T.heat/LG)+'%';gb.style.background=T.ab?'linear-gradient(90deg,#3a1200,#ff6a1a 45%,#ffd27a)':'linear-gradient(90deg,#06283a,#1aa7d6 45%,#7ff0ff)';
+ const im=$('hsImg'),src=D.img();if(im.getAttribute('src')!==src)im.src=src;
+ $('hsSt').textContent=['🎨 '+NAMES[T.out],`🌡 Heat ${T.heat}/${LG} (+${Math.round(T.heat*(T.ab?K.bBonus:K.bonus)*100)}% dmg)`,T.ab?`🔥 REDLINE ${T.abT}`:'',T.oh?'🔥 OVERHEATED':'',(HS.sh||0)>0?`🧊 Shield ${HS.sh}`:''].filter(Boolean).join(' · ')}
+ return r};
+
+const fresh=()=>({out:HS.sum?1:JALT,ab:0,abU:0,abT:0,heat:0,pend:0,oh:0,won:0,cd:{dash:0,ult:0}});
+const _hb=hsBattle;hsBattle=function(){if(mine())HS.jun=null;const r=_hb.apply(this,arguments);if(mine()){HS.g=0;HS.sh=0;HS.jun=fresh();
+ const all=['jsh','jds','jvn','jrl','ult','jab','joh','jof'];HEROS.jun.cmds=CMDS();
+ $('hsCmds').innerHTML=all.map(k=>{const c=HEROS.jun.cmds.find(x=>x[0]==k);return `<button data-hs="${k}">${c?c[1]:''}<small>${c?c[2]:''}</small></button>`}).join('');$('hsCmds').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
+ hsUpd()}return r};
+const _nx=hsNext;hsNext=function(){if(mine()&&HS.jun){HS.jun.ab=0;HS.jun.won=0;HS.jun.oh=0;HS.jun.pend=0}return _nx.apply(this,arguments)};
+const _w=hsWin;hsWin=function(){if(mine()&&HS.jun){HS.jun.won=1;say('Photo finish! Told you I was faster.')}return _w.apply(this,arguments)};
+
+PASS.jun={play:"Build Heat with Ion Shot, Thruster Dash and Rail Burst: every point of Heat adds damage. Vent with Coolant Vent before 100 or she overheats and loses a turn. Save Skyfall Dive for high Heat, and trigger Redline Overdrive once Heat is up.",
+ p:[{i:"🌡",n:"Ion Heat",k:"always",t:"Attacks build Heat (0–100). Damage +0.5% per Heat. Reaching 100 Heat overheats her: she loses her next turn and Heat resets. Coolant Vent turns Heat into a shield and resets it; Skyfall Dive vents to 0 with no overheat."},
+    {i:"🔥",n:"Redline Overdrive",k:"once",t:"Free burst, once per fight, at 30+ Heat: 4 turns, damage ×1.15, Heat builds faster and the Heat bonus rises to +0.8% per Heat.",used:()=>!!(HS&&HS.jun&&HS.jun.abU)}]};
+
+const S=text=>['Juno Kessler',()=>pose('face'),text];
+window.JUN_TALK=[
+ "Crab on the beach? Cute. Let's see if that shell beats a rail shot.",
+ "Jellyfish glow? Mine glows hotter. Step aside, little lamp.",
+ "Ink on my swimsuit? Oh, you're getting the full Skyfall Dive for that.",
+ "Big shark! Race you to the reef — loser gets ionized.",
+ "Spiky urchin. Thrusters up, I'm not stepping on that.",
+ "Beach bully? Pick a lane. I'm already in the fast one.",
+ "Wave monster! Perfect ramp. Watch the dive.",
+ "Salt air, hot engines. Best summer combo there is.",
+ "Last one from the deep. Redline, partner — let's finish loud!",
+ "Ethan Vance! Sharp eyes won't help if I'm already past you.",
+ "Sigrún! Frost versus ion. Bet my thrusters melt that glare.",
+ "Two on one? Fine. More targets, same finish line.",
+ "Dark Valkyrie! All that gloom needs a little orange fire. Redline!"
+].map((q,i)=>D=>{const foe=(typeof SUMN!=='undefined'&&SUMN[i])||'';return [['Narrator',()=>pose('idle'),`🏖 Summer Event — ${foe} (Lv ${SUM_LV[i]}). ${SUM_REG[i]?SUM_REG[i].tip:i==12?SUM_DV.tip:''}`],S(q)]});
+
+const LORE="A cocky ace mech pilot who treats every fight like a race and talks to her winged mech like a partner. Ion cannons, thruster dashes and rail bursts build Heat; she vents it into a shield or dives from the sky, and in Redline Overdrive her thrusters burn orange-white.";
+const _sr=stHeroRaw;stHeroRaw=function(id){if(id!='jun')return _sr.apply(this,arguments);const D=HEROS.jun,live=mine()&&STCTX=='hsolo',L=live?HS.lvl:3,mh=K.hp0+K.hpL*L;
+ return `<div class="stTop"><img src="${live?D.img():D.face()}"><div class="stId"><b style="font-size:16px">${D.n}</b><br><small>${D.t}</small><br>Lv <b>${L}</b>${live?` · Fight ${HS.stage+1}`:' (start)'}<br>HP ${live?HS.hp:mh}/${mh}${stBar(live?HS.hp:mh,mh,'linear-gradient(90deg,#e33,#f96)')}Heat ${live&&HS.jun?HS.jun.heat:0} / ${LG}${stBar(live&&HS.jun?HS.jun.heat:0,LG,'#3fe0ff')}</div></div>
+<div class="stSec"><h4>📈 Stats${live?' (live)':''}</h4><table><tr><th>HP</th><td>${K.hp0} + ${K.hpL}/Lv</td></tr><tr><th>ATK</th><td>${Math.round(K.atk0+K.atkL*L)} (${K.atk0} + ${K.atkL}/Lv)</td></tr><tr><th>DEF</th><td>${Math.round(K.def0+K.defL*L)} (${K.def0} + ${K.defL}/Lv)</td></tr><tr><th>SPD</th><td>${K.spd0+L}</td></tr><tr><th>Crit</th><td>${Math.round(K.crit*100)}% (×2)</td></tr><tr><th>Passive</th><td>${PASS.jun.p.map(x=>x.n+': '+x.t).join('<br>')}</td></tr><tr><th>Outfits</th><td>Armor ⇄ Swimsuit (same kit, free anytime)</td></tr><tr><th>Story</th><td>${LORE}</td></tr></table></div>
+<div class="stSec"><h4>⚔ Moves</h4>${D.cmds.filter(c=>c[0]!='jof'&&c[0]!='joh').map(([k,n,d])=>`<div><b>${n}</b> — ${d}</div>`).join('')}</div>`};
+const _rs=renderStatus;renderStatus=function(){_rs.apply(this,arguments);if(STW=='her'&&!(HS&&STCTX=='hsolo'))$('stBody').insertAdjacentHTML('beforeend','<hr style="border-color:#2d3a66">'+stHero('jun'))};
+const b=$('hpJun');if(b)b.onclick=()=>hsModeOpen('jun');
+altUI();
+
+/* VS Heroine opponent */
+if(typeof VS_IDS!=='undefined'&&typeof VS_FOE!=='undefined'){
+ if(!VS_IDS.includes('jun')){const d=VS_IDS.indexOf('dk');VS_IDS.splice(d>=0?d:VS_IDS.length,0,'jun')}
+ const F=()=>(typeof E!=='undefined'&&E&&E.rv=='jun')?E:null;
+ const art=k=>()=>{const f=F();return f&&f.asc2?I[k=='idle'?'bidle':'b'+k]:I[k]};
+ const M={sh:{n:'Ion Shot',p:.85,w:1,im:art('shot'),msg:'fires an Ion Shot'},
+  ds:{n:'Thruster Dash',p:1.15,w:1,im:art('dash'),msg:'rockets in with a Thruster Dash'},
+  vn:{n:'Coolant Vent',cover:.35,heal:.04,w:1,im:art('vent'),msg:'vents coolant and raises a shield'},
+  rl:{n:'Rail Burst',p:1.45,w:1,im:art('rail'),msg:'lines up a Rail Burst'},
+  sf:{n:'Skyfall Dive',charge:1,p:2.20,brk:.15,w:1,im:art('ult'),cmsg:'her thrusters flare and she climbs — Skyfall Dive is coming!',msg:'comes down with SKYFALL DIVE'}};
+ VS_FOE.jun={n:'Juno Kessler',k:'vjun',rv:'jun',
+  img:()=>I.idle,img2:()=>I.bidle,
+  hp:940,atk:58,def:12,boss:1,asc:.55,ascN:'REDLINE OVERDRIVE',ascE:'🔥',ascS:'🔥 REDLINE OVERDRIVE (×1.2)',
+  tip:"Juno builds Heat with Ion Shot, Thruster Dash and Rail Burst. Every 4th turn she climbs for Skyfall Dive — break it (15% of her HP). Below 55% HP she triggers Redline Overdrive.",
+  moves:[M.sh,M.ds,M.vn,M.rl,M.sf],moves2:[M.sh,M.ds,M.rl,M.sf]};
+ if(typeof VS_TAUNT==='object')VS_TAUNT.jun="Juno Kessler. Hope you stretched — this is a race, and I don't lose races.";
+ VS_TALK['jun:dk']=(D,F)=>[['Narrator',F.img(),`⚔ VS — Juno Kessler vs ${F.n}`],[F.n,F.img(),"A loud little pilot. Let's see if your engines survive the dark."],['Juno Kessler',()=>pose('face'),"Loud? That's just the thrusters warming up. Try to keep up!"],['Narrator',F.img(),`🖤 ${F.n} — ${VS_DK_TIER[VS_DK_T].n} tier. ${F.tip}`]];
+ const _core=hsEnemyCore;hsEnemyCore=async function(){
+  if(!E||E.rv!='jun')return _core.apply(this,arguments);
+  const f=E,S=f.junF||(f.junF={turn:0});
+  if(f.stun||f.brkd){return _core.apply(this,arguments)}
+  let m=f.charging?f.chg:null;
+  if(!m){S.turn++;
+   if(S.turn%4==0)m=M.sf;
+   else{const rot=[M.sh,M.ds,M.rl,M.vn];m=rot[(S.turn-1)%rot.length]}
+  }
+  const am=f.am,mv=f.moves,mv2=f.moves2;
+  f.moves=f.moves2=[m];
+  try{await _core.apply(this,arguments)}finally{f.am=am;f.moves=mv;f.moves2=mv2}
+  hsUpd();
+ };
+}
+})();
+
+/*KAEDE SUZUSHIRO — id 'kas'. Gauge Spirit (max 100) + Seals on the enemy (max 4). Ofuda Flick, Bell Chime, Sacred Rope, Purification, Thousand Seals + Spirit Ascension burst, Armor / Swimsuit.*/
+(function(){
+const LG=100;
+const I={idle:"img/kas_idle.jpg?v=38714f23",face:"img/kas_face.jpg?v=f96c7a38",ofuda:"img/kas_ofuda.jpg?v=0f3c1e6b",bell:"img/kas_bell.jpg?v=d7a82b53",rope:"img/kas_rope.jpg?v=d5f8b0a3",purify:"img/kas_purify.jpg?v=3c1e5c3f",ult:"img/kas_ult.jpg?v=6c1a71e8",win:"img/kas_win.jpg?v=336ea1ad",
+btrans:"img/kas_btrans.jpg?v=9a4d7a60",bidle:"img/kas_bidle.jpg?v=ab64d6b1",bofuda:"img/kas_bofuda.jpg?v=c944565f",bbell:"img/kas_bbell.jpg?v=dbf23883",brope:"img/kas_brope.jpg?v=ad5f81fe",bpurify:"img/kas_bpurify.jpg?v=a36876b0",bult:"img/kas_bult.jpg?v=d57ed307",
+sidle:"img/kas_sidle.jpg?v=ce2a327a",sface:"img/kas_sface.jpg?v=be45da0d",sofuda:"img/kas_sofuda.jpg?v=8d05ad45",sbell:"img/kas_sbell.jpg?v=de9ddde8",srope:"img/kas_srope.jpg?v=9886704d",spurify:"img/kas_spurify.jpg?v=114300db",sult:"img/kas_sult.jpg?v=39ad1be1",swin:"img/kas_swin.jpg?v=f449bd0b",
+sbtrans:"img/kas_sbtrans.jpg?v=0aeec382",sbidle:"img/kas_sbidle.jpg?v=fd8a8699",sbofuda:"img/kas_sbofuda.jpg?v=4a5ae479",sbbell:"img/kas_sbbell.jpg?v=49470ab1",sbrope:"img/kas_sbrope.jpg?v=c10d3617",sbpurify:"img/kas_sbpurify.jpg?v=581dd978",sbult:"img/kas_sbult.jpg?v=696960c0"};
+window.KASIMG=I;
+GEL.spirit=GEL.spirit||['#8fd3ff','#1a2a4a','🎐 Spirit'];
+const K=window.KASK={hp0:520,hpL:56,atk0:34,atkL:4.8,def0:14,defL:2,spd0:17,crit:.12,
+ maxS:4,
+ ofuda:2.20,ofudaG:18,bofudaSeal:2,
+ bellHeal:0.12,bellG:14,bellCD:3,
+ rope:1.80,ropeG:20,ropeCD:4,
+ purBase:1.20,purSeal:1.20,purG:16,purCD:3,
+ ult:4.60,ultCost:100,
+ abT:3,abDmg:1.45,abTaken:0.70};
+const NAMES=['Armor','Swimsuit'];
+let KALT=0;try{KALT=localStorage.getItem('vrpg_kas_alt')=='1'?1:0}catch(e){}
+window.KALTKAS=KALT;
+const mine=()=>!!(HS&&HS.id=='kas');
+function outfit(){if(mine()&&HS.kas)return HS.kas.out;if(mine()&&HS.sum)return 1;return KALT}
+function pose(kind){
+ const p=outfit()?'s':'',T=mine()?HS.kas:null;
+ if(kind=='btrans')return I[p+'btrans']||I[p+'bidle'];
+ if(T&&T.ab){
+  if(kind=='idle')return I[p+'bidle']||I[p+'idle'];
+  if(kind=='face'||kind=='win')return I[p+kind]||I[p+'idle'];
+  return I[p+'b'+kind]||I[p+'bidle'];
+ }
+ return I[p+kind]||I[p+'idle'];
+}
+window.kasPose=pose;
+function altUI(){const b=$('hpKasAlt');if(b)b.textContent='🎨 Kaede outfit: '+NAMES[KALT]+' ⇄';const im=document.querySelector('#hpKas img');if(im)im.src=KALT?I.sidle:I.idle;if(typeof HPPEND!=='undefined'&&HPPEND=='kas'){const m=$('hsModeImg');if(m)m.src=KALT?I.sface:I.face}}
+const save=v=>{KALT=v?1:0;window.KALTKAS=KALT;try{localStorage.setItem('vrpg_kas_alt',String(KALT))}catch(e){}altUI()};
+window.setKasAlt=function(){save(!KALT);if(mine()&&HS.kas&&!HS.busy&&!HS.sum){HS.kas.out=KALT;hsUpd()}if($('stScr')&&$('stScr').classList.contains('on'))renderStatus()};
+
+const AB=()=>!!(mine()&&HS.kas&&HS.kas.ab);
+const seals=f=>{f=f||E;return f?(f.kasSeals||0):0};
+const CMDS=()=>{const T=mine()?HS.kas:null,c=T?T.cd:{},left=k=>c[k]>0?' · ready in '+c[k]:'',S=seals(),ab=AB();
+ const out=['kof','Change Outfit',`FREE · anytime · now ${NAMES[outfit()]} → ${NAMES[1-outfit()]} · same kit`];
+ const list=[
+  ['kfl','Ofuda Flick',`${ab?'Burst · ':''}spirit talisman ×${K.ofuda} · sticks ${ab?K.bofudaSeal:1} Seal${ab?'s':''} (max ${K.maxS}) · +${K.ofudaG} Spirit · no CD`],
+  ['kbc','Bell Chime',`${ab?'Burst · ':''}cleanses her debuffs · heals ${Math.round(K.bellHeal*100)}% HP · +${K.bellG} Spirit · CD ${K.bellCD}${left('bell')}`],
+  ['krp','Sacred Rope',`${ab?'Burst · ':''}×${K.rope} · binds the enemy (skips its next action) · sticks 1 Seal · +${K.ropeG} Spirit · CD ${K.ropeCD}${left('rope')}`],
+  ['kpu','Purification',`${ab?'Burst · ':''}consumes every Seal · ×${K.purBase} + ×${K.purSeal} per Seal (now ×${(K.purBase+K.purSeal*S).toFixed(2)}, ${S} Seal${S==1?'':'s'}) · +${K.purG} Spirit · CD ${K.purCD}${left('purify')}`],
+  ['ult','Thousand Seals',`${ab?'Burst · ':''}storm of talismans ×${K.ult} · at ${K.maxS} Seals also cancels the enemy's buffs · keeps Seals · ${K.ultCost} Spirit`],
+  ['kab','Spirit Ascension',`FREE Burst once/fight · needs ${LG} Spirit · ${K.abT}t · damage ×${K.abDmg}, damage taken ×${K.abTaken}, Ofuda Flick sticks ${K.bofudaSeal} Seals`]];
+ if(ab)list.pop();
+ list.push(out);
+ return list};
+HEROS.kas={n:'Kaede Suzushiro',t:'Shrine Maiden Spirit Medium · Seals · Spirit Ascension',buffImg:()=>null,
+ img:()=>mine()&&HS.kas&&HS.kas.won?pose('win'):pose('idle'),face:()=>pose('face'),gauge:'Spirit',crit:K.crit,
+ intro:[['Kaede Suzushiro',()=>pose('face'),"Welcome, welcome~ The shrine is quiet today, so let's make a little noise, shall we?"],
+  ['Kaede Suzushiro',()=>pose('face'),"Be good and I'll bless you. Cause trouble and I'll seal you away with a flick of paper~"]],
+ cmds:CMDS()};
+CRIT_KIT.kas={cc:0,cm:2.0};
+const _st=hsStats;hsStats=function(){if(mine()){const L=HS.lvl;return {mhp:K.hp0+K.hpL*L,atk:Math.round(K.atk0+K.atkL*L),def:Math.round(K.def0+K.defL*L),spd:K.spd0+L}}return _st.apply(this,arguments)};
+
+const alive=()=>(HS.foes||[E]).filter(f=>f.hp>0);
+const gain=n=>{HS.g=Math.min(LG,HS.g+n)};
+const heal=amt=>{const s=hsStats(),h=Math.min(s.mhp-HS.hp,Math.max(0,Math.round(amt)));if(h>0){HS.hp+=h;hsPop('hsHero','+'+h,'#7f7')}return h};
+function kHit(m,o){if(!E||E.hp<=0)return 0;const T=HS.kas,bm=T&&T.ab?K.abDmg:1;return hsHit(m*bm,Object.assign({col:'#8fd3ff'},o||{}))}
+function stick(n){if(!E||E.hp<=0)return 0;const prev=E.kasSeals||0;E.kasSeals=Math.min(K.maxS,prev+n);const got=E.kasSeals-prev;if(got>0)hsPop('hsPic','🎐 +'+got+' Seal','#bfe6ff');
+ if(E.kasSeals>=K.maxS&&!E.kasSealFull){E.kasSealFull=1;hsLog(`🎐 <b>${K.maxS} Seals</b> on ${E.n} — its next buff will be cancelled!`,'h')}return got}
+function clearSeals(){const n=seals();if(E){E.kasSeals=0;E.kasSealFull=0}return n}
+
+window.kasTaken=function(){const T=HS.kas;if(!T)return 1;return T.ab?K.abTaken:1};
+// 4 Seals: the enemy's next buff is cancelled (watches E.atkBuf writes on the current foe)
+function watchBuff(f){if(!f||f.kasWatch)return;f.kasWatch=1;let v=f.atkBuf;
+ try{Object.defineProperty(f,'atkBuf',{configurable:true,enumerable:true,get(){return v},set(x){
+  if(x&&mine()&&HS.kas&&(f.kasSeals||0)>=K.maxS){v=0;f.kasSeals=0;f.kasSealFull=0;HS.kas.cancelled=(HS.kas.cancelled||0)+1;hsLog(`🎐 The ${K.maxS} Seals flare — ${f.n}'s buff is cancelled!`,'h');return}
+  v=x}})}catch(e){}}
+
+function ok(k){const T=mine()&&HS.kas;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
+ if(k=='kbc')return T.cd.bell<=0;
+ if(k=='krp')return T.cd.rope<=0;
+ if(k=='kpu')return T.cd.purify<=0;
+ if(k=='ult')return HS.g>=K.ultCost;
+ if(k=='kab')return !T.ab&&!T.abU&&HS.g>=LG;
+ return true}
+window.kasOk=ok;
+const say=t=>{try{speak('Kaede Suzushiro',pose('face'),t)}catch(e){}};
+const splash=(k,t,f)=>{try{adSplash(pose(k),t,f)}catch(e){}};
+
+async function kasAct(k){if(!ok(k))return;HS.busy=1;const T=HS.kas;let free=0;
+ if(k=='kof'){
+  T.out=1-T.out;free=1;if(!HS.sum)save(T.out);
+  hsLog(`🎨 Kaede switches into her ${NAMES[T.out]}!`,'s');
+ } else if(k=='kab'){
+  T.ab=1;T.abU=1;T.abT=K.abT;T.cd.bell=0;T.cd.rope=0;T.cd.purify=0;free=1;
+  splash('btrans','Spirit Ascension',1);hsLog(`🎐 <b>SPIRIT ASCENSION</b> — ${K.abT} turns! Golden halo ablaze: damage ×${K.abDmg}, damage taken ×${K.abTaken}, Ofuda Flick sticks ${K.bofudaSeal} Seals.`,'h');say('Spirits of the shrine, lend me your light~');
+  hsUpd();await wait(450);try{await splashWait()}catch(e){}
+ } else if(k=='kfl'){
+  const ab=T.ab,nm=ab?'Burst Ofuda Flick':'Ofuda Flick',n=ab?K.bofudaSeal:1;
+  splash('ofuda',nm);
+  const d=kHit(K.ofuda,{name:nm});const got=stick(n);gain(K.ofudaG);
+  hsLog(`🎐 ${nm}: <b>${d}</b>${got?` · +${got} Seal (${seals()}/${K.maxS})`:''}`,'h');
+ } else if(k=='kbc'){
+  const nm=T.ab?'Burst Bell Chime':'Bell Chime';T.cd.bell=K.bellCD;
+  splash('bell',nm);
+  const cl=[];if(HS.weak){HS.weak=0;cl.push('Weakened')}if(HS.stun){HS.stun=0;cl.push('Stun')}if(HS.dakStag){HS.dakStag=0;cl.push('Stagger')}
+  const h=heal(hsStats().mhp*K.bellHeal);gain(K.bellG);
+  hsLog(`🔔 ${nm}: ${h?`heals <b>${h}</b>`:'already at full HP'}${cl.length?` · cleansed ${cl.join(', ')}`:''}`,'h');
+ } else if(k=='krp'){
+  const nm=T.ab?'Burst Sacred Rope':'Sacred Rope';T.cd.rope=K.ropeCD;
+  splash('rope',nm);
+  const d=kHit(K.rope,{name:nm});let bound='';
+  if(E.hp>0){E.stun=1;bound=` · 🪢 ${E.n} is bound — it skips its next action`}
+  const got=stick(1);gain(K.ropeG);
+  hsLog(`🪢 ${nm}: <b>${d}</b>${bound}${got?` · +${got} Seal (${seals()}/${K.maxS})`:''}`,'h');
+ } else if(k=='kpu'){
+  const nm=T.ab?'Burst Purification':'Purification';T.cd.purify=K.purCD;
+  splash('purify',nm);
+  const used=clearSeals();
+  const r=kHit(K.purBase+K.purSeal*used,{name:nm});
+  gain(K.purG);
+  hsLog(`✨ ${nm} (${used} Seal${used==1?'':'s'} consumed): <b>${r}</b>`,'h');
+ } else if(k=='ult'){
+  const nm=T.ab?'Burst Thousand Seals':'Thousand Seals';HS.g-=K.ultCost;
+  splash('ult',nm,1);
+  let stripped='';
+  if((E.kasSeals||0)>=K.maxS&&E.atkBuf){E.atkBuf=0;stripped=` · ${E.n}'s buffs cancelled`}
+  const r=kHit(K.ult,{name:nm,ult:1});
+  hsLog(`🎐 <b>${nm.toUpperCase()}</b>: <b>${r}</b>${stripped}`,'h');say('A thousand seals — be still!');
+ }
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ if(free){HS.busy=0;hsUpd();return}
+ for(const c in T.cd)if(T.cd[c]>0)T.cd[c]--;
+ hsUpd();
+ if(E.hp>0){await wait(900);await hsEnemy(0)}
+ if(HS.hp<=0)return hsLose();
+ if(T.ab&&--T.abT<=0){T.ab=0;hsLog('🎐 Spirit Ascension fades.','s')}
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ HS.busy=0;hsUpd();
+}
+window.kasAct=kasAct;
+const _act=hsAct;hsAct=function(k){if(mine())return kasAct(k);return _act.apply(this,arguments)};
+
+const _u=hsUpd;hsUpd=function(){if(mine()&&HS.kas)HS.g=Math.min(LG,HS.g);const r=_u.apply(this,arguments);if(mine()&&HS.kas&&E){const T=HS.kas,D=HEROS.kas;D.cmds=CMDS();watchBuff(E);
+ document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs,c=D.cmds.find(x=>x[0]==k);b.style.display=c?'':'none';b.disabled=!c||!ok(k);if(c){const h=c[1]+'<small>'+c[2]+'</small>';if(b.innerHTML!==h)b.innerHTML=h}});
+ $('hsGT').textContent=`${HS.g} / ${LG}`;const gb=$('hsGB');gb.style.width=(100*HS.g/LG)+'%';gb.style.background='linear-gradient(90deg,#1a2a4a,#4aa3e6 45%,#ffe08a)';
+ const im=$('hsImg'),src=D.img();if(im.getAttribute('src')!==src)im.src=src;
+ const S=seals();
+ $('hsSt').textContent=['🎨 '+NAMES[T.out],`🎐 Seals ${'◆'.repeat(S)}${'◇'.repeat(K.maxS-S)} ${S}/${K.maxS}`,T.ab?`🎐 SPIRIT ASCENSION ${T.abT}`:''].filter(Boolean).join(' · ')}
+ return r};
+
+const fresh=()=>({out:HS.sum?1:KALT,ab:0,abU:0,abT:0,won:0,cancelled:0,cd:{bell:0,rope:0,purify:0}});
+const _hb=hsBattle;hsBattle=function(){if(mine())HS.kas=null;const r=_hb.apply(this,arguments);if(mine()){HS.g=0;HS.kas=fresh();
+ (HS.foes||[E]).forEach(f=>{if(f){f.kasSeals=0;f.kasSealFull=0}});
+ const all=['kfl','kbc','krp','kpu','ult','kab','kof'];HEROS.kas.cmds=CMDS();
+ $('hsCmds').innerHTML=all.map(k=>{const c=HEROS.kas.cmds.find(x=>x[0]==k);return `<button data-hs="${k}">${c?c[1]:''}<small>${c?c[2]:''}</small></button>`}).join('');$('hsCmds').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
+ hsUpd()}return r};
+const _nx=hsNext;hsNext=function(){if(mine()&&HS.kas){HS.kas.ab=0;HS.kas.won=0}return _nx.apply(this,arguments)};
+const _w=hsWin;hsWin=function(){if(mine()&&HS.kas){HS.kas.won=1;say('Hehe~ Sealed with a smile.')}return _w.apply(this,arguments)};
+
+PASS.kas={play:"Stack Seals (max 4) with Ofuda Flick and Sacred Rope, then cash them in with Purification (×1.20 + ×1.20 per Seal). Sacred Rope binds the enemy so it skips its next action, and Bell Chime cleanses and heals. At 100 Spirit, trigger Spirit Ascension (free) for 3 turns of ×1.45 damage, ×0.70 damage taken, and 2 Seals per Ofuda Flick. Thousand Seals at 4 Seals cancels the enemy's buffs.",
+ p:[{i:"🎐",n:"Seals",k:"always",t:"Ofuda Flick and Sacred Rope stick Seals on the enemy (max 4). Purification consumes them for burst damage. At 4 Seals, the enemy's next buff is cancelled."}]};
+
+const S=text=>['Kaede Suzushiro',()=>pose('face'),text];
+window.KAS_TALK=[
+ "A crab with a shell that tough? Let's see how it likes a few paper seals~",
+ "Jellyfish glow so prettily. I'll seal that sting away before it gets ideas.",
+ "Squid ink on my swimsuit? Oh, now you've earned a purification!",
+ "Big shark~ Want to hear my bell? It rings for troublemakers.",
+ "Spiky urchin? Careful where you step — I'll tie you up with my rope.",
+ "A beach bully? How rude. Hold still while I stick a seal on you.",
+ "A wave monster! Even the tide can be sealed, you know.",
+ "Salt air and spirit fire — the shrine would love this view.",
+ "Last beast from the deep! Let's send it off with a thousand seals!",
+ "Ethan Vance! Sharp eyes~ But can you spot a talisman before it sticks?",
+ "Sigrún! The Frost Valkyrie at the beach? Let me ring a blessing for you~",
+ "Two against one? Hehe, good thing I have plenty of paper!",
+ "Dark Valkyrie! All that gloom needs a proper purification."
+].map((q,i)=>D=>{const foe=(typeof SUMN!=='undefined'&&SUMN[i])||'';return [['Narrator',()=>pose('idle'),`🏖 Summer Event — ${foe} (Lv ${SUM_LV[i]}). ${SUM_REG[i]?SUM_REG[i].tip:i==12?SUM_DV.tip:''}`],S(q)]});
+
+const LORE="A serene, mischievous shrine maiden who speaks with the spirits. She blesses friends with a smile and seals troublemakers away with a flick of paper, ringing golden bells and binding foes with her sacred rope before a thousand seals rain down.";
+const _sr=stHeroRaw;stHeroRaw=function(id){if(id!='kas')return _sr.apply(this,arguments);const D=HEROS.kas,live=mine()&&STCTX=='hsolo',L=live?HS.lvl:3,mh=K.hp0+K.hpL*L;
+ return `<div class="stTop"><img src="${live?D.img():D.face()}"><div class="stId"><b style="font-size:16px">${D.n}</b><br><small>${D.t}</small><br>Lv <b>${L}</b>${live?` · Fight ${HS.stage+1}`:' (start)'}<br>HP ${live?HS.hp:mh}/${mh}${stBar(live?HS.hp:mh,mh,'linear-gradient(90deg,#e33,#f96)')}Spirit ${live?HS.g:0} / ${LG}${stBar(live?HS.g:0,LG,'#4aa3e6')}</div></div>
+<div class="stSec"><h4>📈 Stats${live?' (live)':''}</h4><table><tr><th>HP</th><td>${K.hp0} + ${K.hpL}/Lv</td></tr><tr><th>ATK</th><td>${Math.round(K.atk0+K.atkL*L)} (${K.atk0} + ${K.atkL}/Lv)</td></tr><tr><th>DEF</th><td>${Math.round(K.def0+K.defL*L)} (${K.def0} + ${K.defL}/Lv)</td></tr><tr><th>SPD</th><td>${K.spd0+L}</td></tr><tr><th>Crit</th><td>${Math.round(K.crit*100)}% (×2)</td></tr><tr><th>Passive</th><td>${PASS.kas.p.map(x=>x.n+': '+x.t).join('<br>')}</td></tr><tr><th>Outfits</th><td>Armor ⇄ Swimsuit (same kit, free anytime)</td></tr><tr><th>Story</th><td>${LORE}</td></tr></table></div>
+<div class="stSec"><h4>⚔ Moves</h4>${D.cmds.filter(c=>c[0]!='kof').map(([k,n,d])=>`<div><b>${n}</b> — ${d}</div>`).join('')}</div>`};
+const _rs=renderStatus;renderStatus=function(){_rs.apply(this,arguments);if(STW=='her'&&!(HS&&STCTX=='hsolo'))$('stBody').insertAdjacentHTML('beforeend','<hr style="border-color:#2d3a66">'+stHero('kas'))};
+const b=$('hpKas');if(b)b.onclick=()=>hsModeOpen('kas');
+altUI();
+
+/* VS Heroine opponent */
+if(typeof VS_IDS!=='undefined'&&typeof VS_FOE!=='undefined'){
+ if(!VS_IDS.includes('kas')){const d=VS_IDS.indexOf('dk');VS_IDS.splice(d>=0?d:VS_IDS.length,0,'kas')}
+ const F=()=>(typeof E!=='undefined'&&E&&E.rv=='kas')?E:null;
+ const art=k=>()=>{const f=F();return f&&f.asc2?I[k=='idle'?'bidle':'b'+k]:I[k]};
+ const M={of:{n:'Ofuda Flick',p:1.30,w:1,im:art('ofuda'),msg:'flicks a fan of spirit-flame ofuda'},
+  bc:{n:'Bell Chime',heal:.06,w:1,im:art('bell'),msg:'rings her golden bell and mends herself'},
+  rp:{n:'Sacred Rope',p:1.20,w:1,im:art('rope'),msg:'lashes out with her sacred rope'},
+  pu:{n:'Purification',p:1.90,w:1,im:art('purify'),msg:'releases a burst of purification'},
+  ts:{n:'Thousand Seals',charge:1,p:2.30,brk:.15,w:1,im:art('ult'),cmsg:'raises her wand as a ring of talismans gathers — Thousand Seals is coming!',msg:'unleashes THOUSAND SEALS'}};
+ VS_FOE.kas={n:'Kaede Suzushiro',k:'vkas',rv:'kas',
+  img:()=>I.idle,img2:()=>I.bidle,
+  hp:980,atk:60,def:12,boss:1,asc:.55,ascN:'SPIRIT ASCENSION',ascE:'🎐',ascS:'🎐 SPIRIT ASCENSION (×1.2)',
+  tip:"Kaede sticks Seals with Ofuda Flick and Sacred Rope, then cashes them in with Purification. Every 4th turn she charges Thousand Seals — break it (15% of her HP). Below 55% HP she triggers Spirit Ascension.",
+  moves:[M.of,M.rp,M.pu,M.bc,M.ts],moves2:[M.of,M.rp,M.pu,M.bc,M.ts]};
+ if(typeof VS_TAUNT==='object')VS_TAUNT.kas="Hehe~ Kaede Suzushiro, shrine maiden. Shall I bless you, or seal you away?";
+ VS_TALK['kas:dk']=(D,F)=>[['Narrator',F.img(),`⚔ VS — Kaede Suzushiro vs ${F.n}`],[F.n,F.img(),"A shrine maiden playing with paper charms. How quaint."],['Kaede Suzushiro',()=>pose('face'),"Quaint? Hehe~ Let's see how many seals it takes to quiet you."],['Narrator',F.img(),`🖤 ${F.n} — ${VS_DK_TIER[VS_DK_T].n} tier. ${F.tip}`]];
+ const _core=hsEnemyCore;hsEnemyCore=async function(){
+  if(!E||E.rv!='kas')return _core.apply(this,arguments);
+  const f=E,S=f.kasF||(f.kasF={turn:0,seals:0,used:{}});
+  if(f.stun||f.brkd){return _core.apply(this,arguments)}
+  let m=f.charging?f.chg:null;
+  if(!m){S.turn++;
+   if(S.turn%4==0)m=M.ts;
+   else if(S.seals>=3&&f.hp<f.mhp){m=M.pu;S.seals=0}
+   else if(f.hp<f.mhp*0.6&&S.turn%3==2)m=M.bc;
+   else{const rot=[M.of,M.rp,M.of,M.pu];m=rot[(S.turn-1)%rot.length];if(m!=M.pu)S.seals=Math.min(4,S.seals+1);else S.seals=0}
+  }
+  S.used[m.n]=(S.used[m.n]||0)+1;
+  const am=f.am,mv=f.moves,mv2=f.moves2;
+  f.moves=f.moves2=[m];
+  try{
+   if(m==M.bc){const h=Math.round(f.mhp*m.heal);f.hp=Math.min(f.mhp,f.hp+h);hsLog(`🔔 ${f.n} rings Bell Chime and recovers <b>${h}</b> HP.`,'e');hsUpd();await wait(700)}
+   else await _core.apply(this,arguments);
+  }finally{f.am=am;f.moves=mv;f.moves2=mv2}
+  hsUpd();
+ };
+}
+})();
+
+
+/*LYRA WINDMERE — id 'lyr'. Falconer Beast Tamer. Bond (0–5) + hawk commands (Dive / Guard / Return). Talon Strike, Hawk Dive, Call Back, Whistle Feint, Sky Hunt + Wildbond Ascendant burst, Armor / Swimsuit.*/
+(function(){
+const LG=5;
+const I={idle:"img/lyr_idle.jpg?v=869081c7",face:"img/lyr_face.jpg?v=817354d5",talon:"img/lyr_talon.jpg?v=2b7fd291",dive:"img/lyr_dive.jpg?v=10b8f2a0",call:"img/lyr_call.jpg?v=8998aa77",whistle:"img/lyr_whistle.jpg?v=e7851b5b",ult:"img/lyr_ult.jpg?v=ab62094b",win:"img/lyr_win.jpg?v=2dd542bf",
+btrans:"img/lyr_btrans.jpg?v=cf2b2a2d",bidle:"img/lyr_bidle.jpg?v=44064514",btalon:"img/lyr_btalon.jpg?v=aa79584c",bdive:"img/lyr_bdive.jpg?v=65968b5d",bcall:"img/lyr_bcall.jpg?v=cb7a3988",bwhistle:"img/lyr_bwhistle.jpg?v=697a826d",bult:"img/lyr_bult.jpg?v=13ee81c6",
+sidle:"img/lyr_sidle.jpg?v=341cc18c",sface:"img/lyr_sface.jpg?v=b5c01c79",stalon:"img/lyr_stalon.jpg?v=c039eac9",sdive:"img/lyr_sdive.jpg?v=d42383d3",scall:"img/lyr_scall.jpg?v=1633153a",swhistle:"img/lyr_swhistle.jpg?v=8348f418",sult:"img/lyr_sult.jpg?v=bb6842c0",swin:"img/lyr_swin.jpg?v=9b8674bd",
+sbtrans:"img/lyr_sbtrans.jpg?v=4cb032f8",sbidle:"img/lyr_sbidle.jpg?v=cbeceebc",sbtalon:"img/lyr_sbtalon.jpg?v=e53082d5",sbdive:"img/lyr_sbdive.jpg?v=be97e225",sbcall:"img/lyr_sbcall.jpg?v=8e40e7fe",sbwhistle:"img/lyr_sbwhistle.jpg?v=e114a69e",sbult:"img/lyr_sbult.jpg?v=d3486d93"};
+window.LYRIMG=I;
+GEL.wildbond=GEL.wildbond||['#9ad14b','#14240a','🦅 Wildbond'];
+const K=window.LYRK={hp0:720,hpL:69,atk0:38,atkL:4.6,def0:21,defL:2.7,spd0:18,crit:.12,
+ maxB:5,bondDmg:0.03,burstUnl:2,
+ talon:1.35,btalon:1.6,
+ dive:1.15,bdive:1.45,preyT:2,preyM:1.20,diveCD:0,
+ callHeal:0.10,bcallHeal:0.14,callCD:2,
+ whistleMiss:0.35,bwhistleMiss:0.45,whistleCD:2,whistle:0.55,bwhistle:0.75,
+ ult:2.35,ultBond:0.28,bult:2.95,bultBond:0.36,ultMin:3,
+ hawkDive:0.62,bhawkDive:0.8,hawkGuard:0.30,bhawkGuard:0.40,hawkHeal:0.05,bhawkHeal:0.07,
+ abT:3,abDmg:1.2};
+const NAMES=['Armor','Swimsuit'];
+const CMDN={dive:'Dive',guard:'Guard',ret:'Return'};
+let LALT=0;try{LALT=localStorage.getItem('vrpg_lyr_alt')=='1'?1:0}catch(e){}
+window.LALTLYR=LALT;
+const mine=()=>!!(HS&&HS.id=='lyr');
+function outfit(){if(mine()&&HS.lyr)return HS.lyr.out;if(mine()&&HS.sum)return 1;return LALT}
+function pose(kind){
+ const p=outfit()?'s':'',T=mine()?HS.lyr:null;
+ if(kind=='btrans')return I[p+'btrans']||I[p+'bidle'];
+ if(T&&T.ab){
+  if(kind=='idle')return I[p+'bidle']||I[p+'idle'];
+  if(kind=='face'||kind=='win')return I[p+kind]||I[p+'idle'];
+  return I[p+'b'+kind]||I[p+'bidle'];
+ }
+ return I[p+kind]||I[p+'idle'];
+}
+window.lyrPose=pose;
+function altUI(){const b=$('hpLyrAlt');if(b)b.textContent='🎨 Lyra outfit: '+NAMES[LALT]+' ⇄';const im=document.querySelector('#hpLyr img');if(im)im.src=LALT?I.sidle:I.idle;if(typeof HPPEND!=='undefined'&&HPPEND=='lyr'){const m=$('hsModeImg');if(m)m.src=LALT?I.sface:I.face}}
+const save=v=>{LALT=v?1:0;window.LALTLYR=LALT;try{localStorage.setItem('vrpg_lyr_alt',String(LALT))}catch(e){}altUI()};
+window.setLyrAlt=function(){save(!LALT);if(mine()&&HS.lyr&&!HS.busy&&!HS.sum){HS.lyr.out=LALT;hsUpd()}if($('stScr')&&$('stScr').classList.contains('on'))renderStatus()};
+
+const AB=()=>!!(mine()&&HS.lyr&&HS.lyr.ab);
+const CMDS=()=>{const T=mine()?HS.lyr:null,c=T?T.cd:{},left=k=>c[k]>0?' · ready in '+c[k]:'',bd=T?T.bond:0;
+ const out=['lyof','Change Outfit',`FREE · anytime · now ${NAMES[outfit()]} → ${NAMES[1-outfit()]} · same kit`];
+ if(AB())return [
+  ['lts','Talon Strike',`Burst · slash ×${K.btalon} · +${Math.round(K.bondDmg*100)}%/Bond · keeps cmd`],
+  ['ldv','Hawk Dive',`Burst · Dive ×${K.bdive} · Prey +${Math.round((K.preyM-1)*100)}% (${K.preyT}t)${left('dive')}`],
+  ['lcb','Call Back',`Burst · Return · heal ${Math.round(K.bcallHeal*100)}% + dodge · CD ${K.callCD}${left('call')}`],
+  ['lwf','Whistle Feint',`Burst · ×${K.bwhistle} · foe +${Math.round(K.bwhistleMiss*100)}% miss · CD ${K.whistleCD}${left('whistle')}`],
+  ['ult','Sky Hunt',`Burst · ×${K.bult}+${K.bultBond}/Bond · spends Bond (${bd}, min ${K.ultMin})`],
+  out];
+ return [
+  ['lts','Talon Strike',`Slash ×${K.talon} · +${Math.round(K.bondDmg*100)}%/Bond · keeps cmd`],
+  ['ldv','Hawk Dive',`Cmd Dive · ×${K.dive} · Prey +${Math.round((K.preyM-1)*100)}% (${K.preyT}t)${left('dive')}`],
+  ['lcb','Call Back',`Cmd Return · heal ${Math.round(K.callHeal*100)}% + dodge · CD ${K.callCD}${left('call')}`],
+  ['lwf','Whistle Feint',`×${K.whistle} · foe +${Math.round(K.whistleMiss*100)}% miss · keeps cmd · CD ${K.whistleCD}${left('whistle')}`],
+  ['ult','Sky Hunt',`×${K.ult}+${K.ultBond}/Bond · spends Bond (${bd}, min ${K.ultMin})`],
+  ['lab','Wildbond Ascendant',`FREE Burst · ${K.burstUnl}+ Bond · ${K.abT}t · ×${K.abDmg} dmg · 2× hawk & Bond`],
+  out]};
+HEROS.lyr={n:'Lyra Windmere',t:'Falconer Beast Tamer · Bond & Hawk Commands · Wildbond Ascendant',buffImg:()=>null,
+ img:()=>mine()&&HS.lyr&&HS.lyr.won?pose('win'):pose('idle'),face:()=>pose('face'),gauge:'Bond',crit:K.crit,
+ intro:[['Lyra Windmere',()=>pose('face'),"Well, hello there~ Lyra Windmere, falconer. And this handsome fellow on my arm does the real hunting."],
+  ['Lyra Windmere',()=>pose('face'),"Touch a feather on him and you'll find out how sharp my talons are. Ready? Sky's clear!"]],
+ cmds:CMDS()};
+CRIT_KIT.lyr={cc:0,cm:1.8};
+const _st=hsStats;hsStats=function(){if(mine()){const L=HS.lvl;return {mhp:K.hp0+K.hpL*L,atk:Math.round(K.atk0+K.atkL*L),def:Math.round(K.def0+K.defL*L),spd:K.spd0+L}}return _st.apply(this,arguments)};
+
+const alive=()=>(HS.foes||[E]).filter(f=>f.hp>0);
+const addBond=n=>{const T=HS.lyr;if(!T)return;const prev=T.bond;T.bond=Math.min(K.maxB,T.bond+n);if(T.bond>prev)hsPop('hsHero','🦅 +'+(T.bond-prev)+' Bond','#c8f07a');if(T.bond>=K.burstUnl&&!T.unl){T.unl=1;hsLog('🦅 <b>Bond rising</b> — Wildbond Ascendant is unlocked!','h')}};
+const heal=amt=>{const s=hsStats(),h=Math.min(s.mhp-HS.hp,Math.max(0,Math.round(amt)));if(h>0){HS.hp+=h;hsPop('hsHero','+'+h,'#7f7')}return h};
+function lHit(m,o){if(!E||E.hp<=0)return 0;const T=HS.lyr,own=!(o&&o.hawk),bm=(T.ab?K.abDmg:1)*(own?1+K.bondDmg*T.bond:1)*(E.lyrPrey>0?K.preyM:1);const oo=Object.assign({col:'#b6e36a'},o||{});delete oo.hawk;return hsHit(m*bm,oo)}
+function aoe(fn){if(!HS.foes)return fn();const r=[];for(const f of HS.foes){if(f.hp<=0)continue;E=f;r.push(fn())}E=HS.foes[HS.tgt];return r.join(' + ')}
+
+window.lyrDodge=function(m){const T=HS.lyr;if(!T||m.sure)return false;
+ if(T.dodge>0){T.dodge--;hsPop('hsHero','DODGE','#c8f07a');hsLog(`🦅 Call Back! The hawk sweeps in and Lyra slips ${m.n}!`,'h');hsUpd();return true}
+ if(T.feint>0){const p=T.feint;T.feint=0;if(Math.random()<p){hsPop('hsHero','MISS','#c8f07a');hsLog(`🎶 Whistle Feint! The hawk distracts ${E.n} — ${m.n} misses!`,'h');hsUpd();return true}hsLog(`🎶 Whistle Feint fails to fool ${E.n}.`,'s')}
+ return false};
+window.lyrTaken=function(m){const T=HS.lyr;if(!T)return 1;let mult=1;if(T.guard>0){const g=T.guard;T.guard=0;mult*=(1-g);hsLog(`🛡 The hawk guards Lyra — ${Math.round(g*100)}% of the hit intercepted.`,'h')}return mult};
+
+function ok(k){const T=mine()&&HS.lyr;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
+ if(k=='ldv')return T.cd.dive<=0;
+ if(k=='lcb')return T.cd.call<=0;
+ if(k=='lwf')return T.cd.whistle<=0;
+ if(k=='ult')return T.bond>=K.ultMin;
+ if(k=='lab')return !T.ab&&!T.abU&&T.bond>=K.burstUnl;
+ return true}
+window.lyrOk=ok;
+const say=t=>{try{speak('Lyra Windmere',pose('face'),t)}catch(e){}};
+const splash=(k,t,f)=>{try{adSplash(pose(k),t,f)}catch(e){}};
+
+function hawkAct(){const T=HS.lyr,ab=T.ab,times=ab?2:1,gain=ab?2:1;let acted=0;
+ for(let i=0;i<times;i++){
+  if(T.cmd=='dive'){if(!alive().length)break;const d=aoe(()=>lHit(ab?K.bhawkDive:K.hawkDive,{hawk:1,name:'Hawk Dive (command)'}));hsLog(`🦅 Hawk command <b>Dive</b>: <b>${d}</b>`,'h');acted=1}
+  else if(T.cmd=='ret'){const h=heal(hsStats().mhp*(ab?K.bhawkHeal:K.hawkHeal));hsLog(`🦅 Hawk command <b>Return</b>${h?`: heals <b>${h}</b>`:' (HP full)'} · +1 dodge`,'h');T.dodge=Math.max(T.dodge,1);acted=1}
+  else {T.guard=ab?K.bhawkGuard:K.hawkGuard;hsLog(`🦅 Hawk command <b>Guard</b>: intercepts ${Math.round(T.guard*100)}% of the next hit.`,'h');acted=1}
+  if(acted)addBond(gain);
+ }
+}
+async function lyrAct(k){if(!ok(k))return;HS.busy=1;const T=HS.lyr;let free=0;
+ if(k=='lyof'){
+  T.out=1-T.out;free=1;if(!HS.sum)save(T.out);
+  hsLog(`🎨 Lyra switches into her ${NAMES[T.out]}!`,'s');
+ } else if(k=='lab'){
+  T.ab=1;T.abU=1;T.abT=K.abT;T.cd.dive=0;T.cd.call=0;T.cd.whistle=0;free=1;
+  splash('btrans','Wildbond Ascendant',1);hsLog(`🦅 <b>WILDBOND ASCENDANT</b> — ${K.abT} turns! Lyra and her hawk blaze with golden-green wind; the hawk acts twice each turn and Bond grows twice as fast!`,'h');say("Feel the wind, partner? Let's hunt together!");
+  hsUpd();await wait(450);try{await splashWait()}catch(e){}
+ } else if(k=='lts'){
+  const ab=T.ab,nm=ab?'Burst Talon Strike':'Talon Strike';
+  splash('talon',nm);const r=lHit(ab?K.btalon:K.talon,{name:nm});
+  hsLog(`🗡 ${nm}: <b>${r}</b>`,'h');
+ } else if(k=='ldv'){
+  const ab=T.ab,nm=ab?'Burst Hawk Dive':'Hawk Dive';
+  T.cmd='dive';
+  splash('dive',nm);const r=lHit(ab?K.bdive:K.dive,{name:nm,hawk:1});E.lyrPrey=K.preyT;
+  hsLog(`🦅 ${nm}: <b>${r}</b> · command <b>Dive</b> · ${E.n} marked as <b>Prey</b> (+${Math.round((K.preyM-1)*100)}% damage taken, ${K.preyT}t)`,'h');
+ } else if(k=='lcb'){
+  const ab=T.ab,nm=ab?'Burst Call Back':'Call Back';
+  T.cmd='ret';T.cd.call=K.callCD;T.dodge=Math.max(T.dodge,1);
+  splash('call',nm);const h=heal(hsStats().mhp*(ab?K.bcallHeal:K.callHeal));
+  hsLog(`🦅 ${nm}: command <b>Return</b>${h?` · heals <b>${h}</b>`:''} · 1 dodge`,'h');
+ } else if(k=='lwf'){
+  const ab=T.ab,nm=ab?'Burst Whistle Feint':'Whistle Feint';
+  T.cd.whistle=K.whistleCD;T.feint=ab?K.bwhistleMiss:K.whistleMiss;if(!T.cmd)T.cmd='guard';
+  splash('whistle',nm);const r=lHit(ab?K.bwhistle:K.whistle,{name:nm});
+  hsLog(`🎶 ${nm}: <b>${r}</b> · foe's next attack +${Math.round(T.feint*100)}% miss · command stays <b>${CMDN[T.cmd]}</b>`,'h');
+ } else if(k=='ult'){
+  const ab=T.ab,nm=ab?'Burst Sky Hunt':'Sky Hunt',b=T.bond;
+  T.bond=0;
+  splash('ult',nm,1);
+  const m=(ab?K.bult:K.ult)+b*(ab?K.bultBond:K.ultBond);
+  const r=alive().length>1?aoe(()=>lHit(m,{name:nm,ult:1})):lHit(m,{name:nm,ult:1});
+  hsLog(`🌪 <b>${nm.toUpperCase()}</b> (${b} Bond): <b>${r}</b>`,'h');say('Sky Hunt! Go, go!');
+ }
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ if(free){HS.busy=0;hsUpd();return}
+ for(const c in T.cd)if(T.cd[c]>0)T.cd[c]--;
+ hawkAct();
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ hsUpd();
+ if(E.hp>0){await wait(900);await hsEnemy(0)}
+ if(HS.hp<=0)return hsLose();
+ for(const f of (HS.foes||[E]))if(f&&f.lyrPrey>0)f.lyrPrey--;
+ if(T.ab&&--T.abT<=0){T.ab=0;hsLog('🦅 Wildbond Ascendant fades.','s')}
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ HS.busy=0;hsUpd();
+}
+window.lyrAct=lyrAct;
+const _act=hsAct;hsAct=function(k){if(mine())return lyrAct(k);return _act.apply(this,arguments)};
+
+const _u=hsUpd;hsUpd=function(){if(mine()&&HS.lyr)HS.g=HS.lyr.bond;const r=_u.apply(this,arguments);if(mine()&&HS.lyr&&E){const T=HS.lyr,D=HEROS.lyr;D.cmds=CMDS();
+ document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs,c=D.cmds.find(x=>x[0]==k);b.style.display=c?'':'none';b.disabled=!c||!ok(k);if(c){const h=c[1]+'<small>'+c[2]+'</small>';if(b.innerHTML!==h)b.innerHTML=h}});
+ $('hsGT').textContent=`${T.bond} / ${LG}`;const gb=$('hsGB');gb.style.width=(100*T.bond/LG)+'%';gb.style.background='linear-gradient(90deg,#14240a,#6fae2e 45%,#f2d16b)';
+ const im=$('hsImg'),src=D.img();if(im.getAttribute('src')!==src)im.src=src;
+ $('hsSt').textContent=['🎨 '+NAMES[T.out],`🦅 Bond ${'◆'.repeat(T.bond)}${'◇'.repeat(K.maxB-T.bond)} ${T.bond}/${K.maxB}`,`Hawk: ${CMDN[T.cmd]||'Guard'}`,T.ab?`🦅 WILDBOND ${T.abT}`:'',T.dodge>0?`💨 Dodge ${T.dodge}`:'',T.feint>0?`🎶 Feint ${Math.round(T.feint*100)}%`:'',T.guard>0?`🛡 Guard ${Math.round(T.guard*100)}%`:'',E.lyrPrey>0?`🎯 Prey ${E.lyrPrey}`:''].filter(Boolean).join(' · ')}
+ return r};
+
+const fresh=()=>({out:HS.sum?1:LALT,ab:0,abU:0,abT:0,bond:0,unl:0,cmd:'guard',dodge:0,feint:0,guard:0,won:0,cd:{dive:0,call:0,whistle:0}});
+const _hb=hsBattle;hsBattle=function(){if(mine())HS.lyr=null;const r=_hb.apply(this,arguments);if(mine()){HS.g=0;HS.lyr=fresh();
+ const all=['lts','ldv','lcb','lwf','ult','lab','lyof'];HEROS.lyr.cmds=CMDS();
+ $('hsCmds').innerHTML=all.map(k=>{const c=HEROS.lyr.cmds.find(x=>x[0]==k);return `<button data-hs="${k}">${c[1]}<small>${c[2]}</small></button>`}).join('');$('hsCmds').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
+ hsUpd()}return r};
+const _nx=hsNext;hsNext=function(){if(mine()&&HS.lyr){HS.lyr.ab=0;HS.lyr.won=0}return _nx.apply(this,arguments)};
+const _w=hsWin;hsWin=function(){if(mine()&&HS.lyr){HS.lyr.won=1;say('Good hunt, partner! You were amazing~')}return _w.apply(this,arguments)};
+
+PASS.lyr={play:"Open with Hawk Dive to set the hawk on Dive and mark the foe as Prey (+20% damage taken). The hawk repeats its last command at the end of each of your turns and every successful hawk action gives +1 Bond (max 5). Use Call Back to heal and gain a dodge, Whistle Feint to make the foe miss, and spend Bond on Sky Hunt. At 2+ Bond, trigger Wildbond Ascendant (free, 3 turns): the hawk acts twice per turn and Bond gain doubles.",
+ p:[{i:"🦅",n:"Wildbond",k:"always",t:"Hawk commands: Dive (hawk strikes), Guard (intercepts part of the next hit), Return (heals + dodge). The hawk acts on its last command at the end of each of Lyra's turns; each action gives +1 Bond (max 5). Bond adds +3% damage per stack to Lyra's attacks and powers Sky Hunt."}]};
+
+const S=text=>['Lyra Windmere',()=>pose('face'),text];
+window.LYR_TALK=[
+ "A crab on the beach? Easy prey for a hawk with sharp eyes~",
+ "Ooh, a glowing jellyfish! Careful, partner, those tentacles sting.",
+ "Squid ink? Not on my feathers! Dive, partner!",
+ "A shark, huh? Let's see if it can catch a hawk in the open sky~",
+ "Spiky urchin! Stay low, partner, we'll strike from above.",
+ "Beach bully? My hawk doesn't like bullies. Neither do I.",
+ "Big wave monster! Ride the wind, partner — we've got this!",
+ "Salty breeze, warm sun... perfect hunting weather~",
+ "Last beast from the deep! One more hunt, partner, then we rest.",
+ "Ethan Vance! Sharp eyes, rifleman — but my hawk sees farther~",
+ "Sigrún! The frost suits you, but the summer sky belongs to us!",
+ "Two against one? Good thing my partner and I always hunt as a pair!",
+ "Dark Valkyrie! Even the darkest sky can't hide from a hawk's dive!"
+].map((q,i)=>D=>{const foe=(typeof SUMN!=='undefined'&&SUMN[i])||'';return [['Narrator',()=>pose('idle'),`🏖 Summer Event — ${foe} (Lv ${SUM_LV[i]}). ${SUM_REG[i]?SUM_REG[i].tip:i==12?SUM_DV.tip:''}`],S(q)]});
+
+const LORE="A warm, teasing falconer who fights alongside her white-and-gold hawk. She commands it to dive, guard or return, building their Bond with every hunt, and in Wildbond Ascendant the pair blaze with golden-green wind.";
+const _sr=stHeroRaw;stHeroRaw=function(id){if(id!='lyr')return _sr.apply(this,arguments);const D=HEROS.lyr,live=mine()&&STCTX=='hsolo',L=live?HS.lvl:3,mh=K.hp0+K.hpL*L;
+ return `<div class="stTop"><img src="${live?D.img():D.face()}"><div class="stId"><b style="font-size:16px">${D.n}</b><br><small>${D.t}</small><br>Lv <b>${L}</b>${live?` · Fight ${HS.stage+1}`:' (start)'}<br>HP ${live?HS.hp:mh}/${mh}${stBar(live?HS.hp:mh,mh,'linear-gradient(90deg,#e33,#f96)')}Bond ${live&&HS.lyr?HS.lyr.bond:0} / ${LG}${stBar(live&&HS.lyr?HS.lyr.bond:0,LG,'#9ad14b')}</div></div>
+<div class="stSec"><h4>📈 Stats${live?' (live)':''}</h4><table><tr><th>HP</th><td>${K.hp0} + ${K.hpL}/Lv</td></tr><tr><th>ATK</th><td>${Math.round(K.atk0+K.atkL*L)} (${K.atk0} + ${K.atkL}/Lv)</td></tr><tr><th>DEF</th><td>${Math.round(K.def0+K.defL*L)} (${K.def0} + ${K.defL}/Lv)</td></tr><tr><th>SPD</th><td>${K.spd0+L}</td></tr><tr><th>Crit</th><td>${Math.round(K.crit*100)}% (×1.8)</td></tr><tr><th>Passive</th><td>${PASS.lyr.p.map(x=>x.n+': '+x.t).join('<br>')}</td></tr><tr><th>Outfits</th><td>Armor ⇄ Swimsuit (same kit, free anytime)</td></tr><tr><th>Story</th><td>${LORE}</td></tr></table></div>
+<div class="stSec"><h4>⚔ Moves</h4>${D.cmds.filter(c=>c[0]!='lyof').map(([k,n,d])=>`<div><b>${n}</b> — ${d}</div>`).join('')}</div>`};
+const _rs=renderStatus;renderStatus=function(){_rs.apply(this,arguments);if(STW=='her'&&!(HS&&STCTX=='hsolo'))$('stBody').insertAdjacentHTML('beforeend','<hr style="border-color:#2d3a66">'+stHero('lyr'))};
+const b=$('hpLyr');if(b)b.onclick=()=>hsModeOpen('lyr');
+altUI();
+
+/* VS Heroine opponent */
+if(typeof VS_IDS!=='undefined'&&typeof VS_FOE!=='undefined'){
+ if(!VS_IDS.includes('lyr')){const d=VS_IDS.indexOf('dk');VS_IDS.splice(d>=0?d:VS_IDS.length,0,'lyr')}
+ const F=()=>(typeof E!=='undefined'&&E&&E.rv=='lyr')?E:null;
+ const art=k=>()=>{const f=F();return f&&f.asc2?I[k=='idle'?'bidle':'b'+k]:I[k]};
+ const M={ts:{n:'Talon Strike',p:1.00,w:1,im:art('talon'),msg:'slashes with Talon Strike'},
+  hd:{n:'Hawk Dive',p:1.30,w:1,im:art('dive'),msg:'sends her hawk into a Hawk Dive'},
+  cb:{n:'Call Back',p:.60,heal:.05,w:1,im:art('call'),msg:'calls her hawk back'},
+  wf:{n:'Whistle Feint',p:1.05,w:1,im:art('whistle'),msg:'whistles a Whistle Feint'},
+  sh:{n:'Sky Hunt',charge:1,p:2.20,brk:.15,w:1,im:art('ult'),cmsg:'raises her gauntlet as the hawk circles — Sky Hunt is coming!',msg:'unleashes SKY HUNT'}};
+ VS_FOE.lyr={n:'Lyra Windmere',k:'vlyr',rv:'lyr',
+  img:()=>I.idle,img2:()=>I.bidle,
+  hp:940,atk:58,def:12,boss:1,asc:.55,ascN:'WILDBOND ASCENDANT',ascE:'🦅',ascS:'🦅 WILDBOND ASCENDANT (×1.2)',
+  tip:"Lyra commands her hawk: Hawk Dive, Call Back and Whistle Feint. Every 4th turn she charges Sky Hunt — break it (15% of her HP). Below 55% HP she triggers Wildbond Ascendant.",
+  moves:[M.ts,M.hd,M.cb,M.wf,M.sh],moves2:[M.ts,M.hd,M.cb,M.wf,M.sh]};
+ if(typeof VS_TAUNT==='object')VS_TAUNT.lyr="Hehe~ Lyra Windmere and her hawk! Let's see if you can keep up with the hunt!";
+ VS_TALK['lyr:dk']=(D,F)=>[['Narrator',F.img(),`⚔ VS — Lyra Windmere vs ${F.n}`],[F.n,F.img(),"A bird and its keeper. Let's see who hunts whom."],['Lyra Windmere',()=>pose('face'),"Keeper? We're partners, sweetie. And we don't lose hunts~"],['Narrator',F.img(),`🖤 ${F.n} — ${VS_DK_TIER[VS_DK_T].n} tier. ${F.tip}`]];
+ const _core=hsEnemyCore;hsEnemyCore=async function(){
+  if(!E||E.rv!='lyr')return _core.apply(this,arguments);
+  const f=E,S=f.lyrF||(f.lyrF={turn:0,used:{}});
+  if(f.stun||f.brkd){return _core.apply(this,arguments)}
+  let m=f.charging?f.chg:null;
+  if(!m){S.turn++;
+   if(S.turn%4==0)m=M.sh;
+   else{const rot=[M.hd,M.ts,M.wf,M.cb];m=rot[(S.turn-1)%rot.length]}
+  }
+  S.used[m.n]=(S.used[m.n]||0)+1;
+  const mv=f.moves,mv2=f.moves2;
+  f.moves=f.moves2=[m];
+  try{await _core.apply(this,arguments)}finally{f.moves=mv;f.moves2=mv2}
+  hsUpd();
+ };
+}
+})();
+
+/*CAPTAIN LYSANDRA ROOK — id 'lys'. Gauge Black Powder (max 100) + Powder loads (max 5). Cutlass Flourish, Boarding Hook, Powder Keg, Broadside, King's Ransom + Black Flag Burst, Armor / Swimsuit.*/
+(function(){
+const LG=100;
+const I={idle:"img/lys_idle.jpg?v=1df55744",face:"img/lys_face.jpg?v=7ce02539",flourish:"img/lys_flourish.jpg?v=c2132684",hook:"img/lys_hook.jpg?v=5972398e",keg:"img/lys_keg.jpg?v=2433267b",broadside:"img/lys_broadside.jpg?v=bbcee77d",ult:"img/lys_ult.jpg?v=cf43b727",win:"img/lys_win.jpg?v=d8c3f8a2",
+btrans:"img/lys_btrans.jpg?v=460e7860",bidle:"img/lys_bidle.jpg?v=638e21b2",bflourish:"img/lys_bflourish.jpg?v=d4799179",bhook:"img/lys_bhook.jpg?v=1f6689da",bkeg:"img/lys_bkeg.jpg?v=7c483616",bbroadside:"img/lys_bbroadside.jpg?v=b4da6398",bult:"img/lys_bult.jpg?v=fce3724a",
+sidle:"img/lys_sidle.jpg?v=54ad5dab",sface:"img/lys_sface.jpg?v=9c89f9bb",sflourish:"img/lys_sflourish.jpg?v=46271cb7",shook:"img/lys_shook.jpg?v=1f60b004",skeg:"img/lys_skeg.jpg?v=69d6e69d",sbroadside:"img/lys_sbroadside.jpg?v=5898367d",sult:"img/lys_sult.jpg?v=098acb46",swin:"img/lys_swin.jpg?v=e319fd33",
+sbtrans:"img/lys_sbtrans.jpg?v=1f9c75fb",sbidle:"img/lys_sbidle.jpg?v=250efed0",sbflourish:"img/lys_sbflourish.jpg?v=21743129",sbhook:"img/lys_sbhook.jpg?v=c2cd2af4",sbkeg:"img/lys_sbkeg.jpg?v=11cd330d",sbbroadside:"img/lys_sbbroadside.jpg?v=d378d7d4",sbult:"img/lys_sbult.jpg?v=7bfbe7d2"};
+window.LYSIMG=I;
+GEL.blackpowder=GEL.blackpowder||['#ffb347','#3a1a08','🏴‍☠️ Black Powder'];
+const K=window.LYSK={hp0:500,hpL:54,atk0:38,atkL:5.2,def0:12,defL:2,spd0:18,crit:.15,
+ maxP:5,
+ fl:2.20,flG:20,bflLoad:2,
+ hook:2.70,hookG:20,hookCD:3,expT:2,expM:1.20,
+ kegG:18,kegCD:3,kegM:1.20,
+ bs:1.50,bs0:1.00,bsG:22,bsIgn:5,bbsIgn:4,
+ ult:3.80,ultFin:2.30,ultP:0.15,ultCost:100,bultCost:60,
+ abT:4,abDmg:1.35};
+const NAMES=['Armor','Swimsuit'];
+let LALT=0;try{LALT=localStorage.getItem('vrpg_lys_alt')=='1'?1:0}catch(e){}
+window.LALTLYS=LALT;
+const mine=()=>!!(HS&&HS.id=='lys');
+function outfit(){if(mine()&&HS.lys)return HS.lys.out;if(mine()&&HS.sum)return 1;return LALT}
+function pose(kind){
+ const p=outfit()?'s':'',T=mine()?HS.lys:null;
+ if(kind=='btrans')return I[p+'btrans']||I[p+'bidle'];
+ if(T&&T.ab){
+  if(kind=='idle')return I[p+'bidle']||I[p+'idle'];
+  if(kind=='face'||kind=='win')return I[p+kind]||I[p+'idle'];
+  return I[p+'b'+kind]||I[p+'bidle'];
+ }
+ return I[p+kind]||I[p+'idle'];
+}
+window.lysPose=pose;
+function altUI(){const b=$('hpLysAlt');if(b)b.textContent='🎨 Lysandra outfit: '+NAMES[LALT]+' ⇄';const im=document.querySelector('#hpLys img');if(im)im.src=LALT?I.sidle:I.idle;if(typeof HPPEND!=='undefined'&&HPPEND=='lys'){const m=$('hsModeImg');if(m)m.src=LALT?I.sface:I.face}}
+const save=v=>{LALT=v?1:0;window.LALTLYS=LALT;try{localStorage.setItem('vrpg_lys_alt',String(LALT))}catch(e){}altUI()};
+window.setLysAlt=function(){save(!LALT);if(mine()&&HS.lys&&!HS.busy&&!HS.sum){HS.lys.out=LALT;hsUpd()}if($('stScr')&&$('stScr').classList.contains('on'))renderStatus()};
+
+const AB=()=>!!(mine()&&HS.lys&&HS.lys.ab);
+const ignAt=ab=>ab?K.bbsIgn:K.bsIgn;
+const bsMult=p=>p<=0?K.bs0:K.bs*p;
+const CMDS=()=>{const T=mine()?HS.lys:null,c=T?T.cd:{},left=k=>c[k]>0?' · ready in '+c[k]:'',P=T?T.pwd:0,ab=AB();
+ const out=['lysof','Change Outfit',`FREE · anytime · now ${NAMES[outfit()]} → ${NAMES[1-outfit()]} · same kit`];
+ const list=[
+  ['lfl','Cutlass Flourish',`${ab?'Burst · ':''}slash ×${K.fl} · loads ${ab?K.bflLoad:1} Powder (${P}/${K.maxP}) · +${K.flG} gauge · no CD`],
+  ['lhk','Boarding Hook',`${ab?'Burst · ':''}grappling hook ×${K.hook} · Exposed: +${Math.round((K.expM-1)*100)}% damage taken ${K.expT}t · +${K.hookG} gauge · CD ${K.hookCD}${left('hook')}`],
+  ['lkg','Powder Keg',`${ab?'Burst · ':''}places a lit keg (no damage) · next Broadside or King's Ransom detonates it: ×${K.kegM} · +${K.kegG} gauge · CD ${K.kegCD}${left('keg')}`],
+  ['lbs','Broadside',`${ab?'Burst · ':''}spend all Powder: ×${K.bs} per Powder (now ×${bsMult(P).toFixed(2)}, ${P} Powder; 0 Powder = ×${K.bs0}) · at ${ignAt(ab)}+ Powder ignores DEF · +${K.bsG} gauge`],
+  ['ult',"King's Ransom",`${ab?'Burst · ':''}full broadside ×${K.ult} + cutlass finisher ×${K.ultFin} · +${K.ultP} per Powder held (keeps Powder) · ${ab?K.bultCost:K.ultCost} gauge`],
+  ['lab','Black Flag Burst',`FREE Burst once/fight · needs ${LG} gauge OR ${K.maxP} Powder · ${K.abT}t · damage ×${K.abDmg}, Cutlass Flourish loads ${K.bflLoad} Powder, Broadside ignores DEF from ${K.bbsIgn} Powder`]];
+ if(ab)list.pop();
+ list.push(out);
+ return list};
+HEROS.lys={n:'Captain Lysandra Rook',t:'Pirate Captain · Black Powder · Black Flag Burst',buffImg:()=>null,
+ img:()=>mine()&&HS.lys&&HS.lys.won?pose('win'):pose('idle'),face:()=>pose('face'),gauge:'Black Powder',crit:K.crit,
+ intro:[['Captain Lysandra Rook',()=>pose('face'),"Ahoy! Captain Lysandra Rook, at your service — and your treasure, if you're not careful~"],
+  ['Captain Lysandra Rook',()=>pose('face'),"Load the cannons, light the kegs. Nobody outruns a broadside!"]],
+ cmds:CMDS()};
+CRIT_KIT.lys={cc:0,cm:1.8};
+const _st=hsStats;hsStats=function(){if(mine()){const L=HS.lvl;return {mhp:K.hp0+K.hpL*L,atk:Math.round(K.atk0+K.atkL*L),def:Math.round(K.def0+K.defL*L),spd:K.spd0+L}}return _st.apply(this,arguments)};
+
+const gain=n=>{HS.g=Math.min(LG,HS.g+n)};
+const exposed=()=>{const f=E;return !!(f&&f.lysExp>0)};
+function lHit(m,o){if(!E||E.hp<=0)return 0;const T=HS.lys,bm=T&&T.ab?K.abDmg:1,xm=exposed()?K.expM:1;return hsHit(m*bm*xm,Object.assign({col:'#ffb347'},o||{}))}
+function loadP(n){const T=HS.lys;if(!T)return 0;const prev=T.pwd;T.pwd=Math.min(K.maxP,T.pwd+n);const got=T.pwd-prev;if(got>0)hsPop('hsHero','💣 +'+got+' Powder','#ffb347');return got}
+
+function ok(k){const T=mine()&&HS.lys;if(!T||HS.busy||E.hp<=0||HS.hp<=0)return false;
+ if(k=='lhk')return T.cd.hook<=0;
+ if(k=='lkg')return T.cd.keg<=0&&!T.keg;
+ if(k=='ult')return HS.g>=(T.ab?K.bultCost:K.ultCost);
+ if(k=='lab')return !T.ab&&!T.abU&&(HS.g>=LG||T.pwd>=K.maxP);
+ return true}
+window.lysOk=ok;
+const say=t=>{try{speak('Captain Lysandra Rook',pose('face'),t)}catch(e){}};
+const splash=(k,t,f)=>{try{adSplash(pose(k),t,f)}catch(e){}};
+function detonate(){const T=HS.lys;if(!T.keg)return 1;T.keg=0;return K.kegM}
+
+async function lysAct(k){if(!ok(k))return;HS.busy=1;const T=HS.lys;let free=0;
+ if(k=='lysof'){
+  T.out=1-T.out;free=1;if(!HS.sum)save(T.out);
+  hsLog(`🎨 Lysandra switches into her ${NAMES[T.out]}!`,'s');
+ } else if(k=='lab'){
+  T.ab=1;T.abU=1;T.abT=K.abT;T.cd.hook=0;T.cd.keg=0;free=1;
+  splash('btrans','Black Flag Burst',1);hsLog(`🏴‍☠️ <b>BLACK FLAG BURST</b> — ${K.abT} turns! The black flag unfurls: damage ×${K.abDmg}, Cutlass Flourish loads ${K.bflLoad} Powder, Broadside ignores DEF from ${K.bbsIgn} Powder.`,'h');say('Raise the black flag! No quarter!');
+  hsUpd();await wait(450);try{await splashWait()}catch(e){}
+ } else if(k=='lfl'){
+  const ab=T.ab,nm=ab?'Burst Cutlass Flourish':'Cutlass Flourish';
+  splash('flourish',nm);
+  const d=lHit(K.fl,{name:nm,slash:1});const got=loadP(ab?K.bflLoad:1);gain(K.flG);
+  hsLog(`⚔ ${nm}: <b>${d}</b>${got?` · +${got} Powder (${T.pwd}/${K.maxP})`:''}`,'h');
+ } else if(k=='lhk'){
+  const nm=T.ab?'Burst Boarding Hook':'Boarding Hook';T.cd.hook=K.hookCD;
+  splash('hook',nm);
+  const d=lHit(K.hook,{name:nm});let ex='';
+  if(E.hp>0){E.lysExp=K.expT;ex=` · 🪝 ${E.n} is Exposed (+${Math.round((K.expM-1)*100)}% damage taken, ${K.expT}t)`}
+  gain(K.hookG);
+  hsLog(`🪝 ${nm}: <b>${d}</b>${ex}`,'h');
+ } else if(k=='lkg'){
+  const nm=T.ab?'Burst Powder Keg':'Powder Keg';T.cd.keg=K.kegCD;T.keg=1;
+  splash('keg',nm);
+  gain(K.kegG);
+  hsLog(`🛢 ${nm}: a lit powder keg rolls toward ${E.n} — the next Broadside or King's Ransom detonates it (×${K.kegM}).`,'h');
+ } else if(k=='lbs'){
+  const ab=T.ab,nm=ab?'Burst Broadside':'Broadside',P=T.pwd,ign=P>=ignAt(ab);
+  splash('broadside',nm);
+  const keg=T.keg,km=detonate();
+  const r=lHit(bsMult(P)*km,{name:nm,pierce:ign?1:0});
+  T.pwd=0;gain(K.bsG);
+  hsLog(`💥 ${nm} (${P} Powder${ign?', ignores DEF':''}${keg?`, keg detonates ×${K.kegM}`:''}): <b>${r}</b>`,'h');
+ } else if(k=='ult'){
+  const ab=T.ab,nm=ab?"Burst King's Ransom":"King's Ransom",P=T.pwd;
+  HS.g-=ab?K.bultCost:K.ultCost;
+  splash('ult',nm,1);
+  const keg=T.keg,km=detonate(),bonus=P*K.ultP;
+  const r1=lHit((K.ult+bonus)*km,{name:nm,ult:1});
+  const r2=E.hp>0?lHit((K.ultFin+bonus)*km,{name:nm+' finisher',slash:1}):0;
+  hsLog(`🏴‍☠️ <b>${nm.toUpperCase()}</b> (${P} Powder held${keg?`, keg detonates ×${K.kegM}`:''}): <b>${r1}${r2?' + '+r2:''}</b>`,'h');say("King's Ransom — everything you've got is mine!");
+ }
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ if(free){HS.busy=0;hsUpd();return}
+ for(const c in T.cd)if(T.cd[c]>0)T.cd[c]--;
+ hsUpd();
+ if(E.hp>0){await wait(900);await hsEnemy(0)}
+ if(HS.hp<=0)return hsLose();
+ (HS.foes||[E]).forEach(f=>{if(f&&f.lysExp>0)f.lysExp--});
+ if(T.ab&&--T.abT<=0){T.ab=0;hsLog('🏴‍☠️ Black Flag Burst fades.','s')}
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ HS.busy=0;hsUpd();
+}
+window.lysAct=lysAct;
+const _act=hsAct;hsAct=function(k){if(mine())return lysAct(k);return _act.apply(this,arguments)};
+
+const _u=hsUpd;hsUpd=function(){if(mine()&&HS.lys)HS.g=Math.min(LG,HS.g);const r=_u.apply(this,arguments);if(mine()&&HS.lys&&E){const T=HS.lys,D=HEROS.lys;D.cmds=CMDS();
+ document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs,c=D.cmds.find(x=>x[0]==k);b.style.display=c?'':'none';b.disabled=!c||!ok(k);if(c){const h=c[1]+'<small>'+c[2]+'</small>';if(b.innerHTML!==h)b.innerHTML=h}});
+ $('hsGT').textContent=`${HS.g} / ${LG}`;const gb=$('hsGB');gb.style.width=(100*HS.g/LG)+'%';gb.style.background='linear-gradient(90deg,#3a1a08,#d2691e 45%,#ffd27a)';
+ const im=$('hsImg'),src=D.img();if(im.getAttribute('src')!==src)im.src=src;
+ $('hsSt').textContent=['🎨 '+NAMES[T.out],`💣 Powder ${'◆'.repeat(T.pwd)}${'◇'.repeat(K.maxP-T.pwd)} ${T.pwd}/${K.maxP}`,T.keg?'🛢 Keg set':'',exposed()?`🪝 Exposed ${E.lysExp}`:'',T.ab?`🏴‍☠️ BLACK FLAG ${T.abT}`:''].filter(Boolean).join(' · ')}
+ return r};
+
+const fresh=()=>({out:HS.sum?1:LALT,ab:0,abU:0,abT:0,pwd:0,keg:0,won:0,cd:{hook:0,keg:0}});
+const _hb=hsBattle;hsBattle=function(){if(mine())HS.lys=null;const r=_hb.apply(this,arguments);if(mine()){HS.g=0;HS.lys=fresh();
+ (HS.foes||[E]).forEach(f=>{if(f)f.lysExp=0});
+ const all=['lfl','lhk','lkg','lbs','ult','lab','lysof'];HEROS.lys.cmds=CMDS();
+ $('hsCmds').innerHTML=all.map(k=>{const c=HEROS.lys.cmds.find(x=>x[0]==k);return `<button data-hs="${k}">${c?c[1]:''}<small>${c?c[2]:''}</small></button>`}).join('');$('hsCmds').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
+ hsUpd()}return r};
+const _nx=hsNext;hsNext=function(){if(mine()&&HS.lys){HS.lys.ab=0;HS.lys.won=0}return _nx.apply(this,arguments)};
+const _w=hsWin;hsWin=function(){if(mine()&&HS.lys){HS.lys.won=1;say('Hahaha! Another haul for the captain!')}return _w.apply(this,arguments)};
+
+PASS.lys={play:"Load Powder (max 5) with Cutlass Flourish, then spend it all on Broadside (×0.75 per Powder; at 5 Powder it ignores DEF). Boarding Hook leaves the enemy Exposed (+20% damage taken, 2 turns), and Powder Keg makes the next Broadside or King's Ransom hit ×1.2. King's Ransom gets +0.15 per Powder held and keeps the Powder. At 100 Black Powder or 5 Powder, trigger Black Flag Burst (free) for 4 turns of ×1.25 damage, 2 Powder per Flourish, and Broadside ignoring DEF from 4 Powder.",
+ p:[{i:"💣",n:"Powder",k:"always",t:"Cutlass Flourish loads Powder (max 5). Broadside spends all Powder: ×0.75 per Powder (×0.60 with none). At 5 Powder, Broadside ignores DEF."}]};
+
+const S=text=>['Captain Lysandra Rook',()=>pose('face'),text];
+window.LYS_TALK=[
+ "A crab? Ha! Even crabs know better than to cross a pirate captain~",
+ "Glowing jellyfish? Pretty. Still getting boarded!",
+ "Squid ink on my swimsuit?! Oh, you'll pay for that in gold!",
+ "Big shark! Let's see if you can outswim a broadside!",
+ "Spiky urchin? Cute spikes. My hook's sharper.",
+ "A beach bully? Hand over the treasure and nobody gets keel-hauled.",
+ "A wave monster! All hands — fire the cannons!",
+ "Salt air, warm sand, and a fat treasure chest. Paradise!",
+ "Last beast from the deep! Time for the King's Ransom!",
+ "Ethan Vance! Sharp eyes, rifleman — but can you aim through cannon smoke?",
+ "Sigrún! Even the Frost Valkyrie can't freeze a pirate's fire~",
+ "Two against one? Hah! I've taken on whole fleets!",
+ "Dark Valkyrie! Your darkness is nothing next to the black flag!"
+].map((q,i)=>D=>{const foe=(typeof SUMN!=='undefined'&&SUMN[i])||'';return [['Narrator',()=>pose('idle'),`🏖 Summer Event — ${foe} (Lv ${SUM_LV[i]}). ${SUM_REG[i]?SUM_REG[i].tip:i==12?SUM_DV.tip:''}`],S(q)]});
+
+const LORE="A bold, laughing pirate captain who sails the sunset seas with a curved cutlass and a brass shoulder cannon. She hooks her prey, rolls lit powder kegs across the deck, and calls down thunderous broadsides before claiming the King's Ransom.";
+const _sr=stHeroRaw;stHeroRaw=function(id){if(id!='lys')return _sr.apply(this,arguments);const D=HEROS.lys,live=mine()&&STCTX=='hsolo',L=live?HS.lvl:3,mh=K.hp0+K.hpL*L;
+ return `<div class="stTop"><img src="${live?D.img():D.face()}"><div class="stId"><b style="font-size:16px">${D.n}</b><br><small>${D.t}</small><br>Lv <b>${L}</b>${live?` · Fight ${HS.stage+1}`:' (start)'}<br>HP ${live?HS.hp:mh}/${mh}${stBar(live?HS.hp:mh,mh,'linear-gradient(90deg,#e33,#f96)')}Black Powder ${live?HS.g:0} / ${LG}${stBar(live?HS.g:0,LG,'#d2691e')}</div></div>
+<div class="stSec"><h4>📈 Stats${live?' (live)':''}</h4><table><tr><th>HP</th><td>${K.hp0} + ${K.hpL}/Lv</td></tr><tr><th>ATK</th><td>${Math.round(K.atk0+K.atkL*L)} (${K.atk0} + ${K.atkL}/Lv)</td></tr><tr><th>DEF</th><td>${Math.round(K.def0+K.defL*L)} (${K.def0} + ${K.defL}/Lv)</td></tr><tr><th>SPD</th><td>${K.spd0+L}</td></tr><tr><th>Crit</th><td>${Math.round(K.crit*100)}% (×1.8)</td></tr><tr><th>Passive</th><td>${PASS.lys.p.map(x=>x.n+': '+x.t).join('<br>')}</td></tr><tr><th>Outfits</th><td>Armor ⇄ Swimsuit (same kit, free anytime)</td></tr><tr><th>Story</th><td>${LORE}</td></tr></table></div>
+<div class="stSec"><h4>⚔ Moves</h4>${D.cmds.filter(c=>c[0]!='lysof').map(([k,n,d])=>`<div><b>${n}</b> — ${d}</div>`).join('')}</div>`};
+const _rs=renderStatus;renderStatus=function(){_rs.apply(this,arguments);if(STW=='her'&&!(HS&&STCTX=='hsolo'))$('stBody').insertAdjacentHTML('beforeend','<hr style="border-color:#2d3a66">'+stHero('lys'))};
+const b=$('hpLys');if(b)b.onclick=()=>hsModeOpen('lys');
+altUI();
+
+/* VS Heroine opponent */
+if(typeof VS_IDS!=='undefined'&&typeof VS_FOE!=='undefined'){
+ if(!VS_IDS.includes('lys')){const d=VS_IDS.indexOf('dk');VS_IDS.splice(d>=0?d:VS_IDS.length,0,'lys')}
+ const F=()=>(typeof E!=='undefined'&&E&&E.rv=='lys')?E:null;
+ const art=k=>()=>{const f=F();return f&&f.asc2?I[k=='idle'?'bidle':'b'+k]:I[k]};
+ const M={fl:{n:'Cutlass Flourish',p:1.25,w:1,im:art('flourish'),msg:'slashes with a Cutlass Flourish'},
+  hk:{n:'Boarding Hook',p:1.35,w:1,im:art('hook'),msg:'hurls her Boarding Hook'},
+  kg:{n:'Powder Keg',p:1.10,w:1,im:art('keg'),msg:'kicks a lit Powder Keg across the deck'},
+  bs:{n:'Broadside',p:2.00,w:1,im:art('broadside'),msg:'fires a thunderous Broadside'},
+  kr:{n:"King's Ransom",charge:1,p:2.30,brk:.15,w:1,im:art('ult'),cmsg:"raises her cutlass as the ship's cannons roll out — King's Ransom is coming!",msg:"claims the KING'S RANSOM"}};
+ VS_FOE.lys={n:'Captain Lysandra Rook',k:'vlys',rv:'lys',
+  img:()=>I.idle,img2:()=>I.bidle,
+  hp:980,atk:60,def:12,boss:1,asc:.55,ascN:'BLACK FLAG BURST',ascE:'🏴‍☠️',ascS:'🏴‍☠️ BLACK FLAG BURST (×1.2)',
+  tip:"Lysandra loads Powder with Cutlass Flourish and spends it on Broadside. Every 4th turn she charges King's Ransom — break it (15% of her HP). Below 55% HP she triggers Black Flag Burst.",
+  moves:[M.fl,M.hk,M.kg,M.bs,M.kr],moves2:[M.fl,M.hk,M.kg,M.bs,M.kr]};
+ if(typeof VS_TAUNT==='object')VS_TAUNT.lys="Ahoy! Captain Lysandra Rook. Your treasure — or your life?";
+ VS_TALK['lys:dk']=(D,F)=>[['Narrator',F.img(),`⚔ VS — Captain Lysandra Rook vs ${F.n}`],[F.n,F.img(),"A pirate chasing gold. How small."],['Captain Lysandra Rook',()=>pose('face'),"Small? Hah! Let's see how big you talk after a broadside!"],['Narrator',F.img(),`🖤 ${F.n} — ${VS_DK_TIER[VS_DK_T].n} tier. ${F.tip}`]];
+ const _core=hsEnemyCore;hsEnemyCore=async function(){
+  if(!E||E.rv!='lys')return _core.apply(this,arguments);
+  const f=E,S=f.lysF||(f.lysF={turn:0,pwd:0,used:{}});
+  if(f.stun||f.brkd){return _core.apply(this,arguments)}
+  let m=f.charging?f.chg:null,emp=0;
+  if(!m){S.turn++;
+   if(S.turn%4==0)m=M.kr;
+   else if(S.pwd>=3){m=M.bs;emp=S.pwd>=5?1:0;S.pwd=0}
+   else{const rot=[M.fl,M.hk,M.fl,M.kg];m=rot[(S.turn-1)%rot.length];if(m==M.fl)S.pwd=Math.min(5,S.pwd+1)}
+  }
+  S.used[m.n]=(S.used[m.n]||0)+1;
+  const am=f.am,mv=f.moves,mv2=f.moves2;
+  f.am=(am||1)*(emp?1.25:1);f.moves=f.moves2=[m];
+  try{await _core.apply(this,arguments)}finally{f.am=am;f.moves=mv;f.moves2=mv2}
+  hsUpd();
+ };
+}
+})();
+
+
+/*VELMIRA GRAVES — id 'vel'. Grave Reaper. Souls (max 3). Scythe Arc, Soul Reap, Grave Lantern, Wither, Last Rites + Reaper Ascension burst, Armor / Swimsuit. DRAFT (r45), not live.*/
+(function(){
+const LG=3;
+const I={idle:"img/vel_idle.jpg?v=1725649d",face:"img/vel_face.jpg?v=6ea1aa02",arc:"img/vel_arc.jpg?v=92978492",reap:"img/vel_reap.jpg?v=eb4988ea",lantern:"img/vel_lantern.jpg?v=5c90a32b",wither:"img/vel_wither.jpg?v=983cfa1a",ult:"img/vel_ult.jpg?v=509aea87",win:"img/vel_win.jpg?v=990ed5a4",
+btrans:"img/vel_btrans.jpg?v=6612432f",bidle:"img/vel_bidle.jpg?v=d6916168",barc:"img/vel_barc.jpg?v=bac66d03",breap:"img/vel_breap.jpg?v=6fb2124d",blantern:"img/vel_blantern.jpg?v=3684a1f7",bwither:"img/vel_bwither.jpg?v=a2eaf08d",bult:"img/vel_bult.jpg?v=3a7c991e",
+sidle:"img/vel_sidle.jpg?v=8bb524ab",sface:"img/vel_sface.jpg?v=ee21bf10",sarc:"img/vel_sarc.jpg?v=c193e8fb",sreap:"img/vel_sreap.jpg?v=b374ab13",slantern:"img/vel_slantern.jpg?v=73be7a2b",swither:"img/vel_swither.jpg?v=8859a2e8",sult:"img/vel_sult.jpg?v=0702aa22",swin:"img/vel_swin.jpg?v=4356c53d",
+sbtrans:"img/vel_sbtrans.jpg?v=969c96d7",sbidle:"img/vel_sbidle.jpg?v=81cfa4f7",sbarc:"img/vel_sbarc.jpg?v=c9609a6a",sbreap:"img/vel_sbreap.jpg?v=e87975be",sblantern:"img/vel_sblantern.jpg?v=d7d28c56",sbwither:"img/vel_sbwither.jpg?v=8a8926f2",sbult:"img/vel_sbult.jpg?v=362eecc7"};
+window.VELIMG=I;
+GEL.soul=GEL.soul||['#ff4d5e','#2a060c','☠ Soul'];
+const K=window.VELK={hp0:520,hpL:57,atk0:42,atkL:5.6,def0:14,defL:2.2,spd0:18,crit:.15,
+ maxS:3,lowHp:.30,burstLow:.50,
+ arc:2.55,reap:3.35,reapCD:2,reapIgn:.20,
+ lanternSh:.12,lanternT:2,lanternCD:3,
+ wither:1.60,witherDot:.60,witherT:3,witherCD:3,witherAmp:.10,
+ ult:3.40,ultSoul:1.20,ultHeal:.10,
+ abNeed:2,abT:3,abDmg:1.30,abTaken:.85};
+const NAMES=['Armor','Swimsuit'];
+let VALT=0;try{VALT=localStorage.getItem('vrpg_vel_alt')=='1'?1:0}catch(e){}
+window.VALTVEL=VALT;
+const mine=()=>!!(HS&&HS.id=='vel');
+function outfit(){if(mine()&&HS.vel)return HS.vel.out;if(mine()&&HS.sum)return 1;return VALT}
+function pose(kind){
+ const p=outfit()?'s':'',T=mine()?HS.vel:null;
+ if(kind=='btrans')return I[p+'btrans']||I[p+'bidle'];
+ if(T&&T.ab){
+  if(kind=='idle')return I[p+'bidle']||I[p+'idle'];
+  if(kind=='face'||kind=='win')return I[p+kind]||I[p+'idle'];
+  return I[p+'b'+kind]||I[p+'bidle'];
+ }
+ return I[p+kind]||I[p+'idle'];
+}
+window.velPose=pose;
+function altUI(){const b=$('hpVelAlt');if(b)b.textContent='🎨 Velmira outfit: '+NAMES[VALT]+' ⇄';const im=document.querySelector('#hpVel img');if(im)im.src=VALT?I.sidle:I.idle;if(typeof HPPEND!=='undefined'&&HPPEND=='vel'){const m=$('hsModeImg');if(m)m.src=VALT?I.sface:I.face}}
+const save=v=>{VALT=v?1:0;window.VALTVEL=VALT;try{localStorage.setItem('vrpg_vel_alt',String(VALT))}catch(e){}altUI()};
+window.setVelAlt=function(){save(!VALT);if(mine()&&HS.vel&&!HS.busy&&!HS.sum){HS.vel.out=VALT;hsUpd()}if($('stScr')&&$('stScr').classList.contains('on'))renderStatus()};
+
+const AB=()=>!!(mine()&&HS.vel&&HS.vel.ab);
+const CMDS=()=>{const T=mine()?HS.vel:null,c=T?T.cd:{},S=T?T.souls:0,left=k=>c[k]>0?' · ready in '+c[k]:'';
+ const out=['vlof','Change Outfit',`FREE · anytime · now ${NAMES[outfit()]} → ${NAMES[1-outfit()]} · same kit`];
+ const B=AB()?'Burst · ':'';
+ const list=[
+  ['vlarc','Scythe Arc',`${B}wide slash ×${K.arc}${AB()?` (×${K.abDmg} burst)`:''} · +1 Soul if the enemy is below ${Math.round(K.lowHp*100)}% HP · no CD`],
+  ['vlreap','Soul Reap',`${B}reaping strike ×${K.reap}${AB()?` (×${K.abDmg} burst)`:''} · ignores ${Math.round(K.reapIgn*100)}% DEF · +1 Soul if the enemy is below ${Math.round(K.lowHp*100)}% HP · CD ${K.reapCD}${left('reap')}`],
+  ['vllan','Grave Lantern',`${B}shield ${Math.round(K.lanternSh*100)}% max HP for ${K.lanternT} turns · Souls can't be lost while lit · CD ${K.lanternCD}${left('lan')}`],
+  ['vlwit','Wither',`${B}curse ×${K.wither} now, then ×${K.witherDot} ATK per turn for ${K.witherT} turns · withered foes take +${Math.round(K.witherAmp*100)}% damage · CD ${K.witherCD}${left('wit')}`],
+  ['ult','Last Rites',`${B}×${K.ult} + ×${K.ultSoul} per Soul spent, spends all Souls (${S}) · at ${K.maxS} Souls heals ${Math.round(K.ultHeal*100)}% max HP · needs 1+ Soul`]];
+ if(!AB())list.push(['vlab','☠ Reaper Ascension',`FREE Burst once/fight · needs ${K.abNeed}+ Souls (Souls kept) · ${K.abT}t · damage ×${K.abDmg}, damage taken ×${K.abTaken} · hits on foes below ${Math.round(K.burstLow*100)}% HP grant Souls`]);
+ list.push(out);
+ return list};
+HEROS.vel={n:'Velmira Graves',t:'Grave Reaper · Souls · Reaper Ascension · Armor ⇄ Swimsuit',buffImg:()=>null,
+ img:()=>mine()&&HS.vel&&HS.vel.won?pose('win'):pose('idle'),face:()=>pose('face'),gauge:'Souls',crit:K.crit,
+ intro:[['Velmira Graves',()=>pose('face'),"The lantern is lit, and the grave is patient. Step closer, I'll write your last rites."],
+  ['Velmira Graves',()=>pose('face'),"Every soul I reap makes the scythe sing. Don't worry, I'll be gentle... at the end."]],
+ cmds:CMDS()};
+CRIT_KIT.vel={cc:0,cm:2.0};
+const _st=hsStats;hsStats=function(){if(mine()){const L=HS.lvl;return {mhp:K.hp0+K.hpL*L,atk:Math.round(K.atk0+K.atkL*L),def:Math.round(K.def0+K.defL*L),spd:K.spd0+L}}return _st.apply(this,arguments)};
+
+const heal=amt=>{const s=hsStats(),h=Math.min(s.mhp-HS.hp,Math.max(0,Math.round(amt)));if(h>0){HS.hp+=h;hsPop('hsHero','+'+h,'#7f7')}return h};
+function addSoul(n,why){const T=HS.vel;if(!T)return;const prev=T.souls;T.souls=Math.min(K.maxS,T.souls+n);HS.g=T.souls;if(T.souls>prev){hsPop('hsHero','☠ +'+(T.souls-prev)+' Soul','#ff6b7a');hsLog(`☠ ${why} — +${T.souls-prev} Soul (${T.souls}/${K.maxS}).`,'h')}}
+function vHit(m,o,ign){if(!E||E.hp<=0)return 0;const T=HS.vel,foe=E;
+ const bm=T.ab?K.abDmg:1,amp=foe.velW>0?(1+K.witherAmp):1;
+ const d0=foe.def;if(ign)foe.def=Math.round(d0*(1-ign));
+ let d;try{d=hsHit(m*bm*amp,Object.assign({col:'#ff4d5e'},o||{}))}finally{foe.def=d0}
+ if(d>0){const thr=T.ab?K.burstLow:K.lowHp;
+  if(foe.hp<=0){if(!foe.velSoulDown){foe.velSoulDown=1;addSoul(1,`${foe.n} falls`)}}
+  else if(foe.hp<foe.mhp*thr&&!T.soulTurn){T.soulTurn=1;addSoul(1,`struck ${foe.n} below ${Math.round(thr*100)}% HP`)}}
+ return d}
+
+window.velTaken=function(m){const T=HS.vel;if(!T)return 1;return T.ab?K.abTaken:1};
+window.velLethal=function(d){const T=HS.vel;if(!T||HS.hp<=0)return d;if(d>=HS.hp&&!T.repU&&T.souls>=1){T.repU=1;T.souls--;HS.g=T.souls;d=HS.hp-1;hsLog(`☠ <b>DEATH'S REPRIEVE</b> — a Soul is spent and Velmira survives the killing blow at 1 HP (${T.souls}/${K.maxS} Souls).`,'s')}return d};
+
+function ok(k){const T=mine()&&HS.vel;if(!T||HS.busy||!E||E.hp<=0||HS.hp<=0)return false;
+ if(k=='vlreap')return T.cd.reap<=0;
+ if(k=='vllan')return T.cd.lan<=0;
+ if(k=='vlwit')return T.cd.wit<=0;
+ if(k=='ult')return T.souls>=1;
+ if(k=='vlab')return !T.ab&&!T.abU&&T.souls>=K.abNeed;
+ return true}
+window.velOk=ok;
+const say=t=>{try{speak('Velmira Graves',pose('face'),t)}catch(e){}};
+const splash=(k,t,f)=>{try{adSplash(pose(k),t,f)}catch(e){}};
+
+async function velAct(k){if(!ok(k))return;HS.busy=1;const T=HS.vel;let free=0;
+ if(k=='vlof'){
+  T.out=1-T.out;free=1;if(!HS.sum)save(T.out);
+  hsLog(`🎨 Velmira switches into her ${NAMES[T.out]}!`,'s');
+ } else if(k=='vlab'){
+  T.ab=1;T.abU=1;T.abT=K.abT;free=1;
+  splash('btrans','Reaper Ascension',1);hsLog(`☠ <b>REAPER ASCENSION</b> — ${K.abT} turns! Crimson flame wings unfold: damage ×${K.abDmg}, damage taken ×${K.abTaken}.`,'h');say('Rise, my flame. The reaper ascends.');
+  hsUpd();await wait(450);try{await splashWait()}catch(e){}
+ } else if(k=='vlarc'){
+  const nm=T.ab?'Ascension Scythe Arc':'Scythe Arc';
+  splash('arc',nm);const r=vHit(K.arc,{name:nm});
+  hsLog(`☠ ${nm}: <b>${r}</b>`,'h');
+ } else if(k=='vlreap'){
+  const nm=T.ab?'Ascension Soul Reap':'Soul Reap';
+  T.cd.reap=K.reapCD;splash('reap',nm);const r=vHit(K.reap,{name:nm},K.reapIgn);
+  hsLog(`☠ ${nm} (ignores ${Math.round(K.reapIgn*100)}% DEF): <b>${r}</b>`,'h');
+ } else if(k=='vllan'){
+  const nm=T.ab?'Ascension Grave Lantern':'Grave Lantern';
+  T.cd.lan=K.lanternCD;splash('lantern',nm);
+  const s=hsStats(),add=Math.round(s.mhp*K.lanternSh),cap=Math.round(s.mhp*0.5);
+  HS.sh=Math.min(cap,(HS.sh||0)+add);T.shT=K.lanternT;T.shAmt=(T.shAmt||0)+add;T.litT=K.lanternT;
+  hsLog(`🏮 ${nm}: 🛡 shield <b>${add}</b> for ${K.lanternT} turns · the lantern is lit, Souls are safe.`,'h');
+ } else if(k=='vlwit'){
+  const nm=T.ab?'Ascension Wither':'Wither';
+  T.cd.wit=K.witherCD;splash('wither',nm);const r=vHit(K.wither,{name:nm});
+  if(E&&E.hp>0)E.velW=K.witherT;
+  hsLog(`🥀 ${nm}: <b>${r}</b> · Withered ${K.witherT}t (×${K.witherDot} ATK per turn, takes +${Math.round(K.witherAmp*100)}% damage)`,'h');
+ } else if(k=='ult'){
+  const nm=T.ab?'Ascension Last Rites':'Last Rites',sp=T.souls;
+  T.souls=0;HS.g=0;splash('ult',nm,1);
+  const r=vHit(K.ult+K.ultSoul*sp,{name:nm,ult:1});
+  const uh=sp>=K.maxS?heal(hsStats().mhp*K.ultHeal):0;
+  hsLog(`☠ <b>${nm.toUpperCase()}</b> (${sp} Soul${sp==1?'':'s'} spent): <b>${r}</b>${uh?` · heals <b>${uh}</b>`:''}`,'h');say('Rest now. Last Rites.');
+ }
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ if(free){HS.busy=0;hsUpd();return}
+ for(const c in T.cd)if(T.cd[c]>0)T.cd[c]--;
+ T.soulTurn=0;
+ hsUpd();
+ if(E.hp>0){await wait(900);await hsEnemy(0)}
+ if(HS.hp<=0)return hsLose();
+ if(T.shT>0&&!--T.shT){if(T.shAmt>0&&HS.sh>0)HS.sh=Math.max(0,HS.sh-T.shAmt);T.shAmt=0;hsLog('🏮 The grave lantern shield fades.','s')}
+ if(T.litT>0)T.litT--;
+ if(T.ab&&--T.abT<=0){T.ab=0;hsLog('☠ Reaper Ascension fades.','s')}
+ hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
+ HS.busy=0;hsUpd();
+}
+window.velAct=velAct;
+const _act=hsAct;hsAct=function(k){if(mine())return velAct(k);return _act.apply(this,arguments)};
+
+const _core0=hsEnemyCore;hsEnemyCore=async function(){
+ if(mine()&&E&&E.hp>0&&E.velW>0){const s=hsStats();const b=Math.max(1,Math.round(s.atk*K.witherDot*(HS.vel&&HS.vel.ab?K.abDmg:1)));E.hp=Math.max(0,E.hp-b);E.velW--;
+  hsLog(`🥀 Wither: <b>${b}</b>${E.velW?` (${E.velW}t left)`:''}`,'h');hsPop('hsPic',b,'#ff4d5e');hsUpd();await wait(500);
+  if(E.hp<=0){if(!E.velSoulDown){E.velSoulDown=1;addSoul(1,`${E.n} falls`)}return}}
+ return _core0.apply(this,arguments)};
+
+const _u=hsUpd;hsUpd=function(){if(mine()&&HS.vel)HS.g=HS.vel.souls;const r=_u.apply(this,arguments);if(mine()&&HS.vel&&E){const T=HS.vel,D=HEROS.vel;D.cmds=CMDS();
+ document.querySelectorAll('#hsCmds [data-hs]').forEach(b=>{const k=b.dataset.hs,c=D.cmds.find(x=>x[0]==k);b.style.display=c?'':'none';b.disabled=!c||!ok(k);if(c){const h=c[1]+'<small>'+c[2]+'</small>';if(b.innerHTML!==h)b.innerHTML=h}});
+ $('hsGT').textContent=`${T.souls} / ${LG}`;const gb=$('hsGB');gb.style.width=(100*T.souls/LG)+'%';gb.style.background='linear-gradient(90deg,#2a060c,#c81e3a 45%,#ff8a8a)';
+ const im=$('hsImg'),src=D.img();if(im.getAttribute('src')!==src)im.src=src;
+ $('hsSt').textContent=['🎨 '+NAMES[T.out],`☠ Souls ${'◆'.repeat(T.souls)}${'◇'.repeat(K.maxS-T.souls)} ${T.souls}/${K.maxS}`,T.ab?`☠ REAPER ASCENSION ${T.abT}`:'',T.shT>0?`🏮 Shield ${T.shT}`:'',T.repU?'':'☠ Reprieve ready',E&&E.velW>0?`🥀 Wither ${E.velW}`:''].filter(Boolean).join(' · ')}
+ return r};
+
+const fresh=()=>({out:HS.sum?1:VALT,ab:0,abU:0,abT:0,souls:0,soulTurn:0,repU:0,shT:0,shAmt:0,litT:0,won:0,cd:{reap:0,lan:0,wit:0}});
+const _hb=hsBattle;hsBattle=function(){if(mine())HS.vel=null;const r=_hb.apply(this,arguments);if(mine()){HS.g=0;HS.vel=fresh();HS.sh=0;
+ const all=['vlarc','vlreap','vllan','vlwit','ult','vlab','vlof'];HEROS.vel.cmds=CMDS();
+ $('hsCmds').innerHTML=all.map(k=>{const c=HEROS.vel.cmds.find(x=>x[0]==k);return `<button data-hs="${k}">${c?c[1]:''}<small>${c?c[2]:''}</small></button>`}).join('');$('hsCmds').querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>hsAct(b.dataset.hs));
+ hsUpd()}return r};
+const _nx=hsNext;hsNext=function(){if(mine()&&HS.vel){HS.vel.ab=0;HS.vel.won=0}return _nx.apply(this,arguments)};
+const _w=hsWin;hsWin=function(){if(mine()&&HS.vel){HS.vel.won=1;say('Another name for the ledger. Rest well.')}return _w.apply(this,arguments)};
+
+PASS.vel={play:"Open with Scythe Arc and Wither, and keep Wither up. Use Grave Lantern before big enemy hits. Once the enemy drops below 30% HP, switch to Soul Reap and Scythe Arc to collect Souls, then spend all 3 on Last Rites. Keep 1 Soul in reserve if a killing blow is likely: Death's Reprieve spends 1 Soul to survive it at 1 HP. At 2+ Souls, Reaper Ascension (free) boosts damage and lets hits below 50% HP gather Souls.",
+ p:[{i:"☠",n:"Souls",k:"always",t:"Gain 1 Soul (max 3) when a hit lands on an enemy below 30% HP (once per turn) and whenever an enemy falls. Souls power Last Rites. Death's Reprieve: once per battle, a killing blow is survived at 1 HP by spending 1 Soul."}]};
+
+const S=text=>['Velmira Graves',()=>pose('face'),text];
+window.VEL_TALK=[
+ "A crab on the black sand? Even shells have souls, little one.",
+ "Jellyfish glow like grave lanterns. How sweet.",
+ "Ink in the tide... the deep keeps its own graves.",
+ "A shark? Come, let's see whose teeth are sharper than my scythe.",
+ "Spines won't stop a reaper, urchin.",
+ "Beach bully. The tide takes everyone eventually.",
+ "A wave with a temper. I'll reap it all the same.",
+ "Salt and soul flame, what a lovely mist.",
+ "The last beast of the deep. I'll light the lantern for you.",
+ "Ethan Vance. Your aim is famous. My scythe doesn't miss either.",
+ "Sigrún, frost and graves are old friends. Shall we dance?",
+ "Two against one? More souls for the lantern.",
+ "Dark Valkyrie. Even darkness answers to the reaper."
+].map((q,i)=>D=>{const foe=(typeof SUMN!=='undefined'&&SUMN[i])||'';return [['Narrator',()=>pose('idle'),`🏖 Summer Event — ${foe} (Lv ${SUM_LV[i]}). ${SUM_REG[i]?SUM_REG[i].tip:i==12?SUM_DV.tip:''}`],S(q)]});
+
+const LORE="A quiet grave reaper who walks moonlit shores with a full-size scythe and a crimson grave lantern. She gathers the Souls of the fallen to fuel Last Rites, and in Reaper Ascension her wings burn with crimson soul flame.";
+const _sr=stHeroRaw;stHeroRaw=function(id){if(id!='vel')return _sr.apply(this,arguments);const D=HEROS.vel,live=mine()&&STCTX=='hsolo',L=live?HS.lvl:3,mh=K.hp0+K.hpL*L;
+ return `<div class="stTop"><img src="${live?D.img():D.face()}"><div class="stId"><b style="font-size:16px">${D.n}</b><br><small>${D.t}</small><br>Lv <b>${L}</b>${live?` · Fight ${HS.stage+1}`:' (start)'}<br>HP ${live?HS.hp:mh}/${mh}${stBar(live?HS.hp:mh,mh,'linear-gradient(90deg,#e33,#f96)')}Souls ${live&&HS.vel?HS.vel.souls:0} / ${LG}${stBar(live&&HS.vel?HS.vel.souls:0,LG,'#c81e3a')}</div></div>
+<div class="stSec"><h4>📈 Stats${live?' (live)':''}</h4><table><tr><th>HP</th><td>${K.hp0} + ${K.hpL}/Lv</td></tr><tr><th>ATK</th><td>${Math.round(K.atk0+K.atkL*L)} (${K.atk0} + ${K.atkL}/Lv)</td></tr><tr><th>DEF</th><td>${Math.round(K.def0+K.defL*L)} (${K.def0} + ${K.defL}/Lv)</td></tr><tr><th>SPD</th><td>${K.spd0+L}</td></tr><tr><th>Crit</th><td>${Math.round(K.crit*100)}% (×2)</td></tr><tr><th>Passive</th><td>${PASS.vel.p.map(x=>x.n+': '+x.t).join('<br>')}</td></tr><tr><th>Outfits</th><td>Armor ⇄ Swimsuit (same kit, free anytime)</td></tr><tr><th>Story</th><td>${LORE}</td></tr></table></div>
+<div class="stSec"><h4>⚔ Moves</h4>${D.cmds.filter(c=>c[0]!='vlof').map(([k,n,d])=>`<div><b>${n}</b> — ${d}</div>`).join('')}</div>`};
+const _rs=renderStatus;renderStatus=function(){_rs.apply(this,arguments);if(STW=='her'&&!(HS&&STCTX=='hsolo'))$('stBody').insertAdjacentHTML('beforeend','<hr style="border-color:#2d3a66">'+stHero('vel'))};
+const b=$('hpVel');if(b)b.onclick=()=>hsModeOpen('vel');
+altUI();
+
+/* VS Heroine opponent */
+if(typeof VS_IDS!=='undefined'&&typeof VS_FOE!=='undefined'){
+ if(!VS_IDS.includes('vel')){const d=VS_IDS.indexOf('ves');VS_IDS.splice(d>=0?d+1:VS_IDS.length,0,'vel')}
+ const F=()=>(typeof E!=='undefined'&&E&&E.rv=='vel')?E:null;
+ const art=k=>()=>{const f=F();return f&&f.asc2?I[k=='idle'?'bidle':'b'+k]:I[k]};
+ const M={arc:{n:'Scythe Arc',p:1.05,w:1,im:art('arc'),msg:'sweeps a crimson Scythe Arc'},
+  reap:{n:'Soul Reap',p:1.35,w:1,im:art('reap'),msg:'hooks out a soul with Soul Reap'},
+  lan:{n:'Grave Lantern',guard:1,w:1,im:art('lantern'),msg:'raises the Grave Lantern'},
+  wit:{n:'Wither',p:.85,w:1,im:art('wither'),msg:'casts crimson withering fire'},
+  lr:{n:'Last Rites',charge:1,p:2.20,brk:.15,w:1,im:art('ult'),cmsg:'raises her scythe before the blood moon — Last Rites is coming!',msg:'delivers LAST RITES'}};
+ VS_FOE.vel={n:'Velmira Graves',k:'vvel',rv:'vel',
+  img:()=>I.idle,img2:()=>I.bidle,
+  hp:960,atk:58,def:12,boss:1,asc:.55,ascN:'REAPER ASCENSION',ascE:'☠',ascS:'☠ REAPER ASCENSION (×1.2)',
+  tip:"Velmira gathers Souls as the fight goes on. She guards with Grave Lantern and curses with Wither. Every 4th turn she charges Last Rites — break it (15% of her HP). Below 55% HP she triggers Reaper Ascension.",
+  moves:[M.arc,M.reap,M.lan,M.wit,M.lr],moves2:[M.arc,M.reap,M.wit,M.lr]};
+ if(typeof VS_TAUNT==='object')VS_TAUNT.vel="The grave is patient, Valkyrie. So am I.";
+ VS_TALK['vel:dk']=(D,F)=>[['Narrator',F.img(),`⚔ VS — Velmira Graves vs ${F.n}`],[F.n,F.img(),"A reaper on my range? Cute lantern."],['Velmira Graves',()=>pose('face'),"Bullets can't kill what's already promised to the grave. Draw."],['Narrator',F.img(),`🖤 ${F.n} — ${VS_DK_TIER[VS_DK_T].n} tier. ${F.tip}`]];
+ const _core=hsEnemyCore;hsEnemyCore=async function(){
+  if(!E||E.rv!='vel')return _core.apply(this,arguments);
+  const f=E,S=f.velF||(f.velF={turn:0});
+  if(f.stun||f.brkd){return _core.apply(this,arguments)}
+  let m=f.charging?f.chg:null;
+  if(!m){S.turn++;
+   if(S.turn%4==0)m=M.lr;
+   else{const rot=[M.arc,M.wit,M.reap,M.lan];m=rot[(S.turn-1)%rot.length]}
+  }
+  const am=f.am,mv=f.moves,mv2=f.moves2;
+  f.moves=f.moves2=[m];
   try{await _core.apply(this,arguments)}finally{f.am=am;f.moves=mv;f.moves2=mv2}
   hsUpd();
  };
