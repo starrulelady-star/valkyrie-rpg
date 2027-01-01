@@ -7101,10 +7101,10 @@ window.VELIMG=I;
 GEL.soul=GEL.soul||['#ff4d5e','#2a060c','☠ Soul'];
 const K=window.VELK={hp0:520,hpL:57,atk0:42,atkL:5.6,def0:14,defL:2.2,spd0:18,crit:.15,
  maxS:3,lowHp:.30,burstLow:.50,
- arc:2.55,reap:3.35,reapCD:2,reapIgn:.20,
- lanternSh:.12,lanternT:2,lanternCD:3,
+ arc:2.55,reap:3.35,reapCD:2,reapIgn:.20,reapLS:.20,
+ lanternSh:.12,lanternT:2,lanternCD:3,lanternHeal:.06,
  wither:1.60,witherDot:.60,witherT:3,witherCD:3,witherAmp:.10,
- ult:3.40,ultSoul:1.20,ultHeal:.10,
+ ult:3.40,ultSoul:1.20,ultHeal:.10,ultSoulHeal:.06,
  abNeed:1,abT:3,abDmg:1.30,abTaken:.85};
 const NAMES=['Armor','Swimsuit'];
 let VALT=0;try{VALT=localStorage.getItem('vrpg_vel_alt')=='1'?1:0}catch(e){}
@@ -7127,15 +7127,16 @@ const save=v=>{VALT=v?1:0;window.VALTVEL=VALT;try{localStorage.setItem('vrpg_vel
 window.setVelAlt=function(){save(!VALT);if(mine()&&HS.vel&&!HS.busy&&!HS.sum){HS.vel.out=VALT;hsUpd()}if($('stScr')&&$('stScr').classList.contains('on'))renderStatus()};
 
 const AB=()=>!!(mine()&&HS.vel&&HS.vel.ab);
-const CMDS=()=>{const T=mine()?HS.vel:null,c=T?T.cd:{},S=T?T.souls:0,left=k=>c[k]>0?' · ready in '+c[k]:'';
+const ultPct=n=>Math.round(100*(n>=K.maxS?Math.max(n*K.ultSoulHeal,K.ultHeal):n*K.ultSoulHeal));
+ const CMDS=()=>{const T=mine()?HS.vel:null,c=T?T.cd:{},S=T?T.souls:0,left=k=>c[k]>0?' · ready in '+c[k]:'';
  const out=['vlof','Change Outfit',`FREE · anytime · now ${NAMES[outfit()]} → ${NAMES[1-outfit()]} · same kit`];
  const B=AB()?'Burst · ':'';
  const list=[
   ['vlarc','Scythe Arc',`${B}wide slash ×${K.arc}${AB()?` (×${K.abDmg} burst)`:''} · +1 Soul if the enemy is below ${Math.round(K.lowHp*100)}% HP · no CD`],
-  ['vlreap','Soul Reap',`${B}reaping strike ×${K.reap}${AB()?` (×${K.abDmg} burst)`:''} · ignores ${Math.round(K.reapIgn*100)}% DEF · +1 Soul if the enemy is below ${Math.round(K.lowHp*100)}% HP · CD ${K.reapCD}${left('reap')}`],
-  ['vllan','Grave Lantern',`${B}shield ${Math.round(K.lanternSh*100)}% max HP for ${K.lanternT} turns · Souls can't be lost while lit · CD ${K.lanternCD}${left('lan')}`],
+  ['vlreap','Soul Reap',`${B}reaping strike ×${K.reap}${AB()?` (×${K.abDmg} burst)`:''} · ignores ${Math.round(K.reapIgn*100)}% DEF · heals ${Math.round(K.reapLS*100)}% of damage dealt · +1 Soul if the enemy is below ${Math.round(K.lowHp*100)}% HP · CD ${K.reapCD}${left('reap')}`],
+  ['vllan','Grave Lantern',`${B}shield ${Math.round(K.lanternSh*100)}% max HP for ${K.lanternT} turns · Souls can't be lost while lit · heals ${Math.round(K.lanternHeal*100)}% max HP when it expires (even if broken) · CD ${K.lanternCD}${left('lan')}`],
   ['vlwit','Wither',`${B}curse ×${K.wither} now, then ×${K.witherDot} ATK per turn for ${K.witherT} turns · withered foes take +${Math.round(K.witherAmp*100)}% damage · CD ${K.witherCD}${left('wit')}`],
-  ['ult','Last Rites',`${B}×${K.ult} + ×${K.ultSoul} per Soul spent, spends all Souls (${S}) · at ${K.maxS} Souls heals ${Math.round(K.ultHeal*100)}% max HP · needs 1+ Soul`]];
+  ['ult','Last Rites',`${B}×${K.ult} + ×${K.ultSoul} per Soul spent, spends all Souls (${S}) · heals ${Math.round(K.ultSoulHeal*100)}% max HP per Soul spent (now ${ultPct(S)}%; ${K.maxS} Souls: ${ultPct(K.maxS)}%) · needs 1+ Soul`]];
  if(!AB())list.push(['vlab','☠ Reaper Ascension',`FREE Burst once/fight · needs ${K.abNeed}+ Soul${K.abNeed==1?'':'s'} (Souls kept) · ${K.abT}t · damage ×${K.abDmg}, damage taken ×${K.abTaken} · hits on foes below ${Math.round(K.burstLow*100)}% HP grant Souls`]);
  list.push(out);
  return list};
@@ -7188,6 +7189,8 @@ async function velAct(k){if(!ok(k))return;HS.busy=1;const T=HS.vel;let free=0;
   const nm=T.ab?'Ascension Soul Reap':'Soul Reap';
   T.cd.reap=K.reapCD;splash('reap',nm);const r=vHit(K.reap,{name:nm},K.reapIgn);
   hsLog(`☠ ${nm} (ignores ${Math.round(K.reapIgn*100)}% DEF): <b>${r}</b>`,'h');
+   const rh=r>0?heal(r*K.reapLS):0;
+   if(rh>0)hsLog(`💚 ${nm} steals life: Velmira heals <b>${rh}</b> HP.`,'h');
  } else if(k=='vllan'){
   const nm=T.ab?'Ascension Grave Lantern':'Grave Lantern';
   T.cd.lan=K.lanternCD;splash('lantern',nm);
@@ -7203,7 +7206,7 @@ async function velAct(k){if(!ok(k))return;HS.busy=1;const T=HS.vel;let free=0;
   const nm=T.ab?'Ascension Last Rites':'Last Rites',sp=T.souls;
   T.souls=0;HS.g=0;splash('ult',nm,1);
   const r=vHit(K.ult+K.ultSoul*sp,{name:nm,ult:1});
-  const uh=sp>=K.maxS?heal(hsStats().mhp*K.ultHeal):0;
+  const up=sp>=K.maxS?Math.max(sp*K.ultSoulHeal,K.ultHeal):sp*K.ultSoulHeal;const uh=sp>0?heal(hsStats().mhp*up):0;
   hsLog(`☠ <b>${nm.toUpperCase()}</b> (${sp} Soul${sp==1?'':'s'} spent): <b>${r}</b>${uh?` · heals <b>${uh}</b>`:''}`,'h');say('Rest now. Last Rites.');
  }
  hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
@@ -7213,7 +7216,7 @@ async function velAct(k){if(!ok(k))return;HS.busy=1;const T=HS.vel;let free=0;
  hsUpd();
  if(E.hp>0){await wait(900);await hsEnemy(0)}
  if(HS.hp<=0)return hsLose();
- if(T.shT>0&&!--T.shT){if(T.shAmt>0&&HS.sh>0)HS.sh=Math.max(0,HS.sh-T.shAmt);T.shAmt=0;hsLog('🏮 The grave lantern shield fades.','s')}
+ if(T.shT>0&&!--T.shT){if(T.shAmt>0&&HS.sh>0)HS.sh=Math.max(0,HS.sh-T.shAmt);T.shAmt=0;const lh=heal(hsStats().mhp*K.lanternHeal);hsLog(`🏮 The grave lantern shield fades.${lh?' It heals Velmira for <b>'+lh+'</b> HP.':''}`,'s')}
  if(T.litT>0)T.litT--;
  if(T.ab&&--T.abT<=0){T.ab=0;hsLog('☠ Reaper Ascension fades.','s')}
  hsFoeCheck();if((HS.foes||[E]).every(f=>f.hp<=0))return hsWin();
@@ -7243,8 +7246,8 @@ const _hb=hsBattle;hsBattle=function(){if(mine())HS.vel=null;const r=_hb.apply(t
 const _nx=hsNext;hsNext=function(){if(mine()&&HS.vel){HS.vel.ab=0;HS.vel.won=0}return _nx.apply(this,arguments)};
 const _w=hsWin;hsWin=function(){if(mine()&&HS.vel){HS.vel.won=1;say('Another name for the ledger. Rest well.')}return _w.apply(this,arguments)};
 
-PASS.vel={play:"Open with Scythe Arc and Wither, and keep Wither up. Use Grave Lantern before big enemy hits. Once the enemy drops below 30% HP, switch to Soul Reap and Scythe Arc to collect Souls, then spend all 3 on Last Rites. Keep 1 Soul in reserve if a killing blow is likely: Death's Reprieve spends 1 Soul to survive it at 1 HP. At 1+ Soul, Reaper Ascension (free) boosts damage and lets hits below 50% HP gather Souls.",
- p:[{i:"☠",n:"Souls",k:"always",t:"Gain 1 Soul (max 3) when a hit lands on an enemy below 30% HP (once per turn) and whenever an enemy falls. Souls power Last Rites. Death's Reprieve: once per battle, a killing blow is survived at 1 HP by spending 1 Soul."}]};
+PASS.vel={play:"Open with Scythe Arc and Wither, and keep Wither up. Use Grave Lantern before big enemy hits; it also heals her when its duration ends, even if the shield was broken. Use Soul Reap whenever she needs health: it steals life equal to 20% of the damage dealt. Once the enemy drops below 30% HP, switch to Soul Reap and Scythe Arc to collect Souls, then spend them on Last Rites; each Soul heals her. Keep 1 Soul in reserve if a killing blow is likely: Death's Reprieve spends 1 Soul to survive it at 1 HP. At 1+ Soul, Reaper Ascension (free) boosts damage and lets hits below 50% HP gather Souls.",
+ p:[{i:"☠",n:"Souls",k:"always",t:"Gain 1 Soul (max 3) when a hit lands on an enemy below 30% HP (once per turn) and whenever an enemy falls. Souls power Last Rites, which heals 6% max HP per Soul spent (6%, 12% or 18% for 1, 2 or 3 Souls), including in Reaper Ascension. Soul Reap heals 20% of the damage it deals. Grave Lantern heals 6% max HP once when its 2 turns end, even if the shield broke earlier. Death's Reprieve: once per battle, a killing blow is survived at 1 HP by spending 1 Soul."}]};
 
 const S=text=>['Velmira Graves',()=>pose('face'),text];
 window.VEL_TALK=[
