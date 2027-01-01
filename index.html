@@ -7439,4 +7439,668 @@ for(const id of Object.keys(IDS)){
 }
 })();
 
+
+/* ===== GAUNTLET MODE (r54_gauntlet draft) ===== */
+(function(){
+const GAUNTLET_LEN = 5; // Number of random Nightmare heroines before Final Boss Dark Valkyrie (total fights = GAUNTLET_LEN + 1)
+const GNT_CFG = {
+  foeHp: 2.50, foeAtk: 1.52, foeDef: 5, ramp: 0.05,
+  capHp: 2750, capAtk: 96,
+  dkHp: 2.70, dkAtk: 1.58, dkDef: 5,
+  healPct: 0.20,
+  aiBoost: true
+};
+
+const BLESSINGS = [
+  { id:'heal', emo:'🧪', name:'Field Triage', desc:'Restore +30% Max HP right now', tag:'Instant Heal' },
+  { id:'atk',  emo:'⚔',  name:'Sharpened Edge', desc:'+10% ATK for the rest of the run', tag:'Offense' },
+  { id:'def',  emo:'🛡',  name:'Iron Ward', desc:'+3 DEF for the rest of the run · heal +8% Max HP', tag:'Defense' },
+  { id:'vit',  emo:'💖', name:'Vitality Surge', desc:'+12% Max HP (heals the gain + 8% Max HP)', tag:'Max HP' },
+  { id:'fury', emo:'⚡', name:'Relentless Fury', desc:'+7% ATK and +2 DEF for the rest of the run', tag:'Hybrid' }
+];
+
+let GNT_QUICK = false; // true when entered from Title -> Gauntlet Mode
+
+// ---- Styles (matching existing Valkyrie RPG dark/gold palette, mobile-first for iPhone Chrome) ----
+const st = document.createElement('style');
+st.textContent = `
+#gntBar{display:none;width:100%;margin:4px 0 6px;padding:7px 10px;border-radius:10px;border:1.5px solid #ff6a4a;background:linear-gradient(90deg,rgba(70,18,16,.92),rgba(24,14,42,.92));color:#ffe8d0;font-size:12px;box-sizing:border-box}
+#gntBar.on{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+#gntBar .gbTitle{font-weight:700;color:#ffd08a;font-size:13px;letter-spacing:.2px}
+#gntBar .gbPips{display:flex;align-items:center;gap:4px;font-size:12px}
+#gntBar .gbPip{width:14px;height:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;border:1px solid #665;background:#161a2e;color:#89a}
+#gntBar .gbPip.done{background:#c9a24a;border-color:#ffe08a;color:#111;font-weight:700}
+#gntBar .gbPip.cur{background:#ff6a4a;border-color:#ffd08a;color:#fff;box-shadow:0 0 6px rgba(255,106,74,.8)}
+#gntBar .gbPip.boss{border-color:#a86cff;color:#d8b8ff}
+#gntBar .gbPip.boss.cur{background:#7a2cff;border-color:#e0c0ff;box-shadow:0 0 8px rgba(168,108,255,.9)}
+#gntBar .gbBuffs{width:100%;font-size:11px;color:#9de0ff;border-top:1px solid rgba(255,255,255,.1);padding-top:4px;display:none}
+#gntBar .gbBuffs.on{display:block}
+
+#gntPickBanner{display:none;width:100%;max-width:520px;margin:4px 0 8px;padding:8px 12px;border-radius:12px;border:1.5px solid #ff6a4a;background:linear-gradient(90deg,#3d1210,#1e0d2a);color:#ffe4cc;font-size:13px;text-align:center;box-sizing:border-box}
+#gntPickBanner.on{display:block}
+
+.gntOverlay{position:fixed;inset:0;z-index:920;background:rgba(7,10,22,.96);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding:14px 12px 28px;box-sizing:border-box}
+.gntOverlay.on{display:flex;flex-direction:column;align-items:center}
+.gntCard{width:100%;max-width:460px;background:linear-gradient(180deg,#121a34,#0b1022);border:2px solid #c9a24a;border-radius:16px;padding:14px;box-sizing:border-box;color:#eef;box-shadow:0 10px 32px rgba(0,0,0,.65)}
+.gntCard.win{border-color:#ffd86a;box-shadow:0 0 28px rgba(255,216,106,.28)}
+.gntCard.lose{border-color:#e05050;box-shadow:0 0 24px rgba(224,80,80,.25)}
+.gntHead{text-align:center;margin-bottom:10px}
+.gntHead h2{margin:0;font-size:22px;color:#ffe08a}
+.gntHead .gntSub{font-size:13px;color:#bcd;margin-top:3px}
+.gntBadge{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#3a2808;border:1px solid #ffd86a;color:#ffe89a;font-size:12px;font-weight:700}
+
+.gntHpBox{background:#0a1226;border:1px solid #2b3c68;border-radius:12px;padding:10px;margin:10px 0}
+.gntHpRow{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:#cfe}
+.gntHpTrack{height:10px;border-radius:6px;background:#1a223a;overflow:hidden}
+.gntHpFill{height:100%;border-radius:6px;background:linear-gradient(90deg,#2ecc71,#7fffa0);transition:width .35s ease}
+
+.gntNext{display:flex;align-items:center;gap:10px;background:#15122b;border:1px solid #6a44aa;border-radius:12px;padding:9px;margin:10px 0}
+.gntNext img{width:54px;height:54px;border-radius:10px;object-fit:cover;object-position:50% 18%;border:1.5px solid #c9a24a;flex-shrink:0}
+.gntNext.boss{background:linear-gradient(90deg,#250d3a,#140822);border-color:#b46cff}
+.gntNext b{color:#ffe08a;font-size:14px}
+.gntNext small{display:block;color:#cbd;font-size:12px;margin-top:2px}
+
+.gntBlessTitle{font-size:13px;font-weight:700;color:#ffe08a;margin:10px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.gntBlessList{display:flex;flex-direction:column;gap:8px}
+.gntBlessBtn{width:100%;min-height:56px;padding:10px 12px;border-radius:12px;border:1.5px solid #4a6298;background:linear-gradient(180deg,#1b284d,#111a34);color:#fff;text-align:left;display:flex;align-items:center;gap:10px;cursor:pointer;touch-action:manipulation;box-sizing:border-box}
+.gntBlessBtn:active{transform:scale(.98);border-color:#ffe08a}
+.gntBlessBtn .gbEmo{font-size:24px;width:32px;text-align:center;flex-shrink:0}
+.gntBlessBtn .gbTxt b{display:block;font-size:15px;color:#ffe08a}
+.gntBlessBtn .gbTxt small{display:block;font-size:12px;color:#cde;margin-top:2px}
+.gntBlessBtn .gbTag{margin-left:auto;font-size:10px;padding:2px 7px;border-radius:8px;background:rgba(255,224,138,.12);border:1px solid rgba(255,224,138,.35);color:#ffe08a;white-space:nowrap}
+
+.gntHeroRow{display:flex;align-items:center;gap:12px;background:#0a1226;border:1px solid #2d3e6a;border-radius:12px;padding:10px;margin:10px 0}
+.gntHeroRow img{width:68px;height:68px;border-radius:12px;object-fit:cover;object-position:50% 18%;border:2px solid #c9a24a;flex-shrink:0}
+.gntStatsGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}
+.gntStat{background:#0b1328;border:1px solid #283860;border-radius:10px;padding:7px 9px;font-size:12px;color:#bcd}
+.gntStat b{display:block;font-size:15px;color:#ffe08a;margin-top:1px}
+
+.gntRoster{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.gntFoeCell{background:#0c1428;border:1px solid #2a3758;border-radius:10px;padding:6px 4px;text-align:center;font-size:11px;color:#cde}
+.gntFoeCell.beat{border-color:#4ec970;background:#0e2218}
+.gntFoeCell.fell{border-color:#e05050;background:#2a1014}
+.gntFoeCell.boss{border-color:#9a5cff}
+.gntFoeCell img{width:46px;height:46px;border-radius:8px;object-fit:cover;object-position:50% 18%;display:block;margin:0 auto 4px;border:1px solid rgba(255,255,255,.2)}
+.gntFoeCell .gfName{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.gntFoeCell .gfSt{display:block;font-size:11px;margin-top:2px}
+
+.gntPills{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.gntPill{font-size:11px;padding:3px 8px;border-radius:999px;background:#1a2648;border:1px solid #48629c;color:#cfe8ff}
+.gntActs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.gntActs button{padding:12px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
+`;
+document.head.appendChild(st);
+
+// ---- localStorage records ----
+function gntLoadRec(id){
+  try{
+    const raw = localStorage.getItem(id ? 'vrpg_gauntlet_best_' + id : 'vrpg_gauntlet_best');
+    if(!raw) return { best:0, clears:0, bestHero:'' };
+    const o = JSON.parse(raw);
+    return { best:+o.best||0, clears:+o.clears||0, bestHero:o.bestHero||'' };
+  }catch(e){ return { best:0, clears:0, bestHero:'' }; }
+}
+function gntSaveRec(id, beaten, cleared){
+  const total = GAUNTLET_LEN + 1;
+  let newHeroBest = false, newGlobalBest = false;
+  try{
+    const hr = gntLoadRec(id);
+    if(beaten > hr.best){ hr.best = beaten; newHeroBest = true; }
+    if(cleared) hr.clears = (hr.clears||0) + 1;
+    localStorage.setItem('vrpg_gauntlet_best_' + id, JSON.stringify({ best:hr.best, clears:hr.clears }));
+    const gr = gntLoadRec(null);
+    if(beaten > gr.best){ gr.best = beaten; gr.bestHero = (HEROS[id]&&HEROS[id].n)||id; newGlobalBest = true; }
+    if(cleared) gr.clears = (gr.clears||0) + 1;
+    localStorage.setItem('vrpg_gauntlet_best', JSON.stringify(gr));
+  }catch(e){}
+  return { newHeroBest, newGlobalBest, total };
+}
+function gntRecText(id){
+  const total = GAUNTLET_LEN + 1;
+  const r = gntLoadRec(id);
+  if(!r.best && !r.clears) return 'No record yet';
+  return r.clears ? `🏆 Cleared ×${r.clears} (Best ${r.best}/${total})` : `Best: ${r.best}/${total}`;
+}
+
+// ---- Foe builder & AI boost ----
+function boostMoves(list){
+  if(!list) return list;
+  return list.map(m=>{
+    const c = Object.assign({}, m);
+    if(c.charge || c.sure || c.drain || (c.hits && c.hits >= 3)) c.w = Math.round((c.w||2)*1.3*10)/10;
+    else if(c.guard || c.buff) c.w = Math.max(0.5, Math.round((c.w||1)*0.7*10)/10);
+    return c;
+  });
+}
+function mkGauntletFoe(fid, idx){
+  const base = VS_FOE[fid];
+  if(fid === 'dk'){
+    return Object.assign({}, base, {
+      n: base.n + ' — Nightmare+',
+      hp: Math.round(base.hp * GNT_CFG.dkHp),
+      atk: Math.round(base.atk * GNT_CFG.dkAtk),
+      def: base.def + GNT_CFG.dkDef,
+      moves: GNT_CFG.aiBoost ? boostMoves(base.moves) : base.moves,
+      moves2: GNT_CFG.aiBoost ? boostMoves(base.moves2) : base.moves2
+    });
+  }
+  const ramp = idx * GNT_CFG.ramp;
+  const hpM = GNT_CFG.foeHp + ramp;
+  const atkM = GNT_CFG.foeAtk + ramp * 0.5;
+  const effHp = base.hp > 1100 ? 1050 + (base.hp - 1100) * 0.15 : base.hp;
+  const effAtk = base.atk > 72 ? 68 + (base.atk - 72) * 0.25 : base.atk;
+  return Object.assign({}, base, {
+    n: base.n + ' (Nightmare)',
+    hp: Math.min(GNT_CFG.capHp, Math.round(effHp * hpM)),
+    atk: Math.min(GNT_CFG.capAtk, Math.round(effAtk * atkM)),
+    def: Math.min(16, base.def + GNT_CFG.foeDef),
+    moves: GNT_CFG.aiBoost ? boostMoves(base.moves) : base.moves,
+    moves2: GNT_CFG.aiBoost ? boostMoves(base.moves2) : base.moves2
+  });
+}
+function foeFace(fid){
+  const F = VS_FOE[fid];
+  if(!F) return '';
+  try{ return (typeof F.img === 'function' ? F.img() : F.img) || ''; }catch(e){ return ''; }
+}
+function heroFace(id){
+  const D = HEROS[id];
+  if(!D) return '';
+  try{ return (typeof D.face === 'function' ? D.face() : D.face) || (typeof D.img === 'function' ? D.img() : D.img) || ''; }catch(e){ return ''; }
+}
+function heroPortrait(id){
+  const D = HEROS[id];
+  if(!D) return '';
+  try{ return (typeof D.img === 'function' ? D.img() : D.img) || heroFace(id); }catch(e){ return heroFace(id); }
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function buffSummary(b){
+  if(!b) return '';
+  const parts = [];
+  if(b.atkPct) parts.push(`⚔ ATK +${Math.round(b.atkPct*100)}%`);
+  if(b.defAdd) parts.push(`🛡 DEF +${b.defAdd}`);
+  if(b.hpPct) parts.push(`💖 Max HP +${Math.round(b.hpPct*100)}%`);
+  return parts.join(' · ');
+}
+
+// ---- Inject DOM: Title button, #hpick banner, #hsModePick button & launch panel, #hsolo progress bar, Intermission & Summary overlays ----
+const hsBtnEl = $('hsBtn');
+if(hsBtnEl){
+  const gb = document.createElement('button');
+  gb.className = 'big';
+  gb.id = 'gauntletBtn';
+  gb.style.cssText = 'border-color:#ff6a4a;background:linear-gradient(#5a1a10,#240806);color:#ffe8d0';
+  gb.textContent = '🔥 Gauntlet Mode';
+  const sm = document.createElement('small');
+  sm.id = 'gauntletSub';
+  sm.style.cssText = 'display:block;max-width:360px;margin:-4px auto 8px;color:#ffb8a0;font-size:12px';
+  const updateTitleSub = ()=>{
+    const gr = gntLoadRec(null);
+    const total = GAUNTLET_LEN + 1;
+    const rec = gr.clears ? ` · 🏆 ${gr.clears} clear${gr.clears>1?'s':''}` : (gr.best ? ` · Best ${gr.best}/${total}` : '');
+    sm.textContent = `${GAUNTLET_LEN} random Nightmare heroines → 🖤 Dark Valkyrie${rec}`;
+  };
+  updateTitleSub();
+  window.__gntUpdateTitleSub = updateTitleSub;
+  hsBtnEl.after(gb, sm);
+  gb.onclick = ()=>{
+    GNT_QUICK = true;
+    hsPick();
+    const bn = $('gntPickBanner');
+    if(bn) bn.classList.add('on');
+  };
+}
+
+// #hpick quick-pick banner
+const hpIntro = $('hpIntro');
+if(hpIntro){
+  const bn = document.createElement('div');
+  bn.id = 'gntPickBanner';
+  bn.innerHTML = `<b>🔥 Gauntlet Mode</b> — Pick your heroine &amp; outfit below to face ${GAUNTLET_LEN} random Nightmare foes + 🖤 Dark Valkyrie.`;
+  hpIntro.after(bn);
+}
+
+// #hsModePick Gauntlet button & Launch Panel
+const hsModeVs = $('hsModeVs');
+if(hsModeVs){
+  const mb = document.createElement('button');
+  mb.id = 'hsModeGnt';
+  mb.style.cssText = 'padding:12px;border-radius:12px;border:2px solid #ff6a4a;background:linear-gradient(180deg,#3d1410,#1e0908);color:#ffe4cc;font-size:16px;text-align:left';
+  mb.innerHTML = `🔥 Gauntlet Mode<small id="hsModeGntSub" style="display:block;color:#ffb8a0;font-size:12px;margin-top:2px">${GAUNTLET_LEN} random Nightmare foes → 🖤 Dark Valkyrie</small>`;
+  hsModeVs.before(mb);
+  mb.onclick = ()=> gntOpenPanel();
+}
+const hsModeVsPanel = $('hsModeVsPanel');
+if(hsModeVsPanel){
+  const pan = document.createElement('div');
+  pan.id = 'hsModeGntPanel';
+  pan.style.display = 'none';
+  pan.innerHTML = `
+    <div style="background:#0c1428;border:1px solid #ff6a4a;border-radius:12px;padding:10px;margin-bottom:10px;font-size:13px;color:#e6d8cc;line-height:1.45">
+      <div style="color:#ffd08a;font-weight:700;margin-bottom:4px">🔥 ${GAUNTLET_LEN} Random Nightmare Foes → 🖤 Dark Valkyrie</div>
+      <div>• Lv 10 · Every opponent fights at Nightmare strength with Phase 2 Ascension.</div>
+      <div>• HP carries over between fights (+20% Max HP recovery + pick 1 of 3 Blessings after each win).</div>
+      <div>• Bursts &amp; cooldowns refresh each fight.</div>
+      <div id="gntPanelRec" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12);color:#9de0ff;font-size:12px"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="hsModeGntGo" style="flex:1;padding:12px;border-radius:12px;border:2px solid #ff6a4a;background:linear-gradient(#6a2014,#2c0a08);color:#ffe8d0;font-size:16px;font-weight:700">🔥 Start Gauntlet</button>
+      <button id="hsModeGntBack" style="padding:12px 14px;border-radius:12px;border:1px solid #3a4a78;background:#141d38;color:#bcd;font-size:14px">◀ Back</button>
+    </div>
+  `;
+  hsModeVsPanel.after(pan);
+  $('hsModeGntGo').onclick = ()=> { if(HPPEND) gntStart(HPPEND); };
+  $('hsModeGntBack').onclick = ()=>{
+    if(GNT_QUICK){
+      hsModeReset();
+      const bn = $('gntPickBanner'); if(bn) bn.classList.add('on');
+    }else{
+      $('hsModeGntPanel').style.display = 'none';
+      $('hsModePick').style.display = 'flex';
+      $('hsModeSub').textContent = 'Choose a path';
+    }
+  };
+}
+
+// #hsolo progress bar
+const hsoloTop = document.querySelector('#hsolo .esTop');
+if(hsoloTop){
+  const bar = document.createElement('div');
+  bar.id = 'gntBar';
+  bar.innerHTML = '<span class="gbTitle" id="gntBarTitle"></span><span class="gbPips" id="gntBarPips"></span><div class="gbBuffs" id="gntBarBuffs"></div>';
+  hsoloTop.after(bar);
+}
+
+// Intermission & Summary Overlays
+const interEl = document.createElement('div');
+interEl.id = 'gntInter';
+interEl.className = 'gntOverlay';
+document.body.appendChild(interEl);
+
+const endEl = document.createElement('div');
+endEl.id = 'gntEnd';
+endEl.className = 'gntOverlay';
+document.body.appendChild(endEl);
+
+function gntUpdateBar(){
+  const bar = $('gntBar');
+  if(!bar) return;
+  const G = HS && HS.gauntlet;
+  if(!G){ bar.classList.remove('on'); return; }
+  bar.classList.add('on');
+  const total = G.line.length;
+  const isBoss = G.idx === total - 1;
+  $('gntBarTitle').textContent = isBoss
+    ? `🖤 GAUNTLET · FINAL BOSS (${G.idx+1}/${total})`
+    : `🔥 GAUNTLET · Fight ${G.idx+1}/${total}`;
+  $('gntBarPips').innerHTML = G.line.map((fid, i)=>{
+    const boss = i === total - 1;
+    const cls = ['gbPip', boss?'boss':'', i<G.idx?'done':(i===G.idx?'cur':'')].filter(Boolean).join(' ');
+    const txt = i < G.idx ? '✓' : (boss ? '👑' : (i+1));
+    return `<span class="${cls}">${txt}</span>`;
+  }).join('');
+  const bs = buffSummary(G.buff);
+  const bf = $('gntBarBuffs');
+  if(bs){ bf.textContent = 'Blessings: ' + bs; bf.classList.add('on'); }
+  else { bf.textContent = ''; bf.classList.remove('on'); }
+}
+
+function gntOpenPanel(){
+  if(!HPPEND) return;
+  $('hsModePick').style.display = 'none';
+  $('hsModeSumStages').style.display = 'none';
+  $('hsModeVsPanel').style.display = 'none';
+  const pan = $('hsModeGntPanel');
+  if(pan) pan.style.display = 'block';
+  $('hsModeSub').textContent = 'Gauntlet Mode';
+  const hr = gntRecText(HPPEND);
+  const gr = gntLoadRec(null);
+  const total = GAUNTLET_LEN + 1;
+  const gtxt = gr.clears ? `Overall: 🏆 ${gr.clears} clear${gr.clears>1?'s':''} (Best ${gr.best}/${total})`
+    : (gr.best ? `Overall best: ${gr.best}/${total}${gr.bestHero?' ('+gr.bestHero+')':''}` : 'Overall: No record yet');
+  const el = $('gntPanelRec');
+  if(el) el.innerHTML = `<b>${HEROS[HPPEND].n}:</b> ${hr}<br>${gtxt}`;
+  show('hpick');
+}
+
+// Wrap hsModeReset and hsModeOpen
+const _modeReset = hsModeReset;
+hsModeReset = function(){
+  const r = _modeReset.apply(this, arguments);
+  const pan = $('hsModeGntPanel'); if(pan) pan.style.display = 'none';
+  const bn = $('gntPickBanner'); if(bn && !GNT_QUICK) bn.classList.remove('on');
+  return r;
+};
+const _modeOpen = hsModeOpen;
+hsModeOpen = function(id){
+  const r = _modeOpen.apply(this, arguments);
+  const pan = $('hsModeGntPanel'); if(pan) pan.style.display = 'none';
+  const sub = $('hsModeGntSub');
+  if(sub) sub.textContent = `${GAUNTLET_LEN} random Nightmare foes → 🖤 Dark Valkyrie · ${gntRecText(id)}`;
+  if(GNT_QUICK){
+    const bn = $('gntPickBanner'); if(bn) bn.classList.remove('on');
+    gntOpenPanel();
+  }
+  return r;
+};
+const _hpBack = $('hpBack') && $('hpBack').onclick;
+if($('hpBack')){
+  $('hpBack').onclick = function(){
+    GNT_QUICK = false;
+    const bn = $('gntPickBanner'); if(bn) bn.classList.remove('on');
+    if(_hpBack) return _hpBack.apply(this, arguments);
+  };
+}
+const _hsBtnClick = $('hsBtn') && $('hsBtn').onclick;
+if($('hsBtn')){
+  $('hsBtn').onclick = function(){
+    GNT_QUICK = false;
+    const bn = $('gntPickBanner'); if(bn) bn.classList.remove('on');
+    if(_hsBtnClick) return _hsBtnClick.apply(this, arguments);
+  };
+}
+
+// ---- Start a Gauntlet Run ----
+function gntStart(pid){
+  interEl.classList.remove('on');
+  endEl.classList.remove('on');
+  const pool = Object.keys(HEROS).filter(id => id !== pid && VS_FOE[id]);
+  const picks = shuffle(pool).slice(0, GAUNTLET_LEN);
+  const line = picks.concat(['dk']);
+  const G = {
+    pid,
+    line,
+    idx: 0,
+    buff: { hpPct:0, atkPct:0, defAdd:0 },
+    picked: [],
+    carryHp: null,
+    turns: 0,
+    fightTurns: 0,
+    r42Look: 0,
+    caeLook: 0
+  };
+  gntLaunchFight(G);
+}
+
+function gntLaunchFight(G){
+  const fid = G.line[G.idx];
+  const foeT = mkGauntletFoe(fid, G.idx);
+  G.fightTurns = 0;
+  HS = {
+    id: G.pid,
+    lvl: 10,
+    stage: 0,
+    vs: 1,
+    sum: 0,
+    foe: fid,
+    foeT,
+    gauntlet: G,
+    r42Look: G.r42Look || 0,
+    caeLook: G.caeLook || 0
+  };
+  hsBattle();
+}
+
+// ---- Between-fights Intermission ----
+function gntShowIntermission(G, hpBefore, hpAfter, mhp, defeatedFid){
+  const total = G.line.length;
+  const nextFid = G.line[G.idx + 1];
+  const nextIsBoss = (G.idx + 1) === total - 1;
+  const nextFoe = mkGauntletFoe(nextFid, G.idx + 1);
+  const opts = shuffle(BLESSINGS).slice(0, 3);
+  const pct = Math.max(0, Math.min(100, Math.round(hpAfter / mhp * 100)));
+  const bs = buffSummary(G.buff);
+
+  interEl.innerHTML = `
+    <div class="gntCard">
+      <div class="gntHead">
+        <h2>✅ Fight ${G.idx+1}/${total} Cleared!</h2>
+        <div class="gntSub">Defeated <b>${VS_FOE[defeatedFid].n}</b></div>
+      </div>
+      <div class="gntHpBox">
+        <div class="gntHpRow"><span>💚 Recovery (+20% Max HP)</span><b>${hpBefore} → ${hpAfter} / ${mhp} HP</b></div>
+        <div class="gntHpTrack"><div class="gntHpFill" style="width:${pct}%"></div></div>
+        ${bs ? `<div style="margin-top:6px;font-size:11px;color:#9de0ff">Active: ${bs}</div>` : ''}
+      </div>
+      <div class="gntNext ${nextIsBoss?'boss':''}">
+        <img src="${foeFace(nextFid)}" alt="">
+        <div>
+          <b>${nextIsBoss ? '🖤 FINAL BOSS · ' : `Next: Fight ${G.idx+2}/${total} · `}${nextFoe.n}</b>
+          <small>HP ${nextFoe.hp} · ATK ${nextFoe.atk} · DEF ${nextFoe.def}</small>
+        </div>
+      </div>
+      <div class="gntBlessTitle">✨ Choose 1 Gauntlet Blessing</div>
+      <div class="gntBlessList">
+        ${opts.map(o=>`
+          <button class="gntBlessBtn" data-gbl="${o.id}">
+            <span class="gbEmo">${o.emo}</span>
+            <span class="gbTxt"><b>${o.name}</b><small>${o.desc}</small></span>
+            <span class="gbTag">${o.tag}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  interEl.classList.add('on');
+  interEl.querySelectorAll('[data-gbl]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const bid = btn.dataset.gbl;
+      const obj = BLESSINGS.find(x=>x.id===bid);
+      let hp = hpAfter;
+      if(bid === 'heal'){
+        hp = Math.min(mhp, hp + Math.round(mhp * 0.30));
+      }else if(bid === 'atk'){
+        G.buff.atkPct += 0.10;
+      }else if(bid === 'def'){
+        G.buff.defAdd += 3;
+        hp = Math.min(mhp, hp + Math.round(mhp * 0.08));
+      }else if(bid === 'vit'){
+        const oldM = hsStats().mhp;
+        G.buff.hpPct += 0.12;
+        const newM = hsStats().mhp;
+        hp = Math.min(newM, hp + (newM - oldM) + Math.round(newM * 0.08));
+      }else if(bid === 'fury'){
+        G.buff.atkPct += 0.07;
+        G.buff.defAdd += 2;
+      }
+      if(obj) G.picked.push(obj.emo + ' ' + obj.name);
+      G.carryHp = hp;
+      G.idx++;
+      interEl.classList.remove('on');
+      gntLaunchFight(G);
+    };
+  });
+}
+
+// ---- Victory / Defeat Run Summary ----
+function gntShowEnd(G, won, hpLeft, mhp){
+  const total = G.line.length;
+  const beaten = won ? total : G.idx;
+  const rec = gntSaveRec(G.pid, beaten, won);
+  if(window.__gntUpdateTitleSub) window.__gntUpdateTitleSub();
+  const hr = gntLoadRec(G.pid);
+  const gr = gntLoadRec(null);
+  const D = HEROS[G.pid];
+  const fellFoe = !won ? (VS_FOE[G.line[G.idx]]?.n || '') : '';
+  const bs = buffSummary(G.buff);
+
+  endEl.innerHTML = `
+    <div class="gntCard ${won?'win':'lose'}">
+      <div class="gntHead">
+        <h2>${won ? '🏆 GAUNTLET CLEARED!' : '💀 GAUNTLET ENDED'}</h2>
+        <div class="gntSub">${won ? `All ${total} Nightmare battles conquered!` : `Fell on Fight ${G.idx+1}/${total} vs ${fellFoe}`}</div>
+        ${(rec.newHeroBest || rec.newGlobalBest) ? `<div class="gntBadge">✨ NEW BEST RECORD!</div>` : ''}
+      </div>
+      <div class="gntHeroRow">
+        <img src="${won ? heroPortrait(G.pid) : heroFace(G.pid)}" alt="">
+        <div>
+          <b style="font-size:16px;color:#ffe08a">${D.n}</b>
+          <div style="font-size:12px;color:#cde;margin-top:3px">${won ? `Finished with ${hpLeft}/${mhp} HP` : `Defeated ${beaten} of ${total} foes`}</div>
+          ${bs ? `<div style="font-size:11px;color:#9de0ff;margin-top:3px">${bs}</div>` : ''}
+        </div>
+      </div>
+      <div class="gntStatsGrid">
+        <div class="gntStat">Foes Beaten<b>${beaten} / ${total}</b></div>
+        <div class="gntStat">Actions Taken<b>${G.turns}</b></div>
+        <div class="gntStat">${D.n.split(' ')[0]} Best<b>${hr.best}/${total}${hr.clears?` (🏆×${hr.clears})`:''}</b></div>
+        <div class="gntStat">Overall Best<b>${gr.best}/${total}${gr.clears?` (🏆×${gr.clears})`:''}</b></div>
+      </div>
+      <div style="font-size:12px;color:#ffe08a;font-weight:700;margin-top:8px">Run Lineup</div>
+      <div class="gntRoster">
+        ${G.line.map((fid, i)=>{
+          const isBoss = i === total - 1;
+          const isBeat = won || i < G.idx;
+          const isFell = !won && i === G.idx;
+          const cls = ['gntFoeCell', isBeat?'beat':(isFell?'fell':''), isBoss?'boss':''].filter(Boolean).join(' ');
+          const rawN = VS_FOE[fid]?.n || fid; const nm = fid==='dk' ? 'Dark Valkyrie' : fid==='feth' ? 'Future Ethan' : fid==='lys' ? 'Lysandra' : rawN.split(' ')[0];
+          const stTxt = isBeat ? '✅ Beaten' : (isFell ? '💀 Fell' : '—');
+          return `<div class="${cls}"><img src="${foeFace(fid)}" alt=""><span class="gfName">${isBoss?'🖤 ':''}${nm}</span><span class="gfSt">${stTxt}</span></div>`;
+        }).join('')}
+      </div>
+      ${G.picked.length ? `<div style="font-size:12px;color:#ffe08a;font-weight:700;margin-top:6px">Blessings Collected</div><div class="gntPills">${G.picked.map(p=>`<span class="gntPill">${p}</span>`).join('')}</div>` : ''}
+      <div class="gntActs">
+        <button id="gntAgain" style="border:2px solid #ff6a4a;background:linear-gradient(#6a2014,#2c0a08);color:#ffe8d0">🔁 Run Gauntlet Again</button>
+        <button id="gntSwap" style="border:1.5px solid #c9a24a;background:#1b2440;color:#ffe08a">⚔ Change Heroine</button>
+        <button id="gntHome" style="border:1px solid #3a4a78;background:#121a33;color:#bcd">◀ Title</button>
+      </div>
+    </div>
+  `;
+  endEl.classList.add('on');
+  $('gntAgain').onclick = ()=> gntStart(G.pid);
+  $('gntSwap').onclick = ()=>{
+    endEl.classList.remove('on');
+    HS = null;
+    gntUpdateBar();
+    GNT_QUICK = true;
+    hsPick();
+    const bn = $('gntPickBanner'); if(bn) bn.classList.add('on');
+  };
+  $('gntHome').onclick = ()=>{
+    endEl.classList.remove('on');
+    HS = null;
+    gntUpdateBar();
+    GNT_QUICK = false;
+    show('title');
+  };
+}
+
+// ---- Wrap hsStats, hsBattle, hsAct, hsWin, hsLose, hsQuit ----
+const _gntStats = hsStats;
+hsStats = function(){
+  const s = _gntStats.apply(this, arguments);
+  if(HS && HS.gauntlet && HS.gauntlet.buff){
+    const b = HS.gauntlet.buff;
+    return {
+      mhp: Math.round(s.mhp * (1 + (b.hpPct||0))),
+      atk: Math.round(s.atk * (1 + (b.atkPct||0))),
+      def: s.def + (b.defAdd||0),
+      spd: s.spd
+    };
+  }
+  return s;
+};
+
+const _gntBattle = hsBattle;
+hsBattle = function(){
+  const G = HS && HS.gauntlet;
+  const savedR42 = G ? (HS.r42Look || G.r42Look || 0) : 0;
+  const savedCae = G ? (HS.caeLook || G.caeLook || 0) : 0;
+  const r = _gntBattle.apply(this, arguments);
+  if(HS && HS.gauntlet){
+    if(savedR42) HS.r42Look = savedR42;
+    if(savedCae) HS.caeLook = savedCae;
+    const mhp = hsStats().mhp;
+    if(G.carryHp !== null){
+      HS.hp = Math.max(1, Math.min(mhp, G.carryHp));
+    }
+    const logEl = $('hsLog');
+    if(logEl && logEl.firstChild){
+      const total = G.line.length;
+      const isBoss = G.idx === total - 1;
+      logEl.firstChild.innerHTML = `${isBoss?'🖤 FINAL BOSS':'🔥 GAUNTLET'} Fight ${G.idx+1}/${total} — ${E.n} · Lv 10`;
+    }
+    gntUpdateBar();
+    hsUpd();
+  }else{
+    gntUpdateBar();
+  }
+  return r;
+};
+
+const _gntAct = hsAct;
+hsAct = function(k){
+  if(HS && HS.gauntlet){
+    HS.gauntlet.turns++;
+    HS.gauntlet.fightTurns++;
+    if(HS.r42Look) HS.gauntlet.r42Look = HS.r42Look;
+    if(HS.caeLook) HS.gauntlet.caeLook = HS.caeLook;
+  }
+  return _gntAct.apply(this, arguments);
+};
+
+const _gntWin = hsWin;
+hsWin = async function(){
+  if(!(HS && HS.gauntlet)) return _gntWin.apply(this, arguments);
+  const G = HS.gauntlet;
+  HS.busy = 1;
+  if(HS.r42Look) G.r42Look = HS.r42Look;
+  if(HS.caeLook) G.caeLook = HS.caeLook;
+  hsLog(`${E.n} is down!`, 's');
+  hsUpd();
+  if(E.k === 'dvalk' && typeof SUMSA !== 'undefined' && SUMSA.dvdef){
+    await enSplash('🖤 Dark Valkyrie — Defeated', 1800, SUMSA.dvdef);
+  }
+  await wait(650);
+  const mhp = hsStats().mhp;
+  const hpLeft = Math.max(1, Math.min(mhp, HS.hp));
+  const last = G.idx >= G.line.length - 1;
+  if(last){
+    gntShowEnd(G, true, hpLeft, mhp);
+  }else{
+    const healed = Math.min(mhp, hpLeft + Math.round(mhp * GNT_CFG.healPct));
+    gntShowIntermission(G, hpLeft, healed, mhp, G.line[G.idx]);
+  }
+};
+
+const _gntLose = hsLose;
+hsLose = async function(){
+  if(!(HS && HS.gauntlet)) return _gntLose.apply(this, arguments);
+  const G = HS.gauntlet;
+  HS.busy = 1;
+  await wait(650);
+  const mhp = hsStats().mhp;
+  gntShowEnd(G, false, 0, mhp);
+};
+
+const _gntQuit = $('hsQuit') && $('hsQuit').onclick;
+if($('hsQuit')){
+  $('hsQuit').onclick = function(){
+    if(HS && HS.gauntlet){
+      if(!confirm('Leave Gauntlet run? Current run progress will be lost.')) return;
+      const id = HS.id;
+      HS = null;
+      interEl.classList.remove('on');
+      endEl.classList.remove('on');
+      gntUpdateBar();
+      HPPEND = id;
+      gntOpenPanel();
+      return;
+    }
+    if(_gntQuit) return _gntQuit.apply(this, arguments);
+  };
+}
+
+// Expose constants for testing/inspection
+window.GAUNTLET_LEN = GAUNTLET_LEN;
+window.GNT_CFG = GNT_CFG;
+})();
+/* ===== /GAUNTLET MODE ===== */
+
 </script></body></html>
